@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koblinger · Looplo SI</title>
+<style>
+/* VOICE: Looplos egen illustration, uændret
+   IDEA: den statiske plakat gjort klikbar - lagene er kontakter
+   PICTURE: agentic system design over koblingsmatrix, samme SVG som i opslaget
+   COLOUR+TYPE: Looplo navy/mint + domænefarver; Arial som i illustrationerne
+   LAYOUT: én kolonne, plakaten skaleret til skærmens bredde */
+html,body{margin:0;background:#0E1B2E}
+*{box-sizing:border-box;min-width:0}
+#app{max-width:1080px;margin:0 auto}
+.back{max-width:1080px;margin:0 auto;padding:12px 16px;font:700 15px Arial,Helvetica,sans-serif;display:flex;justify-content:space-between;color:#7E96AC}
+.back a{color:#4FE0C0;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.back a:focus-visible{outline:3px solid #FF7A1A}
+#app svg{display:block;width:100%;height:auto}
+.lr{cursor:pointer}
+.lr:focus{outline:none}
+.lr:focus-visible rect.box{stroke:#FF7A1A;stroke-width:3}
+.mode{cursor:pointer}.mode:focus{outline:none}.mode:focus-visible rect+rect{stroke:#FF7A1A}
+.dh{cursor:pointer}.dh:focus{outline:none}.dh:focus-visible rect{stroke:#FF7A1A;stroke-width:3.5}
+.cell{cursor:pointer}.cell:focus{outline:none}.cell:focus-visible rect{stroke:#FF7A1A;stroke-width:3}
+.bar{position:sticky;top:0;z-index:4;max-width:1080px;margin:0 auto;background:#0E1B2E;border-bottom:1px solid #2a3f57;
+ display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 16px;font:700 15px Arial,Helvetica,sans-serif;color:#7E96AC}
+.bar fieldset{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.bar legend{float:left;padding:0;margin-right:10px;line-height:44px}
+.bar label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #2a3f57;color:#E8EEF4;cursor:pointer}
+.bar input{position:absolute;opacity:0;width:1px;height:1px}
+.bar label::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #7E96AC}
+.bar input:checked+span{color:#0E1B2E}
+.bar label:has(input:checked){background:#4FE0C0;border-color:#4FE0C0}
+.bar label:has(input:checked)::before{border-color:#0E1B2E;background:#0E1B2E}
+.bar label:has(input:focus-visible){outline:3px solid #FF7A1A;outline-offset:2px}
+.bar .hint{font-weight:400;font-size:14px}
+#dlg h3{font-size:13px;letter-spacing:1px;color:#4FE0C0;margin:16px 0 6px}
+#dlg .doms{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+#dlg .doms span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:12px;color:#0E1B2E}
+#dlg .cl{display:grid;gap:6px;margin:0;padding:0}
+#dlg .cl button{text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;background:#0E1B2E;color:#E8EEF4;border:1.5px solid #2a3f57;font:inherit;cursor:pointer}
+#dlg .cl button b{display:block}#dlg .cl button small{color:#7E96AC;font-size:13px}
+#dlg .cl button:focus-visible{outline:3px solid #FF7A1A}
+#ov{position:fixed;inset:0;background:rgba(6,14,26,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+#ov.open{display:flex}
+#dlg{background:#13263C;color:#E8EEF4;border:2px solid #4FE0C0;border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;
+ padding:26px 26px 22px;font:16px/1.55 Arial,Helvetica,sans-serif;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#dlg h2{margin:0 44px 6px 0;font-size:28px;line-height:1.1}
+#dlg .dir{font-size:14px;font-weight:700;color:#7E96AC;margin:0 0 14px}
+#dlg .dir b{font-weight:800}
+#dlg p{margin:0 0 14px}
+#dlg .q{border-left:4px solid #FF7A1A;padding:8px 0 8px 14px;margin:0 0 16px;font-weight:700}
+#dlg .q span{display:block;font-size:13px;color:#FF7A1A;letter-spacing:1px;margin-bottom:2px}
+#dlg .lag{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+#dlg .lag li{list-style:none;font-size:13px;font-weight:700;padding:5px 10px;border-radius:12px;border:1.5px solid #4FE0C0}
+#x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid #2a3f57;background:#0E1B2E;color:#E8EEF4;font-size:22px;cursor:pointer}
+#x:focus-visible{outline:3px solid #FF7A1A}
+@media(prefers-reduced-motion:no-preference){#ov.open #dlg{animation:in .18s ease-out}@keyframes in{from{transform:translateY(8px);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="back"><a href="index.html">&larr; Looplo SI</a><span>v1-5-0</span></div>
+<div id="app"aria-label="Agentisk systemdesign over koblingsmatrixen. Klik på en kasse for at tænde eller slukke det."></div>
+<div id="ov" aria-hidden="true"><div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><button id="x" aria-label="Luk">×</button><div id="dc"></div></div></div>
+<script>
+{
+const NAVY="#0E1B2E",NAVY2="#13263C",MINT="#4FE0C0",COPPER="#E89043",LIGHT="#E8EEF4",MUTE="#7E96AC",ORANGE="#FF7A1A";
+const DC={AI:"#B48CFF",ZT:"#5AA0FF",EA:"#E89043",HC:"#7FD8FF",EQ:"#F58FB0"};
+const DOM=["AI","ZT","EA","HC","EQ"];
+const AR="Arial,Helvetica,sans-serif";
+const L=[["Interface",["ZT","EA"]],["AI Gateway",["ZT","HC"]],["Orchestration",["AI","EA","EQ"]],["Models",["AI","ZT"]],
+ ["Tools (MCP)",["ZT","HC","AI"]],["Knowledge",["EA","ZT"]],["Async backbone",["HC","EA"]],["Trust layer",["ZT","EQ"]],["CI/CD",["EA","HC"]]];
+const C={"0-1":["Mandat","agenten handler,","ZT godkender bagefter",[2,4,5,8]],"1-0":["Låst agent","regler kvæler agenten","skygge-AI opstår",[4,5]],
+ "0-2":["Utegnet flow","agenten handler","uden for kortet",[3,6,9]],"2-0":["Stiv ramme","arkitekturen kender","ikke agenten",[3,6]],
+ "0-3":["Compute-sult","agenten driver brug,","cloud betaler",[2,7]],"3-0":["Lock-in","platformen vælger","modellerne",[2,4]],
+ "0-4":["Overgangen","hvem tør stoppe","agenten?",[3,8]],"4-0":["Tavs modstand","utrygge omgår","agenten i stilhed",[3]],
+ "1-2":["Identitetsøer","hver zone sin","egen identitet",[1,6]],"2-1":["Utegnet adgang","ingen tegnede","hvem må hvad",[1,6]],
+ "1-3":["Nøglekaos","politik pr. cloud,","nøgler krydser",[5,7]],"3-1":["Delt ansvar","shared responsibility","efterlader huller",[2,5,7]],
+ "1-4":["Meldekultur","kontrol der kvæler","fejlmeldingen",[8]],"4-1":["Omgåelse","folk omgår kontrol","de ikke forstår",[1,8]],
+ "2-3":["Papirarkitektur","tegningen følges","ikke i platformen",[9]],"3-2":["Platformen styrer","platformvalget","bliver arkitekturen",[7,9]],
+ "2-4":["Ansvar fordamper","ingen ejer helheden","mellem teams",[3,9]],"4-2":["Silo-loyalitet","teams beskytter","egen kasse",[3,9]],
+ "3-4":["Driften bærer","konsekvensen af","andres valg",[7,9]],"4-3":["Tavs drift","fejl meldes ikke,","drift opdager sent",[7,8]]};
+const NAME={AI:"Agentisk AI",ZT:"Zero Trust",EA:"Enterprise-arkitektur",HC:"Hyperscale Cloud",EQ:"Psykologisk tryghed"};
+const D={
+"0-1":["Agenten får en opgave og handler med de rettigheder, den har fået. Zero trust er bygget til at verificere mennesker og tjenester, før de handler, ikke en agent der selv vælger sine næste skridt. Godkendelsen kommer efter handlingen, hvis den kommer.","Hvem giver agenten mandat, og hvem kan trække det tilbage?"],
+"1-0":["Når sikkerheden svarer på agentisk AI med brede forbud, bliver den godkendte agent ubrugelig. Medarbejderne finder så egne værktøjer uden for kontrol. Risikoen flytter sig, men den forsvinder ikke.","Hvem afvejer sikkerhed mod nytte, før reglen bliver skrevet?"],
+"0-2":["Agenten kombinerer værktøjer og data i rækkefølger, ingen har tegnet. Arkitekturens kort viser systemer og integrationer, men ikke de flows agenten skaber i drift. Kortet og virkeligheden glider fra hinanden.","Hvem opdaterer kortet, når agenten skaber nye veje?"],
+"2-0":["Arkitekturen er beskrevet i systemer, ejere og faste integrationer. En agent passer ikke ind i den model. Den bliver enten presset ind i en kasse, den ikke hører til, eller placeret uden for rammen.","Hvor i arkitekturen bor agenten, og hvem ejer den plads?"],
+"0-3":["Agenter kalder modeller i løkker, og forbruget skalerer med brugen, ikke med budgettet. Regningen lander i cloud-driften, mens beslutningen om at bruge agenten blev taget et helt andet sted.","Hvem ejer omkostningen ved agentens beslutninger?"],
+"3-0":["Platformvalget bestemmer, hvilke modeller, værktøjer og agentrammer der er tilgængelige. Det der lignede et infrastrukturvalg, er i praksis et valg af, hvilken intelligens organisationen kan bruge.","Hvem kan skifte model, hvis platformen ikke længere passer?"],
+"0-4":["Agenten overtager dele af opgaverne, og mennesket bliver kontrollant i stedet for udfører. Når det er uklart, hvem der har ansvaret, tør ingen stoppe agenten, selv når noget ser forkert ud.","Hvem har ret og pligt til at stoppe agenten?"],
+"4-0":["Medarbejdere der føler sig truet eller usikre, siger sjældent nej højt. De bruger agenten mindre, retter dens arbejde i stilhed eller går uden om den. Gevinsten udebliver, uden at nogen kan se hvorfor.","Hvem opdager modstanden, før den bliver til spildt investering?"],
+"1-2":["Hver sikkerhedszone, cloud og applikation har sin egen identitetsløsning. Arkitekturen ser én organisation, men identiteterne er delt op i øer, og en agent skal krydse dem alle.","Hvem ejer agentens identitet på tværs af øerne?"],
+"2-1":["Arkitekturen beskriver systemer og dataflow, men sjældent hvem der må hvad på tværs. Zero trust skal håndhæve regler, som ingen har formuleret, og ender med at gætte eller give for bred adgang.","Hvem definerer adgangsreglerne, før de bliver håndhævet?"],
+"1-3":["Sikkerhedspolitikker skrives for hver cloud for sig. Agentens nøgler og tokens krydser grænserne mellem dem, og ingen har overblik over, hvor de gælder, og hvor længe.","Hvem har overblik over agentens nøgler på tværs af clouds?"],
+"3-1":["Cloud-leverandørens model fordeler ansvaret mellem leverandør og kunde. Agentiske tjenester passer dårligt ind i den fordeling, og hullerne opstår i grænsefladen mellem de to.","Hvem ejer det, der falder mellem leverandørens ansvar og jeres?"],
+"1-4":["Hård kontrol og sanktioner får fejl til at gå under jorden. Den der opdager, at en agent gjorde noget forkert, melder det ikke, hvis det koster at sige det.","Hvem gør det trygt at melde en fejl?"],
+"4-1":["Kontroller der opleves som meningsløse, bliver omgået. Delte konti, kopierede data og private værktøjer er sjældent ond vilje. Det er et tegn på, at sikkerheden ikke er forstået.","Hvem forklarer kontrollen, så den bliver fulgt?"],
+"2-3":["Målarkitekturen beskriver én verden, og platformen bliver bygget i en anden. Når agenter og tjenester sættes op direkte i cloud, følges tegningen ikke, og ingen opdager det, før noget går galt.","Hvem sikrer, at platformen følger arkitekturen?"],
+"3-2":["Platformens muligheder og standarder bliver til arkitekturen, fordi det er nemmest. Beslutningerne styres af det, der er tilgængeligt, ikke af det organisationen har brug for.","Hvem træffer arkitekturbeslutningen: platformen eller organisationen?"],
+"2-4":["Strukturen deler arbejdet op i teams og kasser, men ingen har helheden. Når en agent krydser flere teams, er ansvaret alles og derfor ingens.","Hvem ejer helheden, når agenten krydser teams?"],
+"4-2":["Teams beskytter deres egen kasse, deres data og deres budget. Den fælles arkitektur forvitrer, fordi ingen har en grund til at give noget fra sig.","Hvem bliver belønnet for helheden frem for sin egen kasse?"],
+"3-4":["Driftsfolk vågner om natten for beslutninger, de ikke var med til at træffe. Agenter der sættes i drift uden driftens medvirken, flytter risikoen til dem med mindst indflydelse.","Hvem i driften blev spurgt, før agenten kom i drift?"],
+"4-3":["Når fejl er pinlige eller farlige at indrømme, bliver de ikke meldt. Driften opdager problemet sent, ofte først når det er blevet til en hændelse.","Hvem gør det normalt at sige: det her gik galt?"]};
+const LD=[
+["Hvor mennesker og systemer møder agenten: web, mobil, Teams, Slack og API'er.","Samme agent har fem indgange, hver med egne antagelser om identitet og rettigheder. En rettighed givet i én kanal siver over i den næste.","Hvem ejer agentens identitet og mandat på tværs af kanalerne?"],
+["Login, forbrugsgrænser, omkostningsstyring, caching og valg af model.","Gatewayen vælger model efter pris og belastning og flytter dermed i stilhed grænsen for, hvad der er tilladt. Ingen besluttede det.","Hvem ejer tillidsgrænsen, når routingen flytter den?"],
+["Agentens løkke: valg af værktøj, stopregler og checkpoints, med en supervisor og sub-agenter.","Overgangene mellem agenter og fra agent til menneske har ingen ejer. Konteksten taber sig i hver aflevering.","Hvem ejer handoff'en?"],
+["Lille model først, stor model ved behov og en backup-model.","Når modellen skifter, rejser mandatet så med? Autoriteten må ikke sidde i modellen, for modellen kan udskiftes.","Hvem ejer autoriteten, når modellen kan udskiftes?"],
+["MCP-servere, interne API'er og menneskelig godkendelse.","Agenten krydser ind i hvert værktøj med nøgler. MCP standardiserer stikket, ikke ejerskabet af det der flyder over. Den menneskelige godkendelse er tit det første der springes over.","Hvem ejer det, der flyder over stikket?"],
+["RAG og GraphRAG, korttidsstate og langtidshukommelse.","Hvad agenten ved, og hvad den må vide, er to forskellige ting. Hukommelsen overlever sessionen, og datalæk bor i mellemrummet.","Hvem ejer grænsen for, hvad agenten må hente og huske?"],
+["Lange opgaver kører som events og genoptages efter et nedbrud.","En agent der kører længe, bliver en vedvarende insider. Efter et nedbrud vågner den med kontekst og rettigheder, ingen har set på.","Hvem ejer den genvakte agents kontekst og rettigheder?"],
+["Guardrails, fallbacks, handoff, kill switch, evals, tracing og identitet, rundt om alt.","Laget er tegnet rundt om alt, men det er et lag, ikke en ejer. En kill switch løser indeslutning, ikke mandat. Governance bliver kompensation for afhængigheder, ingen ejer.","Hvem ejer fejlen, når agenten gør noget forkert?"],
+["Prompts og agent-konfiguration leveres som kode: commit, build, eval gate, canary og fuld udrulning.","Eval gate tester kassen, ikke koblingen. Rollback genskaber kassen, ikke de koblinger den allerede har udløst.","Hvem ejer konsekvensen af en ændring på tværs af agenterne?"]];
+let mode="k";try{if(localStorage.getItem("kgsd-mode")==="u")mode="u"}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T=(x,y,size,w,fill,txt,extra="")=>`<text x="${x}" y="${y}" font-family="${AR}" font-size="${size}" font-weight="${w}" fill="${fill}" ${extra}>${esc(txt)}</text>`;
+let sel=new Set();
+try{sel=new Set(JSON.parse(localStorage.getItem("kgsd-sel")||"[]"))}catch(e){}
+
+function svg(){
+ const s=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 2000" role="img">`,`<rect width="1080" height="2000" fill="${NAVY}"/>`];
+ // ---- systemdesign ----
+ s.push(`<rect width="1080" height="104" fill="${MINT}"/><circle cx="48" cy="52" r="12" fill="${ORANGE}"/>`,
+  T(78,64,33,800,NAVY,"Agentisk systemdesign. Koblingerne ingen ejer."),
+  `<g class="mode" tabindex="0" role="switch" aria-checked="${mode==="u"}" aria-label="Klik på en kasse åbner uddybning"><rect x="834" y="30" width="68" height="44" fill="transparent"/><rect x="840" y="38" width="56" height="28" rx="14" fill="${mode==="u"?NAVY:"none"}" stroke="${NAVY}" stroke-width="2.5"/><circle cx="${mode==="u"?882:854}" cy="52" r="9.5" fill="${mode==="u"?MINT:NAVY}"/></g>`,
+  T(48,146,15,800,MINT,"DET DU SER · AGENTIC SYSTEM DESIGN (Basia Kubicka, efter Gaurav Pandey)",'letter-spacing="1.2"'));
+ const box=(n,x,y,w,h,title,inner,ts=19)=>{const on=!sel.size||sel.has(n),pick=sel.size&&on,ds=L[n-1][1];
+  let g=`<g class="lr" data-l="${n}" tabindex="0" role="button" aria-pressed="${sel.has(n)}" aria-label="Lag ${n} ${esc(L[n-1][0])}" opacity="${on?1:0.28}">`+
+   `<rect class="box" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${NAVY2}" stroke="${MINT}" stroke-width="${pick?2.8:1.5}"/>`+
+   (pick?`<rect x="${x}" y="${y}" width="7" height="${h}" rx="3" fill="${MINT}"/>`:"")+T(x+18,y+30,ts,800,LIGHT,`${n}. ${title}`);
+  ds.forEach((d,k)=>{const cx=x+w-20-k*26;g+=`<circle cx="${cx}" cy="${y+23}" r="9.5" fill="${DC[d]}"/>`+T(cx,y+26.5,9,800,NAVY,d,'text-anchor="middle"')});
+  return g+inner+`</g>`};
+ const sub=(x,y,t)=>T(x,y,13.5,700,MUTE,t);
+ const chip=(x,y,w,h,t1,t2,mid=true)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${NAVY}" stroke="${MUTE}" stroke-width="1.1"/>`+
+  (mid?T(x+w/2,y+(t2?20:h/2+5),12.5,800,LIGHT,t1,'text-anchor="middle"')+(t2?T(x+w/2,y+36,11,700,MUTE,t2,'text-anchor="middle"'):"")
+      :T(x+14,y+25,13.5,800,LIGHT,t1)+T(x+14,y+45,11.5,700,MUTE,t2));
+ const arr=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2-1}" stroke="${MUTE}" stroke-width="1.5"/><path d="M${x-5} ${y2-7} L${x} ${y2} L${x+5} ${y2-7}" fill="none" stroke="${MUTE}" stroke-width="1.5"/>`;
+ s.push(box(1,48,170,692,68,"INTERFACE",sub(66,224,"web · mobile · Teams · Slack · APIs")),arr(394,238,252),
+  box(2,48,252,692,68,"AI GATEWAY",sub(66,306,"auth · rate limits · cost tracking · caching · model routing")),arr(394,320,334));
+ const ag=[["RESEARCH","agent"],["ACTION","agent"],["REVIEW","agent"],["HUMAN HANDOFF","a person takes over"]];
+ let o=sub(66,388,"the loop · tool choice · stop rules · checkpoints")+chip(304,400,180,34,"SUPERVISOR AGENT");
+ ag.forEach((g,i)=>{const x=66+i*167;o+=`<line x1="394" y1="434" x2="${x+77}" y2="462" stroke="${MUTE}" stroke-width="1.3"/>`+chip(x,462,155,50,g[0],g[1])});
+ o+=T(394,524,11.5,700,MUTE,"Multi-agent er valgfrit. Faste trin hvor du kan, modellen bestemmer hvor den skal.",'text-anchor="middle" font-style="italic"');
+ s.push(box(3,48,334,692,200,"ORCHESTRATION",o));
+ [160,394,628].forEach(x=>s.push(arr(x,534,548)));
+ const row=[[4,"MODELS",["small model first","big model if needed","backup model"]],[5,"TOOLS (MCP)",["MCP servers","internal APIs","human approval"]],[6,"KNOWLEDGE",["RAG + GraphRAG","short-term state","long-term memory"]]];
+ row.forEach((r,i)=>{const x=48+i*235;s.push(box(r[0],x,548,222,120,r[1],r[2].map((t,k)=>sub(x+18,604+k*22,"– "+t)).join(""),15))});
+ s.push(arr(394,668,682),box(7,48,682,692,68,"ASYNC BACKBONE",sub(66,736,"long tasks run as events, not HTTP calls · resume after a crash")));
+ const tr=[["GUARDRAILS","input + output"],["FALLBACKS","model fails → backup model"],["HANDOFF","agent → human, with context"],["KILL SWITCH","stop any agent, no redeploy"],["EVALS","is the output any good?"],["TRACING + AUDIT LOG","every action, recorded"],["IDENTITY","one per agent"]];
+ s.push(box(8,760,170,272,580,"TRUST LAYER",sub(778,220,"(around everything)")+tr.map((t,i)=>chip(778,234+i*73,236,64,t[0],t[1],false)).join("")));
+ const ci=["COMMIT","BUILD","EVAL GATE","CANARY 5%","FULL ROLLOUT"];
+ let p=T(162,795,13.5,700,MUTE,"prompts + agent configs ship like code");
+ ci.forEach((c,i)=>{const x=66+i*195;p+=chip(x,817,165,40,c);if(i<4)p+=`<line x1="${x+167}" y1="837" x2="${x+191}" y2="837" stroke="${MUTE}" stroke-width="1.5"/><path d="M${x+185} 832 L${x+192} 837 L${x+185} 842" fill="none" stroke="${MUTE}" stroke-width="1.5"/>`});
+ s.push(box(9,48,765,984,108,"CI/CD",p));
+ s.push(`<line x1="48" y1="904" x2="1032" y2="904" stroke="${ORANGE}" stroke-width="1.6" stroke-dasharray="7 7"/>`,
+  T(540,896,15,800,ORANGE,"LØFT LAGET ↓  DET DER BÆRER",'text-anchor="middle" letter-spacing="2"'));
+ // ---- matrix ----
+ s.push(`<g transform="translate(0 920)">`,`<rect width="1080" height="112" fill="${MINT}"/><circle cx="50" cy="56" r="12" fill="${ORANGE}"/>`,
+  T(80,69,35,800,NAVY,"Koblingsgæld: domæne × domæne"),
+  T(48,156,18,700,LIGHT,"Rækken beslutter. Kolonnen arver gælden. Kun diagonalen kan ejes."));
+ const gx=48,lw=90,cw=178,gy=190,hh=52,rh=130;
+ s.push(T(gx+38,gy+22,12.5,800,MUTE,"fra ↓",'text-anchor="middle"'),T(gx+38,gy+40,12.5,800,MUTE,"til →",'text-anchor="middle"'));
+ DOM.forEach((d,j)=>{const x=gx+lw+j*cw;
+  s.push(`<g class="dh" data-d="${j}" tabindex="0" role="button" aria-label="${esc(NAME[d])}, uddybning"><rect x="${x+4}" y="${gy}" width="${cw-8}" height="${hh-8}" rx="8" fill="${NAVY2}" stroke="${DC[d]}" stroke-width="2.2"/>`,T(x+cw/2,gy+31,22,800,DC[d],d,'text-anchor="middle"'),`</g>`)});
+ DOM.forEach((d,i)=>{const y=gy+hh+i*rh;
+  s.push(`<g class="dh" data-d="${i}" tabindex="0" role="button" aria-label="${esc(NAME[d])}, uddybning"><rect x="${gx}" y="${y+4}" width="${lw-10}" height="${rh-8}" rx="8" fill="${NAVY2}" stroke="${DC[d]}" stroke-width="2.2"/>`,T(gx+(lw-10)/2,y+rh/2+8,22,800,DC[d],d,'text-anchor="middle"'),`</g>`);
+  DOM.forEach((_,j)=>{const x=gx+lw+j*cw;
+   if(i===j){s.push(`<g opacity="${sel.size?0.35:1}"><rect x="${x+4}" y="${y+4}" width="${cw-8}" height="${rh-8}" rx="8" fill="none" stroke="${MUTE}" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.6"/>`,
+    T(x+cw/2,y+rh/2-2,17,800,MUTE,"EJET",'text-anchor="middle"'),T(x+cw/2,y+rh/2+20,13.5,700,MUTE,"i domænet",'text-anchor="middle"'),`</g>`);return}
+   const c=C[i+"-"+j],on=!sel.size||c[3].some(n=>sel.has(n)),bc=j>i?MINT:COPPER;
+   const k=i+"-"+j,act=on?` class="cell" data-k="${k}" tabindex="0" role="button" aria-label="${esc(DOM[i]+" til "+DOM[j]+": "+c[0]+". Åbn uddybning")}"`:"";
+   s.push(`<g${act} opacity="${on?1:0.18}" style="transition:opacity .25s"><rect x="${x+4}" y="${y+4}" width="${cw-8}" height="${rh-8}" rx="8" fill="${NAVY2}" stroke="${bc}" stroke-width="${sel.size&&on?2.6:1.4}"/>`,
+    T(x+15,y+33,16.5,800,LIGHT,c[0]),T(x+15,y+57,13,700,MUTE,c[1]),T(x+15,y+75,13,700,MUTE,c[2]),T(x+15,y+108,13,800,bc,"Lag "+c[3].join(" · ")),`</g>`)})});
+ s.push(T(48,950,21,800,COPPER,"Hvert lag i stakken arver koblinger, ingen ejer."),
+  T(48,980,14,700,MUTE,"Spejlcellen er samme par, modsat retning."),
+  T(48,1004,14,700,MUTE,"Lag: 1 Interface · 2 Gateway · 3 Orchestration · 4 Models · 5 Tools · 6 Knowledge · 7 Async · 8 Trust · 9 CI/CD"),
+  `<circle cx="874" cy="1046" r="8" fill="${ORANGE}"/>`,T(892,1053,16,800,LIGHT,"Looplo · CC BY 4.0"),`</g></svg>`);
+ return s.join("");
+}
+const app=document.getElementById("app");
+const render=()=>{app.innerHTML=svg()};
+const toggle=n=>{sel.has(n)?sel.delete(n):sel.add(n);try{localStorage.setItem("kgsd-sel",JSON.stringify([...sel]))}catch(e){}render();
+ const g=app.querySelector(`[data-l="${n}"]`);if(g)g.focus({preventScroll:true})};
+const ov=document.getElementById("ov"),dc=document.getElementById("dc");let back=null;
+const open=k=>{const [i,j]=k.split("-").map(Number),c=C[k],d=D[k],a=DOM[i],b=DOM[j];
+ dc.innerHTML=`<h2 id="dt">${esc(c[0])}</h2>
+  <p class="dir"><b style="color:${DC[a]}">${esc(NAME[a])}</b> beslutter → <b style="color:${DC[b]}">${esc(NAME[b])}</b> arver gælden</p>
+  <p>${esc(d[0])}</p>
+  <p class="q"><span>HVEM EJER KOBLINGEN?</span>${esc(d[1])}</p>
+  <ul class="lag">${c[3].map(n=>`<li>Lag ${n} · ${esc(L[n-1][0])}</li>`).join("")}</ul>`;
+ back=document.activeElement;ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.getElementById("x").focus()};
+const openLayer=n=>{const l=L[n-1],d=LD[n-1],ks=Object.keys(C).filter(k=>C[k][3].includes(n));
+ dc.innerHTML=`<h2 id="dt">Lag ${n} · ${esc(l[0])}</h2>
+  <div class="doms">${l[1].map(x=>`<span style="background:${DC[x]}">${esc(NAME[x])}</span>`).join("")}</div>
+  <h3>HVAD LAGET ER</h3><p>${esc(d[0])}</p>
+  <h3>KOBLINGSGÆLDEN</h3><p>${esc(d[1])}</p>
+  <p class="q"><span>HVEM EJER KOBLINGEN?</span>${esc(d[2])}</p>
+  <h3>KOBLINGER LAGET ARVER (${ks.length})</h3>
+  <div class="cl">${ks.map(k=>{const [i,j]=k.split("-").map(Number);return `<button data-ck="${k}"><b>${esc(C[k][0])}</b><small>${esc(NAME[DOM[i]])} → ${esc(NAME[DOM[j]])}</small></button>`}).join("")}</div>`;
+ if(!ov.classList.contains("open"))back=document.activeElement;ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.getElementById("x").focus()};
+dc.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(b){const f=back;open(b.dataset.ck);back=f}});
+
+const DD=[
+["Agenter der planlægger, vælger værktøjer og handler selv på tværs af systemer.","AI er det domæne, der sætter koblingerne i gang. Agenten krydser de grænser, som de andre domæner er bygget til at holde.","Hvem ejer det, agenten sætter i gang i de andre domæner?"],
+["Identitet, adgang og verifikation: intet stoles på uden at være kontrolleret.","Zero trust er bygget til mennesker og tjenester med faste roller. En agent der vælger sine egne skridt, passer ikke ind, og zero trust ender med at arve flest koblinger.","Hvem giver agenten identitet og mandat?"],
+["Helheden: hvordan systemer, data, processer og ansvar hænger sammen.","Arkitekturen er det domæne, der burde se på tværs. Men agentens flows står ikke på kortet, og ansvaret for helheden er sjældent placeret hos nogen.","Hvem ejer kortet, når agenten skaber nye veje?"],
+["Platformen: compute, tjenester, modeller og drift hos de store cloud-leverandører.","Platformvalget bestemmer i stilhed, hvilke modeller og værktøjer agenten får. Driften bærer konsekvensen af beslutninger, der blev taget et andet sted.","Hvem bestemmer: platformen eller organisationen?"],
+["Mennesket i systemet: tillid, meldekultur og modet til at sige stop.","Det domæne de fleste glemmer. Når ingen tør stoppe agenten eller melde en fejl, hjælper ingen teknisk kontrol.","Hvem gør det trygt at sige stop?"]];
+const openDom=i=>{const d=DOM[i],x=DD[i],ks=f=>Object.keys(C).filter(k=>+k.split("-")[f]===i);
+ const list=a=>`<div class="cl">${a.map(k=>{const [p,q]=k.split("-").map(Number),on=!sel.size||C[k][3].some(n=>sel.has(n));
+  return `<button data-ck="${k}"${on?"":' style="opacity:.45"'}><b>${esc(C[k][0])}</b><small>${esc(NAME[DOM[p]])} → ${esc(NAME[DOM[q]])}</small></button>`}).join("")}</div>`;
+ dc.innerHTML=`<h2 id="dt" style="color:${DC[d]}">${esc(NAME[d])}</h2>
+  <h3>HVAD DOMÆNET DÆKKER</h3><p>${esc(x[0])}</p><h3>I AGENTISK DRIFT</h3><p>${esc(x[1])}</p>
+  <p class="q"><span>HVEM EJER KOBLINGEN?</span>${esc(x[2])}</p>
+  <h3>${d} BESLUTTER, ANDRE ARVER GÆLDEN</h3>${list(ks(0))}<h3>${d} ARVER GÆLDEN FRA ANDRE</h3>${list(ks(1))}`;
+ if(!ov.classList.contains("open"))back=document.activeElement;ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.getElementById("x").focus()};
+const close=()=>{ov.classList.remove("open");ov.setAttribute("aria-hidden","true");if(back&&back.focus)back.focus({preventScroll:true})};
+document.getElementById("x").addEventListener("click",close);
+ov.addEventListener("click",e=>{if(e.target===ov)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("open"))close()});
+const layerAct=n=>mode==="k"?toggle(n):openLayer(n);
+const flip=()=>{mode=mode==="k"?"u":"k";try{localStorage.setItem("kgsd-mode",mode)}catch(e){}render();const m=app.querySelector(".mode");if(m)m.focus({preventScroll:true})};
+app.addEventListener("click",e=>{const dh=e.target.closest(".dh");if(dh)return openDom(+dh.dataset.d);if(e.target.closest(".mode"))return flip();const g=e.target.closest(".lr");if(g)return layerAct(+g.dataset.l);const c=e.target.closest(".cell");if(c)open(c.dataset.k)});
+app.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const dh=e.target.closest(".dh");if(dh){e.preventDefault();return openDom(+dh.dataset.d)}if(e.target.closest(".mode")){e.preventDefault();return flip()}const g=e.target.closest(".lr"),c=e.target.closest(".cell");
+ if(g){e.preventDefault();layerAct(+g.dataset.l)}else if(c){e.preventDefault();open(c.dataset.k)}});
+render();
+}
+</script>
+</body>
+</html>

@@ -19,6 +19,36 @@
    ───────────────────────────────────────────────────────────── */
 window.POSTS = [
   {
+    date: "2026-11-29", ai: true,
+    title: "9 lag. Ingen ejer koblingerne.",
+    body: "Basia Kubickas Agentic System Design deler en agent op i ni lag, fra model og hukommelse til orkestrering og governance. Hvert lag har en ejer. Men hvert lag trækker samtidig på flere domæner: AI, zero trust, enterprise-arkitektur, hyperscale cloud og psykologisk tryghed. Det er i koblingen mellem domænerne, udfordringerne opstår, og den har ingen ejer. Lagt over koblingsmatricen bliver det synligt, lag for lag.",
+    tags: "#Looplo #AgenticAI",
+    en_title: "9 layers. Nobody owns the couplings.",
+    en_body: "Basia Kubicka's Agentic System Design splits an agent into nine layers, from model and memory to orchestration and governance. Each layer has an owner. But each layer also draws on several domains at once: AI, zero trust, enterprise architecture, hyperscale cloud and psychological safety. The challenges arise in the coupling between the domains, and that coupling has no owner. Laid over the coupling matrix it becomes visible, layer by layer.",
+    img: "billeder/9-lag.png",
+    url: "https://lnkd.in/p/e87tCTvn"
+  },
+  {
+    date: "2026-11-28", ai: true,
+    title: "Alle peger samme sted",
+    body: "Satya Nadella skriver om agenter, der skal arbejde på tværs af systemer. Wiz' State of AI in the Cloud 2026 viser, at risikoen sidder mellem cloud, identitet og AI. En AAAI-artikel om world-modeller for agenter når frem til det samme. Tre afsendere uden fælles dagsorden peger på samme sted: koblingslaget mellem domænerne. Det er dér, værdien og risikoen samler sig.",
+    tags: "#Looplo",
+    en_title: "Everyone points to the same place",
+    en_body: "Satya Nadella writes about agents that must work across systems. Wiz's State of AI in the Cloud 2026 shows that risk sits between cloud, identity and AI. An AAAI paper on world models for agents reaches the same conclusion. Three senders with no shared agenda point to the same place: the coupling layer between domains. That is where value and risk gather.",
+    img: "billeder/alle-peger-samme-sted.png",
+    url: "https://lnkd.in/p/e2XiZxsg"
+  },
+  {
+    date: "2026-11-26", ai: false,
+    title: "Alle vil koble. Ingen ejer koblingen.",
+    body: "Optimum IT og Epinions transportrapport viser, at 85 % af virksomhederne vil dele data på tværs, men kun 44 % har strukturen til det. Viljen er der. Det, der mangler, er ejerskab af koblingen mellem parterne. Uden en ejer bliver datadeling til et projekt, der skal genforhandles hver gang.",
+    tags: "#Looplo",
+    en_title: "Everyone wants to connect. Nobody owns the coupling.",
+    en_body: "Optimum IT and Epinion's transport report shows that 85% of companies want to share data across organisations, but only 44% have the structure for it. The will is there. What is missing is ownership of the coupling between the parties. Without an owner, data sharing becomes a project that has to be renegotiated every time.",
+    img: "",
+    url: "https://lnkd.in/p/eqK7j6GU"
+  },
+  {
     date: "2026-11-21", ai: true,
     title: "Strengen der ikke findes",
     body: "En musiker tegner harpestrenge i luften, og et kamera gør hver bevægelse til en tone. Fysikken står synlig, men en rigtig streng gør mere end at klinge: den gør modstand, og spændingen under fingeren er selve informationen. Strengen i luften beholder billedet af koblingen og slipper modstanden. De bedste grænseflader forsvinder - men nogle gange forsvinder den modstand, der holdt hånden på plads, med dem.",

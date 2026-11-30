@@ -237,6 +237,29 @@ function dayStrip(){
   }).join('')+'</div>';
 }
 
+
+const HELP = {
+  home: ['Overblik over alle 9 biler for den valgte dag. Vælg dag i stregen øverst.',
+         'Den grønne bjælke viser døgnet 00–24: grøn = booket. Tiden der er gået i dag er dæmpet. Dine egne bookinger har hvid kant.',
+         '"+" betyder, at bookingen fortsætter næste dag.',
+         'Tryk på en bil for detaljer og dagens bookinger. Tesla kan låses op i app’en (kun demo endnu). De øvrige biler bruger nøglen i boksen.'],
+  book: ['Vælg bil og dag, og tryk på de ledige timer, du vil have. Du kan vælge flere.',
+         'Mørke timer er optaget ifølge arket. Prisen regnes ud fra arkets timepris (hverdag/weekend).',
+         'Bemærk: bookingen gemmes ikke endnu. Book stadig i arket.'],
+  mine: ['Dine bookinger fundet i arket ud fra navnet på Profil.',
+         'Opdelt i i dag, resten af ugen, næste uge og tidligere i måneden, med timer og pris.',
+         'Kortene øverst viser dit samlede forbrug pr. måned. Siden er kun til visning.'],
+  profil: ['Skriv dit navn, som det står i arket, uden nummer (fx Jacob F), og tryk Gem.',
+           '"Opdater fra arket" henter de nyeste bookinger.',
+           'Ark-URL: indsæt et andet link for at skifte ark. Nulstil går tilbage til standardarket.']
+};
+function helpBox(view){
+  const t=HELP[view]; if(!t) return '';
+  return '<details class="pad" style="margin-top:12px"><summary style="cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:#34D399;display:inline-flex;align-items:center;gap:6px">ⓘ Sådan bruges siden</summary>'
+    + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:8px">'
+    + t.map(x=>'<div style="font-size:13px;line-height:1.5;color:#C9CDCE;margin:3px 0">'+x+'</div>').join('')+'</div></details>';
+}
+
 // ================= Skærme =================
 function cardHead(c){
   const today=state.day===todayKey(); const s=STATUS[statusOf(c)];
@@ -254,6 +277,7 @@ function renderHome(){
   const sum = today ? CARS.filter(c=>statusOf(c)==='ledig').length+' ledige nu' : CARS.reduce((s,c)=>s+bookedCount(c),0)+' timer booket';
   return '<div class="pad" style="padding-top:30px"><div class="eyebrow">GOD AFTEN'+(first?', '+esc(first):'')+'</div>'
     + '<h1 style="margin-top:5px">Delebiler</h1><div class="sub">'+(today?'I dag':dayLong(state.day).replace(/^./,ch=>ch.toUpperCase()))+' · '+sum+'</div></div>'
+    + helpBox('home')
     + dayStrip()
     + '<div class="pad" style="padding-bottom:16px">'
     + '<div class="sectlabel"><span style="font-size:12px;font-weight:700;color:#C9CDCE">TESLA</span><span style="font-size:11px;color:#34D399">lås op i app</span></div>'
@@ -303,6 +327,7 @@ function renderBook(){
     confirm='Book '+state.sel.length+(state.sel.length>1?' timer':' time')+' · '+(state.sel.length*rate(c,state.day))+' kr'; cbg='var(--accent)'; cco='#07140D'; dis=''; }
   const carPills=CARS.map(x=>'<button class="pill" data-car="'+x.id+'" style="border:none;font-family:inherit;cursor:pointer;'+(x.id===c.id?'color:#07140D;background:var(--accent)':'color:#C9CDCE;background:#1A1C1E')+'">'+x.nick+'</button>').join('');
   return '<div class="pad" style="padding-top:30px;display:flex;align-items:center;gap:8px"><button class="back" data-go="home">'+svg('back',20)+'</button><div style="font-size:20px;font-weight:700">Book en bil</div></div>'
+    + helpBox('book')
     + '<div class="daystrip" style="padding-top:12px">'+carPills+'</div>'
     + dayStrip()
     + '<div class="muted pad" style="font-size:13px;padding-top:12px;padding-bottom:8px">'+c.nick+' · '+dayLong(state.day)+' · '+rate(c,state.day)+' kr/time'+(isWeekend(state.day)?' (weekend)':'')+'</div>'
@@ -336,6 +361,7 @@ function renderMine(){
   const past=all.filter(m=>m.k<tk && m.k.slice(0,7)===tk.slice(0,7));
   const pastHTML = past.length ? '<details style="margin-top:6px"><summary class="seclbl" style="cursor:pointer;list-style:none">Tidligere i '+MONTHS[dateOf(tk).getMonth()]+' · '+past.length+(past.length===1?' booking':' bookinger')+' ▾</summary>'+past.slice().reverse().map(cardB).join('')+'</details>' : '';
   return '<div class="pad" style="padding-top:30px"><div style="display:flex;align-items:center;justify-content:space-between"><h1>Mine bookinger</h1><div class="chip" style="color:#9BA1A3;background:#242729">Kun visning</div></div><div class="sub">'+esc(state.user)+'</div></div>'
+    + helpBox('mine')
     + '<div class="pad" style="padding-bottom:16px">'
     + (monthCards ? '<div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:14px">'+monthCards+'</div>' : '')
     + sec('I dag · '+dayLong(tk), today, 'Ingen booking i dag')
@@ -350,6 +376,7 @@ function renderProfil(){
   const names={}; keys().forEach(k=>CARS.forEach(c=>bookings(c,k).forEach(b=>{ names[cleanName(b.who)]=1; })));
   const list=Object.keys(names).sort().map(n=>'<button class="pill" data-name="'+esc(n)+'" style="border:none;font-family:inherit;cursor:pointer;color:#C9CDCE;background:#242729">'+esc(n)+'</button>').join(' ');
   return '<div class="pad" style="padding-top:30px"><h1>Profil</h1><div class="sub">Dit navn bruges til at finde dine bookinger i arket.</div></div>'
+    + helpBox('profil')
     + '<div class="pad" style="padding-top:16px">'
     + '<label for="username" style="font-size:13px;color:#8A9093;display:block;margin-bottom:8px">Navn i arket (fx Jacob F)</label>'
     + '<input id="username" value="'+esc(state.user)+'" autocomplete="off" style="width:100%;background:#1A1C1E;border:1px solid #2A2D2F;border-radius:14px;padding:15px;color:#F5F6F6;font-size:16px;font-family:inherit" />'

@@ -62,16 +62,21 @@
 <script>
 // ================= Bilparken =================
 const CARS = [
-  { id:'else',  nick:'Else',  model:'Model 3',          kind:'tesla', plate:'DT 49 799', features:['602 km rækkevidde'] },
-  { id:'carl',  nick:'Carl',  model:'Model 3',          kind:'tesla', plate:'DT 24 355', features:['Krog','Kæledyr'] },
-  { id:'asger', nick:'Asger', model:'Model Y',          kind:'tesla', plate:'DV 69 756', features:['Stort bagagerum'] },
-  { id:'sonja', nick:'Sonja', model:'Model Y',          kind:'tesla', plate:'DX 40 635', features:['Autostol','Krog','Kæledyr'] },
-  { id:'kay',   nick:'Kay',   model:'Model 3 Highland', kind:'tesla', plate:'DZ 20 520', features:['Autostol'] },
-  { id:'zap',   nick:'Zap',   model:'Renault Zoe',      kind:'key',   plate:'DC 37 980', features:['Kæledyr','Helårsdæk'] },
-  { id:'zorro', nick:'Zorro', model:'Renault Zoe',      kind:'key',   plate:'DC 37 971', features:['Autostol','Helårsdæk'] },
-  { id:'ida',   nick:'Ida',   model:'VW ID.4',          kind:'key',   plate:'EL 56 245', features:['Krog','Helårsdæk'] },
-  { id:'buzz',  nick:'Buzz',  model:'VW ID. Buzz',      kind:'key',   plate:'ER 69 267', features:['Autostol','Sommerdæk'] }
+  { id:'else',  nick:'Else',  model:'Model 3',          kind:'tesla', color:'#cfe2f3', plate:'DT 49 799', range:602, info:[] },
+  { id:'carl',  nick:'Carl',  model:'Model 3',          kind:'tesla', color:'#ea9999', plate:'DT 24 355', range:491, info:['Krog','Kæledyr ok'] },
+  { id:'asger', nick:'Asger', model:'Model Y',          kind:'tesla', color:'#ffd966', plate:'DV 69 756', range:455, info:['Stort bagagerum'] },
+  { id:'sonja', nick:'Sonja', model:'Model Y',          kind:'tesla', color:'#fbbc04', plate:'DX 40 635', range:533, info:['Autostol','Krog','Kæledyr ok'] },
+  { id:'kay',   nick:'Kay',   model:'Model 3 Highland', kind:'tesla', color:'#6aa84f', plate:'DZ 20 520', range:517, info:['Autostol'] },
+  { id:'zap',   nick:'Zap',   model:'Renault Zoe',      kind:'key',   color:'#cccccc', plate:'DC 37 980', range:400, info:['Kæledyr ok','Helårsdæk'] },
+  { id:'zorro', nick:'Zorro', model:'Renault Zoe',      kind:'key',   color:'#f3f3f3', plate:'DC 37 971', range:null, info:['Autostol','Helårsdæk'] },
+  { id:'ida',   nick:'Ida',   model:'VW ID.4',          kind:'key',   color:'#999999', plate:'EL 56 245', range:460, info:['Helårsdæk','Krog'] },
+  { id:'buzz',  nick:'Buzz',  model:'VW ID. Buzz',      kind:'key',   color:'#6d9eeb', plate:'ER 69 267', range:469, info:['Autostol','Sommerdæk'] }
 ];
+// Farver, nummerplader, rækkevidde og udstyr er læst fra arket (Dec26). info opdateres live fra arkets kolonne B.
+const LONGRANGE_KM = 500;
+function carFlags(c){ const t=(c.info||[]).join(' ').toLowerCase(); return { autostol:/autostol/.test(t), krog:/krog/.test(t), kaeledyr:/kæledyr/.test(t), longrange:(c.range||0)>=LONGRANGE_KM, digital:c.kind==='tesla' }; }
+function carFeatures(c){ return (c.range?[c.range+' km']:[]).concat((c.info||[]).map(x=>x.replace(/\s*ok$/i,''))); }
+const FILTERS = [['autostol','Autostol'],['krog','Krog'],['kaeledyr','Kæledyr'],['longrange','Longrange ('+LONGRANGE_KM+'+ km)'],['digital','Digital nøgle']];
 const COLORDER = ['else','carl','asger','sonja','kay','zap','zorro','ida','buzz']; // kolonne-rækkefølgen i hver dagsblok
 
 // ================= Hele arket (Nov26, Dec26, Jan27), hentet 30. nov 2026 =================
@@ -128,6 +133,25 @@ function daysFromTab(rows, tab){
   return out;
 }
 let LAST_UPDATE=null, LOADING=false;
+const INFO_NAMES = { 'else bil':'else','carl bil':'carl','asger bil':'asger','sonja':'sonja','sonja bil':'sonja','kay':'kay','kay bil':'kay','zap':'zap','zorro':'zorro','ida bil':'ida','buzz bil':'buzz','buzz bill':'buzz' };
+function applyInfo(rows){
+  let cur=null, got=0; const acc={};
+  rows.forEach(r=>{ const v=((r[0])||'').trim(); if(!v) return;
+    const id=INFO_NAMES[v.toLowerCase()];
+    if(id){ cur=acc[id]={info:[],range:null,plate:null}; got++; return; }
+    if(!cur) return;
+    const km=v.match(/(\d{3})\s*km/i);
+    if(!cur.plate && /^[A-ZÆØÅ]{2}\s?\d{2}\s?\d{3}$/.test(v)) cur.plate=v.replace(/^([A-Z]{2})\s?(\d{2})\s?(\d{3})$/,'$1 $2 $3');
+    else if(km) cur.range=+km[1];
+    else if(v.length<40) cur.info.push(v);
+  });
+  CARS.forEach(c=>{ const x=acc[c.id]; if(x){ c.info=x.info; if(x.range) c.range=x.range; if(x.plate) c.plate=x.plate; } });
+  return got;
+}
+async function loadInfo(){
+  const t=todayKey(); const tab=TABS.find(x=>x.y+'-'+pad(x.m)===t.slice(0,7))||TABS[0];
+  try{ const r=await fetch(sheetBase()+'&sheet='+tab.name+'&range=B30:B130',{cache:'no-store'}); if(r.ok) applyInfo(parseCSV(await r.text())); }catch(e){}
+}
 async function loadSheet(manual){
   if(LOADING) return; LOADING=true; if(manual) render();
   let got=0;
@@ -140,7 +164,7 @@ async function loadSheet(manual){
     }catch(e){ /* blokeret eller offline: behold øjebliksbilledet */ }
   }
   LOADING=false;
-  if(got){ SOURCE='live'; LAST_UPDATE=new Date(); if(!DATA[state.day]) state.day=defaultDay(); }
+  if(got){ SOURCE='live'; LAST_UPDATE=new Date(); if(!DATA[state.day]) state.day=defaultDay(); await loadInfo(); }
   if(!got && SOURCE==='loading') SOURCE='failed';
   if(manual) toast(got ? 'Opdateret fra arket · '+got+' dage' : 'Kunne ikke hente arket');
   render();
@@ -188,13 +212,14 @@ function statusLine(c){
   return next ? 'Ledig · booket '+pad(next.f)+'–'+pad(next.t) : 'Ledig resten af dagen';
 }
 
-let state = { view:'home', carId:'else', sel:[], lock:'locked', user:'Jacob F', day:null };
+let state = { view:'home', carId:'else', sel:[], lock:'locked', user:'Jacob F', day:null, filterOpen:false, filters:{autostol:'begge',krog:'begge',kaeledyr:'begge',longrange:'begge',digital:'begge'} };
+function matchFilters(c){ const f=carFlags(c); return Object.keys(state.filters).every(k=>state.filters[k]==='begge' || (state.filters[k]==='ja')===f[k]); }
 try { const u=localStorage.getItem('delebil_user'); if(u) state.user=u; } catch(e){}
 state.day = defaultDay();
 
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(window.__tt); window.__tt=setTimeout(()=>t.classList.remove('show'), 2400); }
 function car(id){ return CARS.find(c=>c.id===id); }
-function featTags(c){ return (c.features||[]).map(f=>'<span class="tag">'+f+'</span>').join(''); }
+function featTags(c){ return carFeatures(c).map(f=>'<span class="tag">'+esc(f)+'</span>').join(''); }
 const ICON = {
   car:'<path d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11M5 11h14v6H5v-6zm2 3h2m8 0h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
   cal:'<path d="M7 3v3m10-3v3M4 8h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -264,7 +289,7 @@ function helpBox(view){
 function cardHead(c){
   const today=state.day===todayKey(); const s=STATUS[statusOf(c)];
   const pillR = today ? '<div class="pill" style="color:'+s.c+';background:'+s.bg+'">'+s.t+'</div>' : '';
-  return '<div class="row"><div><div style="font-size:16px;font-weight:600">'+c.nick+'</div><div class="muted" style="font-size:13px;margin-top:2px">'+c.model+'</div></div>'
+  return '<div class="row"><div><div style="font-size:16px;font-weight:600">'+c.nick+' <span class="muted" style="font-size:13px;font-weight:500">· '+esc(c.plate)+'</span></div><div class="muted" style="font-size:13px;margin-top:2px">'+c.model+'</div></div>'
     + '<div style="display:flex;gap:6px;align-items:center">'+pillR+(c.kind==='key'?'<div class="pill" style="color:#9BA1A3;background:#242729;display:flex;align-items:center;gap:4px">'+svg('lock',12)+'Nøgle</div>':'')+'</div></div>';
 }
 function cardBody(c){
@@ -325,12 +350,21 @@ function renderBook(){
   let confirm='Vælg en eller flere timer', cbg='#2A2D2F', cco='#6B7072', dis='disabled';
   if(state.sel.length){ const mn=Math.min(...state.sel), mx=Math.max(...state.sel)+1;
     confirm='Book '+state.sel.length+(state.sel.length>1?' timer':' time')+' · '+(state.sel.length*rate(c,state.day))+' kr'; cbg='var(--accent)'; cco='#07140D'; dis=''; }
-  const carPills=CARS.map(x=>'<button class="pill" data-car="'+x.id+'" style="border:none;font-family:inherit;cursor:pointer;'+(x.id===c.id?'color:#07140D;background:var(--accent)':'color:#C9CDCE;background:#1A1C1E')+'">'+x.nick+'</button>').join('');
+  const matching=CARS.filter(matchFilters);
+  if(!matchFilters(c) && matching.length){ state.carId=matching[0].id; state.sel=[]; return renderBook(); }
+  const nActive=Object.values(state.filters).filter(v=>v!=='begge').length;
+  const carPills = matching.length ? matching.map(x=>'<button class="pill" data-car="'+x.id+'" style="font-family:inherit;cursor:pointer;'+(x.id===c.id?'color:#111;background:'+x.color+';border:1px solid '+x.color+';font-weight:700':'color:'+x.color+';background:#1A1C1E;border:1px solid #2A2D2F')+'">'+x.nick+'</button>').join('') : '<div class="muted" style="font-size:13px;padding:6px 0">Ingen biler matcher filteret</div>';
+  const seg=(k,v,lbl)=>'<button data-filter="'+k+'" data-val="'+v+'" style="flex:1;border:none;font-family:inherit;font-size:12px;font-weight:600;padding:7px 0;cursor:pointer;'+(state.filters[k]===v?'background:var(--accent);color:#07140D':'background:#1A1C1E;color:#C9CDCE')+'">'+lbl+'</button>';
+  const filterHTML = '<div class="pad" style="padding-top:12px"><button data-act="togglefilter" style="width:100%;display:flex;justify-content:space-between;align-items:center;background:#141618;border:1px solid #1E2123;border-radius:12px;padding:11px 14px;color:#F5F6F6;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer"><span>Filter'+(nActive?' · '+nActive+(nActive===1?' aktivt':' aktive'):'')+'</span><span class="muted" style="font-size:12px;font-weight:500">'+matching.length+' af '+CARS.length+' biler '+(state.filterOpen?'▴':'▾')+'</span></button>'
+    + (state.filterOpen ? '<div style="background:#141618;border:1px solid #1E2123;border-top:none;border-radius:0 0 12px 12px;padding:6px 14px 12px;margin-top:-6px">'
+      + FILTERS.map(f=>'<div style="display:flex;align-items:center;gap:10px;padding-top:8px"><div style="flex:1;font-size:13px;color:#C9CDCE">'+f[1]+'</div><div style="display:flex;width:168px;border-radius:9px;overflow:hidden;border:1px solid #2A2D2F">'+seg(f[0],'ja','Ja')+seg(f[0],'nej','Nej')+seg(f[0],'begge','Begge')+'</div></div>').join('')
+      + (nActive?'<div style="text-align:right;padding-top:10px"><button class="ghostlink" data-act="resetfilter">Nulstil filter</button></div>':'')+'</div>' : '')+'</div>';
   return '<div class="pad" style="padding-top:30px;display:flex;align-items:center;gap:8px"><button class="back" data-go="home">'+svg('back',20)+'</button><div style="font-size:20px;font-weight:700">Book en bil</div></div>'
     + helpBox('book')
-    + '<div class="daystrip" style="padding-top:12px">'+carPills+'</div>'
+    + filterHTML
+    + '<div class="daystrip" style="padding-top:12px;flex-wrap:wrap">'+carPills+'</div>'
     + dayStrip()
-    + '<div class="muted pad" style="font-size:13px;padding-top:12px;padding-bottom:8px">'+c.nick+' · '+dayLong(state.day)+' · '+rate(c,state.day)+' kr/time'+(isWeekend(state.day)?' (weekend)':'')+'</div>'
+    + '<div class="muted pad" style="font-size:13px;padding-top:12px;padding-bottom:8px"><span style="color:'+c.color+';font-weight:600">'+c.nick+'</span> · '+esc(c.plate)+' · '+dayLong(state.day)+' · '+rate(c,state.day)+' kr/time'+(isWeekend(state.day)?' (weekend)':'')+'</div>'
     + '<div class="pad hourgrid">'+grid+'</div>'
     + '<div class="pad" style="display:flex;gap:16px;padding-top:12px">'
     + '<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#1C1F21;border:1px solid #2A2D2F"></span><span style="font-size:11px" class="muted">Ledig</span></div>'
@@ -421,6 +455,7 @@ document.addEventListener('click', (e)=>{
     if(v==='detail') state.lock='locked'; if(v==='book') state.sel=[];
     state.view=v; render(); document.getElementById('screen').scrollTop=0; return; }
   const dy=e.target.closest('[data-day]'); if(dy){ state.day=dy.getAttribute('data-day'); state.sel=[]; render(); return; }
+  const fb=e.target.closest('[data-filter]'); if(fb){ state.filters[fb.getAttribute('data-filter')]=fb.getAttribute('data-val'); state.sel=[]; render(); return; }
   const cp=e.target.closest('[data-car]'); if(cp){ state.carId=cp.getAttribute('data-car'); state.sel=[]; render(); return; }
   const nm=e.target.closest('[data-name]'); if(nm){ const el=document.getElementById('username'); if(el) el.value=nm.getAttribute('data-name'); return; }
   const hour=e.target.closest('[data-hour]'); if(hour){ const h=+hour.getAttribute('data-hour'), i=state.sel.indexOf(h); if(i>=0) state.sel.splice(i,1); else state.sel.push(h); render(); return; }
@@ -436,6 +471,8 @@ document.addEventListener('click', (e)=>{
     else if(a==='saveuser'){ const el=document.getElementById('username'), v=((el&&el.value)||'').trim();
       if(v){ state.user=v; try{ localStorage.setItem('delebil_user', v); }catch(err){} toast('Navn gemt: '+v); state.view='mine'; render(); } }
     else if(a==='refresh') loadSheet(true);
+    else if(a==='togglefilter'){ state.filterOpen=!state.filterOpen; render(); }
+    else if(a==='resetfilter'){ Object.keys(state.filters).forEach(k=>state.filters[k]='begge'); render(); }
     else if(a==='saveurl' || a==='reseturl'){ const el=document.getElementById('sheeturl'); const v=a==='reseturl' ? DEFAULT_SHEET_URL : ((el&&el.value)||'').trim();
       if(!sheetId(v)){ toast('Det ligner ikke et Google Sheets-link'); return; }
       SHEET_URL=v; try{ if(v===DEFAULT_SHEET_URL) localStorage.removeItem('delebil_sheet'); else localStorage.setItem('delebil_sheet', v); }catch(err){}

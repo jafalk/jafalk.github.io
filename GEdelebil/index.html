@@ -232,19 +232,19 @@ const ICON = {
 function svg(name,size){ size=size||22; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" aria-hidden="true">'+ICON[name]+'</svg>'; }
 
 // ================= Bjælker =================
-function blocksHTML(list, height, radius, color){
+function blocksHTML(list, height, radius){
   return list.map(b=>{
     const l=(b.f/24*100).toFixed(2), w=((b.t-b.f)/24*100).toFixed(2);
-    return '<div title="'+esc(cleanName(b.who))+' '+pad(b.f)+'–'+pad(b.t)+'" style="position:absolute;top:0;height:'+height+'px;left:'+l+'%;width:'+w+'%;background:'+(color||'var(--accent)')+';border-radius:'+radius+'px;box-shadow:'+(isMine(b.who)?'inset 0 0 0 2px #0E0F10,inset 0 0 0 3px #F5F6F6':'inset -1px 0 0 rgba(14,15,16,.5)')+'"></div>';
+    return '<div title="'+esc(cleanName(b.who))+' '+pad(b.f)+'–'+pad(b.t)+'" style="position:absolute;top:0;height:'+height+'px;left:'+l+'%;width:'+w+'%;background:var(--accent);border-radius:'+radius+'px;box-shadow:inset -1px 0 0 rgba(14,15,16,.5)'+(isMine(b.who)?';outline:2px solid #F5F6F6;outline-offset:-2px':'')+'"></div>';
   }).join('');
 }
 function dayBar(c){
-  return '<div style="position:relative;height:10px;margin-top:11px;background:#2A2D2F;border-radius:3px;overflow:hidden">'+blocksHTML(bookings(c),10,3,c.color)
+  return '<div style="position:relative;height:10px;margin-top:11px;background:#2A2D2F;border-radius:3px;overflow:hidden">'+blocksHTML(bookings(c),10,3)
     + '<div style="position:absolute;top:0;left:0;height:10px;width:'+dimPct(state.day)+'%;background:rgba(14,15,16,.62)"></div></div>';
 }
 function dayBarBig(c){
   const p=dimPct(state.day), today=state.day===todayKey();
-  return '<div><div style="position:relative;height:38px;background:#242729;border-radius:8px;overflow:hidden">'+blocksHTML(bookings(c),38,0,c.color)
+  return '<div><div style="position:relative;height:38px;background:#242729;border-radius:8px;overflow:hidden">'+blocksHTML(bookings(c),38,0)
     + '<div style="position:absolute;top:0;left:0;height:38px;width:'+p+'%;background:rgba(10,11,12,.6)"></div>'
     + (today?'<div style="position:absolute;top:0;height:38px;width:2px;background:#F5F6F6;left:'+p+'%"></div>':'')+'</div>'
     + '<div style="display:flex;justify-content:space-between;margin-top:7px">'+['00','06','12','18','24'].map(x=>'<span class="muted" style="font-size:11px">'+x+'</span>').join('')+'</div>'
@@ -265,7 +265,7 @@ function dayStrip(){
 
 const HELP = {
   home: ['Overblik over alle 9 biler for den valgte dag. Vælg dag i stregen øverst.',
-         'Bjælken viser døgnet 00–24 i bilens farve fra arket: farvet = booket. Tiden der er gået i dag er dæmpet. Dine egne bookinger har hvid kant.',
+         'Den grønne bjælke viser døgnet 00–24: grøn = booket. Tiden der er gået i dag er dæmpet. Dine egne bookinger har hvid kant.',
          '"+" betyder, at bookingen fortsætter næste dag.',
          'Tryk på en bil for detaljer og dagens bookinger. Tesla kan låses op i app’en (kun demo endnu). De øvrige biler bruger nøglen i boksen.'],
   book: ['Vælg bil og dag, og tryk på de ledige timer, du vil have. Du kan vælge flere.',

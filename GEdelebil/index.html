@@ -282,6 +282,9 @@ const HELP = {
                  'Vælg rolle (bruger, betroet, ansvarshavende, admin) og om personen må åbne en bil uden booking (fx service). Standard er fra.',
                  'Skriv medlemmets Google-e-mail (den de logger ind med). Uden e-mail kan man ikke logge ind. Ekstra e-mail er valgfri, fx en anden Google-konto.',
                  'I den rigtige version gemmes e-mail og roller i det private admin-ark. Her gemmes ændringer kun på telefonen.'],
+  adminbiler: ['Alle 9 biler med nummerplade, status og seneste data.',
+               'Skriv VIN for hver Tesla (17 tegn – findes i Motorregistret på nummerpladen). Kun biler med VIN på listen kan låses op.',
+               'Status: Mangler VIN · Mangler nøgle · Nøgle parret. VW og Zoe står som "Nøgle i boks". Ukendte biler fra Tesla-kontoen vises nederst.'],
   adminbro: ['Ret aftalepris og GE-pris pr. bro. GE-prisen er det, brugeren betaler.',
              'Upload Brobizz-opgørelsen som CSV. Hver passage matches med bil (nummerplade) og booking (tidspunkt) i arket.',
              'Orange = ingen booking fundet. Nederst ses beløbet pr. bruger.'],
@@ -348,8 +351,8 @@ function teleCard(c){
   const stale=teleAge(t)>120, r=teleRange(c,t);
   return '<div class="pad" style="padding-top:16px"><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.3px">BATTERI · TELEMETRI (DEMO)</div>'
     + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:8px">'
-    + '<div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font-size:26px;font-weight:700;color:'+teleColor(t)+'">'+t.soc+' %</span><span style="font-size:14px;color:#C9CDCE">'+(r?'ca. '+r+' km':'')+'</span></div>'
-    + '<div style="position:relative;height:8px;background:#2A2D2F;border-radius:4px;overflow:hidden;margin-top:8px"><div style="height:8px;width:'+t.soc+'%;background:'+teleColor(t)+'"></div></div>'
+    + '<div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font-size:15px;font-weight:600;color:'+teleColor(t)+'">'+t.soc+' %</span><span style="font-size:13px;color:#C9CDCE">'+(r?'ca. '+r+' km':'')+'</span></div>'
+    + '<div style="position:relative;height:5px;background:#2A2D2F;border-radius:3px;overflow:hidden;margin-top:6px"><div style="height:5px;width:'+t.soc+'%;background:'+teleColor(t)+'"></div></div>'
     + '<div class="muted" style="font-size:12px;margin-top:8px">'+(t.charging?'<span style="color:#38BDF8">⚡ Lader nu</span> · ':'')+(stale?'<span style="color:#F59E0B">Sidst opdateret '+teleWhen(t)+' – bilen sover eller har ikke sendt data</span>':'Opdateret '+teleWhen(t))+'</div>'
     + (t.soc<25?'<div style="margin-top:8px;font-size:13px;color:#F87171">Lavt batteri – husk at sætte den til opladning, når du afleverer.</div>':'')
     + '</div></div>';
@@ -503,13 +506,37 @@ function renderAdminBro(){
       + '<div style="padding:14px 0 4px"><button class="btn" data-act="demo" style="background:var(--accent);color:#07140D">Læg på regnskabet (demo)</button></div>'
       : '<div class="empty" style="margin-top:12px">Ingen opgørelse indlæst endnu</div>');
 }
+// ---- Biler (demo) ----
+let VINS = {};
+try { VINS = JSON.parse(localStorage.getItem('delebil_vins')||'{}')||{}; } catch(e){ VINS={}; }
+function saveVins(){ try{ localStorage.setItem('delebil_vins', JSON.stringify(VINS)); }catch(e){} }
+const PAIRED_DEMO = { asger:true };
+function renderAdminCars(){
+  const tes=CARS.filter(c=>c.kind==='tesla'), keyc=CARS.filter(c=>c.kind!=='tesla');
+  const nVin=tes.filter(c=>VINS[c.id]).length, nPair=tes.filter(c=>PAIRED_DEMO[c.id]).length;
+  const row=c=>{ const t=teleOf(c), tesla=c.kind==='tesla', paired=!!PAIRED_DEMO[c.id];
+    const st = !tesla ? ['Nøgle i boks','#9BA1A3','#242729'] : (!VINS[c.id] ? ['Mangler VIN','#F59E0B','rgba(245,158,11,.14)'] : (paired ? ['Nøgle parret','#34D399','rgba(52,211,153,.14)'] : ['Mangler nøgle','#F59E0B','rgba(245,158,11,.14)']));
+    return '<div style="background:#1A1C1E;border-radius:14px;padding:12px 14px;margin-bottom:8px">'
+      + '<div class="row"><div><div style="font-size:15px;font-weight:600"><span style="color:'+c.color+'">'+c.nick+'</span> <span class="muted" style="font-size:13px;font-weight:500">· '+esc(c.plate)+'</span></div>'
+      + '<div class="muted" style="font-size:12px;margin-top:3px">'+esc(c.model)+(t?' · '+t.soc+' % · data '+teleWhen(t):(tesla?' · ingen data':''))+'</div></div>'
+      + '<div class="pill" style="color:'+st[1]+';background:'+st[2]+'">'+st[0]+'</div></div>'
+      + (tesla ? '<input data-vin="'+c.id+'" value="'+esc(VINS[c.id]||'')+'" placeholder="VIN (17 tegn, fra Motorregistret)" maxlength="17" autocomplete="off" spellcheck="false" style="width:100%;margin-top:10px;background:#141618;border:1px solid '+(VINS[c.id]?'#2A2D2F':'rgba(245,158,11,.5)')+';border-radius:9px;padding:9px 10px;color:#F5F6F6;font-size:14px;font-family:Consolas,monospace;text-transform:uppercase"/>' : '')
+      + '</div>'; };
+  return '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.5;color:#9BA1A3">'
+    + '<div><b style="color:#C9CDCE">Teslaer:</b> '+nVin+' af '+tes.length+' med VIN · '+nPair+' med nøgle parret</div>'
+    + '<div>Kun biler på denne liste kan låses op. VIN kobler bilen fra Tesla-kontoen til bilen i arket.</div>'
+    + '<div style="margin-top:4px">I den rigtige version gemmes listen i admin-arket (fane "Biler"), og status kommer fra Tesla.</div></div>'
+    + '<div class="seclbl">Tesla</div>'+tes.map(row).join('')
+    + '<div class="seclbl">Øvrige</div>'+keyc.map(row).join('')
+    + '<div class="seclbl">Ukendte biler på Tesla-kontoen</div><div class="empty">Ingen (demo). Biler her kan ikke låses op, før de står på listen.</div>';
+}
 function renderAdmin(){
   const tab=state.adminTab||'brugere';
   const tb=(id,l)=>'<button data-tab="'+id+'" style="flex:1;border:none;font-family:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer;'+(tab===id?'background:var(--accent);color:#07140D':'background:#1A1C1E;color:#C9CDCE')+'">'+l+'</button>';
   return '<div class="pad" style="padding-top:30px"><div style="display:flex;align-items:center;justify-content:space-between"><h1>Admin</h1><div class="chip" style="color:#F59E0B;background:rgba(245,158,11,.14)">Demo</div></div><div class="sub">Kun for ansvarshavende og admin</div></div>'
-    + helpBox(tab==='bro'?'adminbro':'adminbrugere')
-    + '<div class="pad" style="padding-top:12px"><div style="display:flex;border-radius:12px;overflow:hidden;border:1px solid #2A2D2F">'+tb('brugere','Brugere')+tb('bro','Brokørsel')+'</div>'
-    + (tab==='bro'?renderAdminBro():renderAdminUsers())+'<div style="height:16px"></div></div>';
+    + helpBox(tab==='bro'?'adminbro':(tab==='biler'?'adminbiler':'adminbrugere'))
+    + '<div class="pad" style="padding-top:12px"><div style="display:flex;border-radius:12px;overflow:hidden;border:1px solid #2A2D2F">'+tb('brugere','Brugere')+tb('biler','Biler')+tb('bro','Brokørsel')+'</div>'
+    + (tab==='bro'?renderAdminBro():(tab==='biler'?renderAdminCars():renderAdminUsers()))+'<div style="height:16px"></div></div>';
 }
 
 // ================= Skærme =================
@@ -727,6 +754,9 @@ document.addEventListener('change', (e)=>{
   if(t.hasAttribute('data-role')){ const n=t.getAttribute('data-role'); ADM[n]=Object.assign(adm(n),{ role:t.value }); saveAdm(); toast(n+' er nu '+t.value+' (demo)'); render(); return; }
   if(t.hasAttribute('data-open')){ const n=t.getAttribute('data-open'); ADM[n]=Object.assign(adm(n),{ open:t.checked }); saveAdm(); toast(n+(t.checked?' må åbne uden booking':' kun med booking')+' (demo)'); render(); return; }
   if(t.hasAttribute('data-bro')){ render(); return; }
+  if(t.hasAttribute('data-vin')){ const id=t.getAttribute('data-vin'), v=t.value.trim().toUpperCase().replace(/\s/g,'');
+    if(v && !/^[A-HJ-NPR-Z0-9]{17}$/.test(v)){ toast('VIN skal være 17 tegn (uden I, O og Q)'); t.focus(); return; }
+    if(v) VINS[id]=v; else delete VINS[id]; saveVins(); toast(v?'VIN gemt for '+car(id).nick+' (demo)':'VIN fjernet'); render(); return; }
   if(t.hasAttribute('data-email') || t.hasAttribute('data-email2')){ const two=t.hasAttribute('data-email2'); const n=t.getAttribute(two?'data-email2':'data-email'); const v=t.value.trim().toLowerCase();
     if(v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ toast('Det ligner ikke en e-mail'); t.focus(); return; }
     const dup=v && Object.keys(ADM).find(k=>k!==n && (ADM[k].email===v || ADM[k].email2===v)); if(dup){ toast('E-mailen er allerede brugt af '+dup); t.value=''; return; }

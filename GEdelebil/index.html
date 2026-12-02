@@ -280,7 +280,8 @@ const HELP = {
          'Kortene øverst viser dit samlede forbrug pr. måned. Siden er kun til visning.'],
   adminbrugere: ['Alle navne fundet i bookingarket, med husstandsnummer, timer og seneste booking.',
                  'Vælg rolle (bruger, betroet, ansvarshavende, admin) og om personen må åbne en bil uden booking (fx service). Standard er fra.',
-                 'I den rigtige version kommer e-mail og roller fra det private admin-ark. Her gemmes ændringer kun på telefonen.'],
+                 'Skriv medlemmets Google-e-mail (den de logger ind med). Uden e-mail kan man ikke logge ind. Ekstra e-mail er valgfri, fx en anden Google-konto.',
+                 'I den rigtige version gemmes e-mail og roller i det private admin-ark. Her gemmes ændringer kun på telefonen.'],
   adminbro: ['Ret aftalepris og GE-pris pr. bro. GE-prisen er det, brugeren betaler.',
              'Upload Brobizz-opgørelsen som CSV. Hver passage matches med bil (nummerplade) og booking (tidspunkt) i arket.',
              'Orange = ingen booking fundet. Nederst ses beløbet pr. bruger.'],
@@ -407,9 +408,11 @@ function memberRow(x){
   return '<div style="background:#1A1C1E;border-radius:14px;padding:12px 14px;margin-bottom:8px">'
     + '<div class="row"><div><div style="font-size:15px;font-weight:600">'+esc(x.name)+'</div>'
     + '<div class="muted" style="font-size:12px;margin-top:3px">'+(x.hh?'Husstand '+esc(x.hh):'<span style="color:#F59E0B">Mangler husstand</span>')+' · '+x.hours+' t · sidst '+dayLabel(x.last)+'</div>'
-    + '<div class="muted" style="font-size:12px;margin-top:2px">E-mail: fra privat admin-ark</div></div>'
+    + '</div>'
     + '<select data-role="'+esc(x.name)+'" style="background:#242729;color:#F5F6F6;border:1px solid #2A2D2F;border-radius:9px;padding:7px 8px;font-family:inherit;font-size:13px">'
     + ROLES.map(r=>'<option value="'+r+'"'+(a.role===r?' selected':'')+'>'+r+'</option>').join('')+'</select></div>'
+    + '<div style="display:flex;gap:6px;margin-top:10px"><input type="email" data-email="'+esc(x.name)+'" value="'+esc(a.email||'')+'" placeholder="Google-e-mail til login" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;background:#141618;border:1px solid '+(a.email?'#2A2D2F':'rgba(245,158,11,.5)')+';border-radius:9px;padding:9px 10px;color:#F5F6F6;font-size:14px;font-family:inherit"/></div>'
+    + '<input type="email" data-email2="'+esc(x.name)+'" value="'+esc(a.email2||'')+'" placeholder="Ekstra e-mail (valgfri)" autocomplete="off" spellcheck="false" style="width:100%;margin-top:6px;background:#141618;border:1px solid #2A2D2F;border-radius:9px;padding:8px 10px;color:#C9CDCE;font-size:13px;font-family:inherit"/>'
     + '<label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:#C9CDCE;cursor:pointer"><input type="checkbox" data-open="'+esc(x.name)+'"'+(a.open?' checked':'')+' style="width:18px;height:18px;accent-color:#34D399"/>Må åbne uden booking</label></div>';
 }
 function memberList(){
@@ -419,14 +422,16 @@ function memberList(){
 }
 function renderAdminUsers(){
   const ms=members(); const cnt={}; ROLES.forEach(r=>cnt[r]=0); ms.forEach(x=>cnt[adm(x.name).role]++);
-  const missing=ms.filter(x=>!x.hh).length, openN=ms.filter(x=>adm(x.name).open).length;
+  const missing=ms.filter(x=>!x.hh).length, openN=ms.filter(x=>adm(x.name).open).length, noMail=ms.filter(x=>!adm(x.name).email).length;
   return '<div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:14px">'
     + ROLES.map(r=>'<span class="pill" style="color:#C9CDCE;background:#242729">'+r+' '+cnt[r]+'</span>').join('')
     + '<span class="pill" style="color:#34D399;background:rgba(52,211,153,.14)">åbner uden booking '+openN+'</span></div>'
     + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:12px;line-height:1.5;color:#9BA1A3">'
     + '<div><b style="color:#C9CDCE">Root</b> · 2 personer, nøgle offline – kan ikke sættes her</div>'
     + '<div><b style="color:#C9CDCE">Bilejer</b> · giver samtykke pr. bil (Tesla-nøgle)</div>'
-    + (missing?'<div style="color:#F59E0B;margin-top:4px">'+missing+' navne i arket uden husstandsnummer – tjek dem</div>':'')+'</div>'
+    + (missing?'<div style="color:#F59E0B;margin-top:4px">'+missing+' navne i arket uden husstandsnummer – tjek dem</div>':'')
+    + '<div style="color:'+(noMail?'#F59E0B':'#34D399')+';margin-top:4px">'+(noMail?noMail+' uden e-mail – de kan ikke logge ind':'Alle har e-mail')+'</div>'
+    + '<div style="margin-top:4px">E-mail bruges kun til login (Google eller login-link). I den rigtige version gemmes den i det private admin-ark – aldrig i det offentlige booking-ark.</div></div>'
     + '<input id="msearch" value="'+esc(state.q||'')+'" placeholder="Søg navn eller husstand" autocomplete="off" style="width:100%;margin-top:12px;background:#1A1C1E;border:1px solid #2A2D2F;border-radius:12px;padding:12px;color:#F5F6F6;font-size:15px;font-family:inherit"/>'
     + '<div class="muted" style="font-size:12px;margin:8px 0 10px">'+ms.length+' navne fundet i arket · ændringer gemmes kun på denne telefon (demo)</div>'
     + '<div id="memberlist">'+memberList()+'</div>';
@@ -722,6 +727,10 @@ document.addEventListener('change', (e)=>{
   if(t.hasAttribute('data-role')){ const n=t.getAttribute('data-role'); ADM[n]=Object.assign(adm(n),{ role:t.value }); saveAdm(); toast(n+' er nu '+t.value+' (demo)'); render(); return; }
   if(t.hasAttribute('data-open')){ const n=t.getAttribute('data-open'); ADM[n]=Object.assign(adm(n),{ open:t.checked }); saveAdm(); toast(n+(t.checked?' må åbne uden booking':' kun med booking')+' (demo)'); render(); return; }
   if(t.hasAttribute('data-bro')){ render(); return; }
+  if(t.hasAttribute('data-email') || t.hasAttribute('data-email2')){ const two=t.hasAttribute('data-email2'); const n=t.getAttribute(two?'data-email2':'data-email'); const v=t.value.trim().toLowerCase();
+    if(v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ toast('Det ligner ikke en e-mail'); t.focus(); return; }
+    const dup=v && Object.keys(ADM).find(k=>k!==n && (ADM[k].email===v || ADM[k].email2===v)); if(dup){ toast('E-mailen er allerede brugt af '+dup); t.value=''; return; }
+    ADM[n]=Object.assign(adm(n), two?{ email2:v }:{ email:v }); saveAdm(); toast(v?'E-mail gemt for '+n+' (demo)':'E-mail fjernet'); render(); return; }
   if(t.id==='brofile' && t.files && t.files[0]){ const r=new FileReader(); r.onload=()=>{ const out=parseBroCSV(String(r.result||'')); if(!out.length){ toast('Kunne ikke læse filen – tjek kolonnerne'); return; } PASS=out; toast(out.length+' passager indlæst (kun på telefonen)'); render(); }; r.readAsText(t.files[0]); }
 });
 document.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && e.target && e.target.id==='sheeturl'){ const b=document.querySelector('[data-act="saveurl"]'); if(b) b.click(); return; } if(e.key==='Enter' && e.target && e.target.id==='username'){ const b=document.querySelector('[data-act="saveuser"]'); if(b) b.click(); } });

@@ -269,6 +269,7 @@ const HELP = {
   home: ['Overblik over alle 9 biler for den valgte dag. Vælg dag i stregen øverst.',
          'Den grønne bjælke viser døgnet 00–24: grøn = booket. Tiden der er gået i dag er dæmpet. Dine egne bookinger har hvid kant.',
          '"+" betyder, at bookingen fortsætter næste dag.',
+         'Batteriet viser procent, rækkevidde og om bilen lader. Teslaerne sender det selv (demo-tal indtil Tesla er koblet på). Orange tid = gamle data.',
          'Nålen viser, hvor bilen holder. Tesla: fra GPS, når turen afsluttes. Øvrige: valgt af den, der parkerede.',
          'Tryk på en bil for detaljer og dagens bookinger. Tesla kan låses op i app’en (kun demo endnu). De øvrige biler bruger nøglen i boksen.'],
   book: ['Vælg bil og dag, og tryk på de ledige timer, du vil have. Du kan vælge flere.',
@@ -318,6 +319,39 @@ function dprofHTML(){
 function dprofReminder(){
   return '<div style="background:#141618;border:1px solid #1E2123;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#C9CDCE;text-align:center">'
     + (state.dprof ? 'Vælg profil <b style="color:#34D399">'+state.dprof+'</b> på bilens skærm' : 'Vælg din føreprofil på <span data-go="profil" style="color:#34D399;text-decoration:underline;cursor:pointer">Profil</span>, så minder vi dig om den')+'</div>';
+}
+
+// ================= Telemetri (demo) =================
+// I den rigtige version: Teslaerne sender selv procent, rækkevidde, ladestatus og position til serveren (Fleet Telemetry).
+const TELE_SEED = { else:[78,false,6], carl:[64,true,2], asger:[41,false,14], sonja:[19,false,25], kay:[90,false,190] };
+const TELE = {};
+(function(){ const now=Date.now(); Object.keys(TELE_SEED).forEach(id=>{ const t=TELE_SEED[id]; TELE[id]={ soc:t[0], charging:t[1], at:new Date(now-t[2]*60000) }; }); })();
+function teleOf(c){ return c.kind==='tesla' ? TELE[c.id] : null; }
+function teleRange(c,t){ return c.range ? Math.round(c.range*t.soc/100) : null; }
+function teleAge(t){ return Math.round((Date.now()-t.at)/60000); }
+function teleWhen(t){ const m=teleAge(t); if(m<2) return 'lige nu'; if(m<60) return m+' min siden'; return 'kl. '+pad(t.at.getHours())+':'+pad(t.at.getMinutes()); }
+function teleColor(t){ return t.soc<25 ? '#F87171' : (t.soc<50 ? '#F59E0B' : '#34D399'); }
+function batIcon(t,size){ size=size||16; const w=Math.max(1,Math.round(14*t.soc/100));
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="7" width="17" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M21.5 10.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="8.5" width="'+w+'" height="7" rx="1" fill="'+teleColor(t)+'"/></svg>'; }
+function teleLine(c){
+  const t=teleOf(c);
+  if(!t) return '';
+  const stale=teleAge(t)>120, r=teleRange(c,t);
+  return '<div style="display:flex;align-items:center;gap:7px;margin-top:8px;color:#C9CDCE;font-size:13px">'+batIcon(t)
+    + '<span><b style="color:'+teleColor(t)+'">'+t.soc+' %</b>'+(r?' · '+r+' km':'')+(t.charging?' · <span style="color:#38BDF8">⚡ lader</span>':'')
+    + ' <span class="muted" style="font-size:12px'+(stale?';color:#F59E0B':'')+'">· '+(stale?'sidst opdateret ':'')+teleWhen(t)+'</span></span></div>';
+}
+function teleCard(c){
+  const t=teleOf(c);
+  if(!t) return '<div class="pad" style="padding-top:16px"><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.3px">BATTERI</div><div class="empty" style="margin-top:8px">Ingen data for '+esc(c.model)+' endnu (kræver VW/Smartcar senere)</div></div>';
+  const stale=teleAge(t)>120, r=teleRange(c,t);
+  return '<div class="pad" style="padding-top:16px"><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.3px">BATTERI · TELEMETRI (DEMO)</div>'
+    + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:8px">'
+    + '<div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font-size:26px;font-weight:700;color:'+teleColor(t)+'">'+t.soc+' %</span><span style="font-size:14px;color:#C9CDCE">'+(r?'ca. '+r+' km':'')+'</span></div>'
+    + '<div style="position:relative;height:8px;background:#2A2D2F;border-radius:4px;overflow:hidden;margin-top:8px"><div style="height:8px;width:'+t.soc+'%;background:'+teleColor(t)+'"></div></div>'
+    + '<div class="muted" style="font-size:12px;margin-top:8px">'+(t.charging?'<span style="color:#38BDF8">⚡ Lader nu</span> · ':'')+(stale?'<span style="color:#F59E0B">Sidst opdateret '+teleWhen(t)+' – bilen sover eller har ikke sendt data</span>':'Opdateret '+teleWhen(t))+'</div>'
+    + (t.soc<25?'<div style="margin-top:8px;font-size:13px;color:#F87171">Lavt batteri – husk at sætte den til opladning, når du afleverer.</div>':'')
+    + '</div></div>';
 }
 
 // ================= P-pladser =================
@@ -481,7 +515,7 @@ function cardHead(c){
     + '<div style="display:flex;gap:6px;align-items:center">'+pillR+(c.kind==='key'?'<div class="pill" style="color:#9BA1A3;background:#242729;display:flex;align-items:center;gap:4px">'+svg('lock',12)+'Nøgle</div>':'')+'</div></div>';
 }
 function cardBody(c){
-  return bookLine(c)+parkLine(c)+dayBar(c)+'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px"><span class="muted" style="font-size:12px;margin-right:2px">'+statusLine(c)+'</span>'+featTags(c)+'</div>';
+  return bookLine(c)+teleLine(c)+parkLine(c)+dayBar(c)+'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px"><span class="muted" style="font-size:12px;margin-right:2px">'+statusLine(c)+'</span>'+featTags(c)+'</div>';
 }
 function renderHome(){
   const teslas=CARS.filter(c=>c.kind==='tesla'), others=CARS.filter(c=>c.kind==='key');
@@ -493,7 +527,7 @@ function renderHome(){
     + helpBox('home')
     + dayStrip()
     + '<div class="pad" style="padding-bottom:16px">'
-    + '<div class="sectlabel"><span style="font-size:12px;font-weight:700;color:#C9CDCE">TESLA</span><span style="font-size:11px;color:#34D399">lås op i app</span></div>'
+    + '<div class="sectlabel"><span style="font-size:12px;font-weight:700;color:#C9CDCE">TESLA</span><span style="font-size:11px;color:#34D399">lås op i app · batteri via telemetri (demo)</span></div>'
     + teslas.map(c=>'<a class="card" data-go="detail" data-id="'+c.id+'">'+cardHead(c)+cardBody(c)+'</a>').join('')
     + '<div class="sectlabel"><span style="font-size:12px;font-weight:700;color:#C9CDCE">ØVRIGE</span><span style="font-size:11px;color:#8A9093">book + nøgle · VW-API senere</span></div>'
     + others.map(c=>'<a class="card key" data-go="detail" data-id="'+c.id+'" style="cursor:pointer">'+cardHead(c)+cardBody(c)+'</a>').join('')
@@ -521,6 +555,7 @@ function renderDetail(){
     + '<div class="pad" style="padding-top:12px"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:11px"><span style="font-size:30px;font-weight:700">'+bh+' t'+bplus+'</span><span class="muted" style="font-size:13px">'+(bplus?'booket · fortsætter dagen efter':'booket '+dayLong(state.day))+'</span></div>'+dayBarBig(c)+'</div>'
     + '<div class="pad" style="padding-top:14px"><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.3px">BOOKINGER · '+esc(dayLong(state.day).toUpperCase())+'</div>'+list
     + '<div style="display:flex;gap:7px;flex-wrap:wrap;padding-top:14px">'+featTags(c)+'</div></div>'
+    + teleCard(c)
     + parkCard(c)
     + '<div style="flex:1"></div>'
     + '<div class="pad" style="padding-bottom:26px;padding-top:18px">'
@@ -553,7 +588,7 @@ function renderBook(){
     + filterHTML
     + '<div class="daystrip" style="padding-top:12px;flex-wrap:wrap">'+carPills+'</div>'
     + dayStrip()
-    + '<div class="muted pad" style="font-size:13px;padding-top:12px;padding-bottom:8px"><span style="color:'+c.color+';font-weight:600">'+c.nick+'</span> · '+esc(c.plate)+' · '+dayLong(state.day)+' · '+rate(c,state.day)+' kr/time'+(isWeekend(state.day)?' (weekend)':'')+'</div>'
+    + '<div class="muted pad" style="font-size:13px;padding-top:12px;padding-bottom:8px"><span style="color:'+c.color+';font-weight:600">'+c.nick+'</span> · '+esc(c.plate)+' · '+dayLong(state.day)+' · '+rate(c,state.day)+' kr/time'+(isWeekend(state.day)?' (weekend)':'')+(teleOf(c)?' · <span style="color:'+teleColor(teleOf(c))+'">'+teleOf(c).soc+' %</span>':'')+'</div>'
     + '<div class="pad hourgrid">'+grid+'</div>'
     + '<div class="pad" style="display:flex;gap:16px;padding-top:12px">'
     + '<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#1C1F21;border:1px solid #2A2D2F"></span><span style="font-size:11px" class="muted">Ledig</span></div>'

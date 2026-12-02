@@ -297,16 +297,17 @@ function helpBox(view){
 
 // ================= Føreprofiler =================
 const DPROF = [
-  ['Kompakt','Korte ben · lav overkrop','under 165 cm'],
-  ['Solid','Korte ben · normal overkrop','165–175 cm'],
-  ['Smidig','Normale ben · lav overkrop','170–178 cm'],
-  ['Klassisk','Normale ben · normal overkrop','178–186 cm'],
-  ['Rank','Normale ben · høj overkrop','183–190 cm'],
-  ['Gazelle','Lange ben · normal overkrop','183–192 cm'],
-  ['Viking','Lange ben · høj overkrop','over 190 cm']
+  ['Hassel','Korte ben · lav overkrop','under 165 cm'],
+  ['Røn','Korte ben · normal overkrop','165–175 cm'],
+  ['Pil','Normale ben · lav overkrop','170–178 cm'],
+  ['Birk','Normale ben · normal overkrop','178–186 cm'],
+  ['Ask','Normale ben · høj overkrop','183–190 cm'],
+  ['Poppel','Lange ben · normal overkrop','183–192 cm'],
+  ['Eg','Lange ben · høj overkrop','over 190 cm']
 ];
 state.dprof = null;
 try { state.dprof = localStorage.getItem('delebil_dprof'); } catch(e){}
+if(state.dprof && !DPROF.some(d=>d[0]===state.dprof)) state.dprof=null;
 function dprofHTML(){
   return '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:14px;margin-top:20px">'
     + '<div style="font-size:13px;font-weight:600">Føreprofil i Teslaerne</div>'

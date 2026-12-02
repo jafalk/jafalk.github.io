@@ -285,6 +285,9 @@ const HELP = {
   adminbiler: ['Alle 9 biler med nummerplade, status og seneste data.',
                'Skriv VIN for hver Tesla (17 tegn – findes i Motorregistret på nummerpladen). Kun biler med VIN på listen kan låses op.',
                'Status: Mangler VIN · Mangler nøgle · Nøgle parret. VW og Zoe står som "Nøgle i boks". Ukendte biler fra Tesla-kontoen vises nederst.'],
+  adminkobl: ['Trin 1 (én gang): send loginlinket til ejeren. Ejeren logger ind via browseren og trykker Tillad – serveren får selv svaret, ingen koder på sms.',
+              'Trin 2 (pr. bil): send parringslinket, mens ejeren sidder i bilen med nøglekortet. Når nøglen er parret, tryk Test.',
+              'Demo: "Simulér"-knapperne spiller ejerens rolle. Kræver serveren i den rigtige version.'],
   adminbro: ['Ret aftalepris og GE-pris pr. bro. GE-prisen er det, brugeren betaler.',
              'Upload Brobizz-opgørelsen som CSV. Hver passage matches med bil (nummerplade) og booking (tidspunkt) i arket.',
              'Orange = ingen booking fundet. Nederst ses beløbet pr. bruger.'],
@@ -510,11 +513,40 @@ function renderAdminBro(){
 let VINS = {};
 try { VINS = JSON.parse(localStorage.getItem('delebil_vins')||'{}')||{}; } catch(e){ VINS={}; }
 function saveVins(){ try{ localStorage.setItem('delebil_vins', JSON.stringify(VINS)); }catch(e){} }
-const PAIRED_DEMO = { asger:true };
+let KOBL = { account:'ikke', cars:{} };
+try { const k=JSON.parse(localStorage.getItem('delebil_kobl')||'null'); if(k && k.cars) KOBL=k; } catch(e){}
+function saveKobl(){ try{ localStorage.setItem('delebil_kobl', JSON.stringify(KOBL)); }catch(e){} }
+function kst(id){ return KOBL.cars[id]||'mangler'; }
+function isPaired(id){ return ['parret','testok'].indexOf(kst(id))>=0; }
+function renderAdminKobl(){
+  const tes=CARS.filter(c=>c.kind==='tesla'), acc=KOBL.account, ok=acc==='godkendt';
+  const btn=(act,label,primary,extra)=>'<button class="btn" data-act="'+act+'"'+(extra||'')+' style="font-size:14px;padding:11px;margin-top:10px;'+(primary?'background:var(--accent);color:#07140D':'background:#242729;color:#F5F6F6')+'">'+label+'</button>';
+  const accPill = ok ? ['Godkendt','#34D399','rgba(52,211,153,.14)'] : (acc==='venter' ? ['Venter på ejer','#F59E0B','rgba(245,158,11,.14)'] : ['Ikke godkendt','#9BA1A3','#242729']);
+  let h='<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.5;color:#9BA1A3">'
+    + 'Her kobles foreningens Teslaer på – uden testprogram og uden sms med koder. Ejeren skal kun bruge sin telefon og nøglekortet. <b style="color:#C9CDCE">Demo:</b> "Simulér"-knapperne står for det, ejeren gør.</div>';
+  h+='<div class="seclbl">1 · Tesla-ejerkontoen siger ja (én gang)</div>'
+    + '<div style="background:#1A1C1E;border-radius:14px;padding:12px 14px"><div class="row"><div style="font-size:15px;font-weight:600">Foreningens Tesla-ejerkonto</div><div class="pill" style="color:'+accPill[1]+';background:'+accPill[2]+'">'+accPill[0]+'</div></div>';
+  if(acc==='ikke') h+='<div class="muted" style="font-size:12px;margin-top:6px">Ejeren får et link på sms, logger ind via browseren (ikke appen) og trykker Tillad. Serveren modtager selv svaret.</div>'+btn('koblsend','Send loginlink til ejer',true);
+  else if(acc==='venter') h+='<div class="muted" style="font-size:12px;margin-top:6px">Link sendt. Venter på, at ejeren logger ind og trykker Tillad.</div>'+btn('koblsimacc','Simulér: ejeren trykkede Tillad',false)+btn('koblsend','Send linket igen',false);
+  else h+='<div class="muted" style="font-size:12px;margin-top:6px">Appen har adgang til kontoen. Ejeren kan altid fjerne adgangen i Tesla-appen (nødbremse).</div>'+btn('koblreset','Nulstil demo',false);
+  h+='</div><div class="seclbl">2 · Hver bil får nøglen (i bilen)</div>';
+  h+=tes.map(c=>{ const st=kst(c.id), noVin=!VINS[c.id];
+    const pill = st==='testok'?['Test OK','#34D399','rgba(52,211,153,.14)']:(st==='parret'?['Nøgle parret','#34D399','rgba(52,211,153,.14)']:(st==='sendt'?['Venter i bilen','#F59E0B','rgba(245,158,11,.14)']:['Mangler nøgle','#9BA1A3','#242729']));
+    let r='<div style="background:#1A1C1E;border-radius:14px;padding:12px 14px;margin-bottom:8px'+(ok?'':';opacity:.5')+'"><div class="row"><div><div style="font-size:15px;font-weight:600"><span style="color:'+c.color+'">'+c.nick+'</span> <span class="muted" style="font-size:13px;font-weight:500">· '+esc(c.plate)+'</span></div>'
+      + '<div class="muted" style="font-size:12px;margin-top:3px">'+(noVin?'<span style="color:#F59E0B">Mangler VIN – skriv den under Biler</span>':'VIN '+esc(VINS[c.id]))+'</div></div><div class="pill" style="color:'+pill[1]+';background:'+pill[2]+'">'+pill[0]+'</div></div>';
+    if(ok){
+      if(st==='mangler') r+='<div class="muted" style="font-size:12px;margin-top:6px">Ejeren sætter sig i bilen med nøglekortet. Linket åbner Tesla-appen, som spørger om GE Delebil må få en nøgle.</div>'+btn('koblpair','Send parringslink til ejer',true,' data-id="'+c.id+'"');
+      else if(st==='sendt') r+=btn('koblsimpair','Simulér: ejeren godkendte og lagde nøglekortet',false,' data-id="'+c.id+'"');
+      else if(st==='parret') r+=btn('kobltest','Test: væk · lås op · lås',true,' data-id="'+c.id+'"');
+      else r+='<div class="muted" style="font-size:12px;margin-top:6px">Klar til brug i appen.</div>';
+    }
+    return r+'</div>'; }).join('');
+  return h;
+}
 function renderAdminCars(){
   const tes=CARS.filter(c=>c.kind==='tesla'), keyc=CARS.filter(c=>c.kind!=='tesla');
-  const nVin=tes.filter(c=>VINS[c.id]).length, nPair=tes.filter(c=>PAIRED_DEMO[c.id]).length;
-  const row=c=>{ const t=teleOf(c), tesla=c.kind==='tesla', paired=!!PAIRED_DEMO[c.id];
+  const nVin=tes.filter(c=>VINS[c.id]).length, nPair=tes.filter(c=>isPaired(c.id)).length;
+  const row=c=>{ const t=teleOf(c), tesla=c.kind==='tesla', paired=isPaired(c.id);
     const st = !tesla ? ['Nøgle i boks','#9BA1A3','#242729'] : (!VINS[c.id] ? ['Mangler VIN','#F59E0B','rgba(245,158,11,.14)'] : (paired ? ['Nøgle parret','#34D399','rgba(52,211,153,.14)'] : ['Mangler nøgle','#F59E0B','rgba(245,158,11,.14)']));
     return '<div style="background:#1A1C1E;border-radius:14px;padding:12px 14px;margin-bottom:8px">'
       + '<div class="row"><div><div style="font-size:15px;font-weight:600"><span style="color:'+c.color+'">'+c.nick+'</span> <span class="muted" style="font-size:13px;font-weight:500">· '+esc(c.plate)+'</span></div>'
@@ -532,11 +564,11 @@ function renderAdminCars(){
 }
 function renderAdmin(){
   const tab=state.adminTab||'brugere';
-  const tb=(id,l)=>'<button data-tab="'+id+'" style="flex:1;border:none;font-family:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer;'+(tab===id?'background:var(--accent);color:#07140D':'background:#1A1C1E;color:#C9CDCE')+'">'+l+'</button>';
+  const tb=(id,l)=>'<button data-tab="'+id+'" style="flex:1;border:none;font-family:inherit;font-size:13px;font-weight:600;padding:10px 0;cursor:pointer;'+(tab===id?'background:var(--accent);color:#07140D':'background:#1A1C1E;color:#C9CDCE')+'">'+l+'</button>';
   return '<div class="pad" style="padding-top:30px"><div style="display:flex;align-items:center;justify-content:space-between"><h1>Admin</h1><div class="chip" style="color:#F59E0B;background:rgba(245,158,11,.14)">Demo</div></div><div class="sub">Kun for ansvarshavende og admin</div></div>'
-    + helpBox(tab==='bro'?'adminbro':(tab==='biler'?'adminbiler':'adminbrugere'))
-    + '<div class="pad" style="padding-top:12px"><div style="display:flex;border-radius:12px;overflow:hidden;border:1px solid #2A2D2F">'+tb('brugere','Brugere')+tb('biler','Biler')+tb('bro','Brokørsel')+'</div>'
-    + (tab==='bro'?renderAdminBro():(tab==='biler'?renderAdminCars():renderAdminUsers()))+'<div style="height:16px"></div></div>';
+    + helpBox(tab==='bro'?'adminbro':(tab==='biler'?'adminbiler':(tab==='kobl'?'adminkobl':'adminbrugere')))
+    + '<div class="pad" style="padding-top:12px"><div style="display:flex;border-radius:12px;overflow:hidden;border:1px solid #2A2D2F">'+tb('brugere','Brugere')+tb('biler','Biler')+tb('kobl','Kobl Tesla')+tb('bro','Brokørsel')+'</div>'
+    + (tab==='bro'?renderAdminBro():(tab==='biler'?renderAdminCars():(tab==='kobl'?renderAdminKobl():renderAdminUsers())))+'<div style="height:16px"></div></div>';
 }
 
 // ================= Skærme =================
@@ -735,6 +767,12 @@ document.addEventListener('click', (e)=>{
     else if(a==='parkopen'){ state.parkOpen=!state.parkOpen; render(); }
     else if(a==='parkother'){ const el=document.getElementById('parkother'), v=((el&&el.value)||'').trim(); if(!v){ toast('Skriv hvor bilen holder'); return; } setPark(state.carId, 'Andet: '+v, 'manual'); state.parkOpen=false; toast('P-plads gemt'); render(); }
     else if(a==='brodemo'){ PASS=demoPass(); render(); }
+    else if(a==='koblsend'){ KOBL.account='venter'; saveKobl(); toast('Loginlink sendt til ejer (demo)'); render(); }
+    else if(a==='koblsimacc'){ KOBL.account='godkendt'; saveKobl(); toast('Ejerkontoen har godkendt (demo)'); render(); }
+    else if(a==='koblreset'){ KOBL={ account:'ikke', cars:{} }; saveKobl(); toast('Demo nulstillet'); render(); }
+    else if(a==='koblpair'){ const id=act.getAttribute('data-id'); KOBL.cars[id]='sendt'; saveKobl(); toast('Parringslink sendt (demo)'); render(); }
+    else if(a==='koblsimpair'){ const id=act.getAttribute('data-id'); KOBL.cars[id]='parret'; saveKobl(); toast(car(id).nick+': nøgle parret (demo)'); render(); }
+    else if(a==='kobltest'){ const id=act.getAttribute('data-id'); KOBL.cars[id]='testok'; saveKobl(); toast(car(id).nick+' låste op og i (demo)'); render(); }
     else if(a==='togglefilter'){ state.filterOpen=!state.filterOpen; render(); }
     else if(a==='resetfilter'){ Object.keys(state.filters).forEach(k=>state.filters[k]='begge'); render(); }
     else if(a==='saveurl' || a==='reseturl'){ const el=document.getElementById('sheeturl'); const v=a==='reseturl' ? DEFAULT_SHEET_URL : ((el&&el.value)||'').trim();

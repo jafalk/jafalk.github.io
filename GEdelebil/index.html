@@ -284,6 +284,7 @@ const HELP = {
              'Upload Brobizz-opgørelsen som CSV. Hver passage matches med bil (nummerplade) og booking (tidspunkt) i arket.',
              'Orange = ingen booking fundet. Nederst ses beløbet pr. bruger.'],
   profil: ['Skriv dit navn, som det står i arket, uden nummer (fx Jacob F), og tryk Gem.',
+           'Føreprofil: vælg en af de 7 fælles profiler i Teslaerne. Ved oplåsning minder app\'en dig om, hvilken du skal vælge på bilens skærm.',
            '"Opdater fra arket" henter de nyeste bookinger.',
            'Ark-URL: indsæt et andet link for at skifte ark. Nulstil går tilbage til standardarket.']
 };
@@ -292,6 +293,30 @@ function helpBox(view){
   return '<details class="pad" style="margin-top:12px"><summary style="cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:#34D399;display:inline-flex;align-items:center;gap:6px">ⓘ Sådan bruges siden</summary>'
     + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:8px">'
     + t.map(x=>'<div style="font-size:13px;line-height:1.5;color:#C9CDCE;margin:3px 0">'+x+'</div>').join('')+'</div></details>';
+}
+
+// ================= Føreprofiler =================
+const DPROF = [
+  ['Kompakt','Korte ben · lav overkrop','under 165 cm'],
+  ['Solid','Korte ben · normal overkrop','165–175 cm'],
+  ['Smidig','Normale ben · lav overkrop','170–178 cm'],
+  ['Klassisk','Normale ben · normal overkrop','178–186 cm'],
+  ['Rank','Normale ben · høj overkrop','183–190 cm'],
+  ['Gazelle','Lange ben · normal overkrop','183–192 cm'],
+  ['Viking','Lange ben · høj overkrop','over 190 cm']
+];
+state.dprof = null;
+try { state.dprof = localStorage.getItem('delebil_dprof'); } catch(e){}
+function dprofHTML(){
+  return '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:14px;margin-top:20px">'
+    + '<div style="font-size:13px;font-weight:600">Føreprofil i Teslaerne</div>'
+    + '<div class="muted" style="font-size:12px;margin-top:4px;line-height:1.5">Vælg den profil, der passer dig. App\'en kan ikke indstille bilen – den minder dig om, hvilken profil du skal trykke på, på bilens skærm.</div>'
+    + DPROF.map(d=>'<button data-dprof="'+d[0]+'" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;margin-top:8px;padding:11px 13px;border-radius:12px;font-family:inherit;cursor:pointer;'+(state.dprof===d[0]?'background:rgba(52,211,153,.14);border:1px solid #34D399;color:#F5F6F6':'background:#1A1C1E;border:1px solid #2A2D2F;color:#C9CDCE')+'"><span><span style="font-size:15px;font-weight:600;color:#F5F6F6">'+d[0]+'</span><span style="display:block;font-size:12px;color:#8A9093;margin-top:2px">'+d[1]+'</span></span><span style="font-size:12px;color:#8A9093">'+d[2]+'</span></button>').join('')
+    + '<div style="margin-top:12px;font-size:12px;line-height:1.5;color:#9BA1A3"><b style="color:#C9CDCE">Kørestil:</b> standard i alle profiler (acceleration Standard, stopmodus Hold, styring Standard). Ændrer du noget under turen, så sæt det tilbage.<br><b style="color:#C9CDCE">Sæde og rat:</b> justerer du, så tryk <b style="color:#C9CDCE">Gendan</b> – ikke Gem.</div></div>';
+}
+function dprofReminder(){
+  return '<div style="background:#141618;border:1px solid #1E2123;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#C9CDCE;text-align:center">'
+    + (state.dprof ? 'Vælg profil <b style="color:#34D399">'+state.dprof+'</b> på bilens skærm' : 'Vælg din føreprofil på <span data-go="profil" style="color:#34D399;text-decoration:underline;cursor:pointer">Profil</span>, så minder vi dig om den')+'</div>';
 }
 
 // ================= P-pladser =================
@@ -485,7 +510,7 @@ function renderDetail(){
     ? bookings(c).map(b=>'<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1A1C1E;font-size:14px"><span style="color:#C9CDCE">'+pad(b.f)+':00–'+pad(b.t)+':00</span><span style="font-weight:'+(isMine(b.who)?'700':'500')+';color:'+(isMine(b.who)?'#34D399':'#C9CDCE')+'">'+esc(cleanName(b.who))+(isMine(b.who)?' (dig)':'')+'</span></div>').join('')
     : '<div class="muted" style="font-size:14px;padding:10px 0">Ingen bookinger</div>';
   const action = c.kind==='tesla'
-    ? '<button class="btn" data-act="unlock" style="background:'+primaryBg+';color:'+primaryColor+'">'+primaryLabel+'</button><div class="muted" style="font-size:13px;text-align:center;margin-top:12px">'+helper+'</div><div style="text-align:center;margin-top:14px"><button class="ghostlink" data-act="demo">Brug nøglekort i stedet</button></div>'
+    ? dprofReminder()+'<button class="btn" data-act="unlock" style="background:'+primaryBg+';color:'+primaryColor+'">'+primaryLabel+'</button><div class="muted" style="font-size:13px;text-align:center;margin-top:12px">'+helper+'</div><div style="text-align:center;margin-top:14px"><button class="ghostlink" data-act="demo">Brug nøglekort i stedet</button></div>'
     : '<div class="empty" style="margin:0">'+svg('lock',16)+' Ingen fjernadgang — nøglen ligger i boksen</div>';
   return '<div class="pad" style="padding-top:30px;display:flex;justify-content:space-between;align-items:center">'
     + '<button class="back" data-go="home">'+svg('back',18)+' Oversigt</button>'
@@ -579,6 +604,7 @@ function renderProfil(){
     + '<input id="username" value="'+esc(state.user)+'" autocomplete="off" style="width:100%;background:#1A1C1E;border:1px solid #2A2D2F;border-radius:14px;padding:15px;color:#F5F6F6;font-size:16px;font-family:inherit" />'
     + '<button class="btn" data-act="saveuser" style="background:var(--accent);color:#07140D;margin-top:14px">Gem</button>'
     + '<div class="muted" style="font-size:13px;margin-top:16px">Skriv navnet uden nummer, som det står i arket.</div>'
+    + dprofHTML()
     + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:14px;margin-top:20px">'
     + '<div style="font-size:13px;font-weight:600">Data fra arket</div>'
     + '<div class="muted" style="font-size:13px;margin-top:6px">'+(SOURCE==='live'&&LAST_UPDATE ? 'Senest hentet kl. '+pad(LAST_UPDATE.getHours())+':'+pad(LAST_UPDATE.getMinutes())+' · '+keys().length+' dage' : (LOADING?'Henter …':'Ikke hentet endnu'))+'</div>'
@@ -619,6 +645,7 @@ document.addEventListener('click', (e)=>{
     if(v==='detail'){ state.lock='locked'; state.parkOpen=false; } if(v==='book') state.sel=[];
     state.view=v; render(); document.getElementById('screen').scrollTop=0; return; }
   const pk=e.target.closest('[data-park]'); if(pk){ setPark(state.carId, pk.getAttribute('data-park'), 'manual'); state.parkOpen=false; toast('P-plads gemt (kun på denne telefon)'); render(); return; }
+  const dp=e.target.closest('[data-dprof]'); if(dp){ state.dprof=dp.getAttribute('data-dprof'); try{ localStorage.setItem('delebil_dprof', state.dprof); }catch(err){} toast('Føreprofil: '+state.dprof); render(); return; }
   const tbb=e.target.closest('[data-tab]'); if(tbb){ state.adminTab=tbb.getAttribute('data-tab'); render(); return; }
   const dy=e.target.closest('[data-day]'); if(dy){ state.day=dy.getAttribute('data-day'); state.sel=[]; render(); return; }
   const fb=e.target.closest('[data-filter]'); if(fb){ state.filters[fb.getAttribute('data-filter')]=fb.getAttribute('data-val'); state.sel=[]; render(); return; }
@@ -628,9 +655,9 @@ document.addEventListener('click', (e)=>{
   const act=e.target.closest('[data-act]');
   if(act){ const a=act.getAttribute('data-act');
     if(a==='unlock'){
-      if(state.lock==='locked'){ state.lock='unlocked'; toast('Demo — ingen rigtig oplåsning endnu (v2: Tesla Fleet API)'); }
+      if(state.lock==='locked'){ state.lock='unlocked'; toast(state.dprof?'Låst op (demo) · vælg '+state.dprof+' på skærmen':'Demo — ingen rigtig oplåsning endnu'); }
       else if(state.lock==='unlocked'){ state.lock='driving'; toast('Demo — kørsel ikke aktiveret'); }
-      else { state.lock='locked'; const c=car(state.carId); setPark(c.id, PLACES[Math.floor(Math.random()*5)], 'gps'); toast('Demo — tur afsluttet · GPS: '+parkText(c)); }
+      else { state.lock='locked'; const c=car(state.carId); setPark(c.id, PLACES[Math.floor(Math.random()*5)], 'gps'); toast('Tur afsluttet (demo) · GPS: '+parkText(c)+' · husk kørestil standard'); }
       render();
     }
     else if(a==='bookconfirm') toast('Demo — booking gemmes ikke i arket endnu');

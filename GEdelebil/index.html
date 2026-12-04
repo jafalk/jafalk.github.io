@@ -764,7 +764,7 @@ function renderBook(){
   for(let h=0;h<24;h++){
     if(taken.indexOf(h)>=0) grid+='<button class="hour taken" disabled>'+pad(h)+'</button>';
     else if(freed[h]!==undefined){ const on=state.sel.indexOf(h)>=0;
-      grid+='<button class="hour'+(on?' sel':'')+'" data-hour="'+h+'" title="Frigivet af '+esc(freed[h])+'" style="padding:5px 0 4px;line-height:1.15;'+(on?'':'border:1.5px dashed var(--accent);background:rgba(52,211,153,.08)')+'">'+pad(h)+'<span style="display:block;font-size:10px;font-weight:500;'+(on?'':'color:#9BA1A3;')+'text-decoration:line-through">'+esc(freed[h])+'</span></button>'; }
+      grid+='<button class="hour'+(on?' sel':'')+'" data-hour="'+h+'" title="Frigivet af '+esc(freed[h])+'"><s>'+pad(h)+'</s></button>'; }
     else grid+='<button class="hour'+(state.sel.indexOf(h)>=0?' sel':'')+'" data-hour="'+h+'">'+pad(h)+'</button>';
   }
   let confirm='Vælg en eller flere timer', cbg='#2A2D2F', cco='#6B7072', dis='disabled';
@@ -789,7 +789,7 @@ function renderBook(){
     + '<div class="pad" style="display:flex;gap:16px;padding-top:12px">'
     + '<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#1C1F21;border:1px solid #2A2D2F"></span><span style="font-size:11px" class="muted">Ledig</span></div>'
     + '<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#17191B"></span><span style="font-size:11px" class="muted">Optaget (fra arket)</span></div>'
-    + '<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;border:1.5px dashed var(--accent);box-sizing:border-box"></span><span style="font-size:11px" class="muted">Frigivet (overstreget) – kan tages</span></div>'
+    + '<div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px" class="muted"><s>17</s> = frigivet, kan tages</span></div>'
     + '<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:var(--accent)"></span><span style="font-size:11px" class="muted">Valgt</span></div></div>'
     + '<div style="flex:1"></div>'
     + ekstraHTML(state.day)

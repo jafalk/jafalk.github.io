@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GE Delebil (staging)</title>
+<title>GE Delebil (demonstrator)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
   :root{ --accent:#34D399; }
@@ -871,7 +871,7 @@ function render(){
   else s.innerHTML=renderProfil();
   document.querySelectorAll('.daystrip').forEach((el,i)=>{ if(keepX[i]!=null) el.scrollLeft=keepX[i]; });
   document.getElementById('nav').innerHTML=renderNav();
-  document.getElementById('demobar').textContent='STAGING · knapper er attrapper · '+(SOURCE==='live'?'data live fra arket':(SOURCE==='loading'||LOADING?'henter data fra arket …':'kunne ikke hente arket – prøv Opdater på Profil'));
+  document.getElementById('demobar').textContent='DEMONSTRATOR · knapper er attrapper · '+(SOURCE==='live'?'data live fra arket':(SOURCE==='loading'||LOADING?'henter data fra arket …':'kunne ikke hente arket – prøv Opdater på Profil'));
 }
 
 document.addEventListener('click', (e)=>{

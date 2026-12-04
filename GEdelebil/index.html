@@ -122,7 +122,7 @@ function daysFromTab(rows, tab){
       const col=start+j, list=[]; let cur=null;
       for(let h=0;h<24;h++){
         const v=((hourRows[h]||[])[col]||'').trim();
-        if(v && cur && cur.who===v && cur.t===h) cur.t=h+1;
+        if(v && cur && cur.who===v && cur.t===h && !cur.struck) cur.t=h+1;
         else if(v){ cur={f:h,t:h+1,who:v}; list.push(cur); }
         else cur=null;
       }
@@ -193,8 +193,25 @@ const STATUS = { ledig:{ t:'Ledig', c:'#34D399', bg:'rgba(52,211,153,.14)' }, 'i
 function esc(s){ return String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
 function cleanName(who){ return String(who||'').replace(/\d+\.?/g,' ').replace(/\./g,' ').replace(/\s+/g,' ').trim(); }
 function isMine(who){ return cleanName(who).toLowerCase() === cleanName(state.user).toLowerCase(); }
-function bookings(c,k){ k=k||state.day; return (DATA[k]&&DATA[k][c.id])||[]; }
-function bookedCount(c,k){ return bookings(c,k).reduce((s,b)=>s+(b.t-b.f),0); }
+function bookingsRaw(c,k){ k=k||state.day; return (DATA[k]&&DATA[k][c.id])||[]; }
+// Overstregede navne i arket = frigivet tid. I den rigtige version læser serveren overstregningen fra arket.
+// Staging: "Vis eksempel" på Profil markerer de sidste 2 timer af bookinger på 4+ timer som frigivet.
+let DEMO_STRUCK = false; try { DEMO_STRUCK = localStorage.getItem('delebil_demostruck')==='1'; } catch(e){}
+function bookings(c,k){
+  const l=bookingsRaw(c,k);
+  if(!DEMO_STRUCK) return l;
+  const out=[]; l.forEach(b=>{ if(!b.struck && b.t-b.f>=4){ out.push({f:b.f,t:b.t-2,who:b.who}); out.push({f:b.t-2,t:b.t,who:b.who,struck:true}); } else out.push(b); });
+  return out;
+}
+function unlockWindow(c){
+  const tk=todayKey(), h=nowH();
+  const mine=bookings(c,tk).filter(b=>isMine(b.who) && !b.struck);
+  const active=mine.find(b=>h>=b.f-0.5 && h<b.t);
+  if(active) return { ok:true, b:active };
+  const next=mine.find(b=>b.f-0.5>h);
+  return { ok:false, next:next||null };
+}
+function bookedCount(c,k){ return bookings(c,k).reduce((s,b)=>s+(b.struck?0:(b.t-b.f)),0); }
 function toMid(c,k){
   k=k||state.day; const last=bookings(c,k).find(b=>b.t===24); if(!last) return false;
   const nk=addDays(k,1); if(!DATA[nk]) return true;
@@ -237,6 +254,7 @@ function svg(name,size){ size=size||22; return '<svg width="'+size+'" height="'+
 function blocksHTML(list, height, radius){
   return list.map(b=>{
     const l=(b.f/24*100).toFixed(2), w=((b.t-b.f)/24*100).toFixed(2);
+    if(b.struck) return '<div title="Frigivet: '+esc(cleanName(b.who))+' '+pad(b.f)+'–'+pad(b.t)+'" style="position:absolute;top:0;height:'+height+'px;left:'+l+'%;width:'+w+'%;box-sizing:border-box;background:rgba(52,211,153,.10);border:1.5px dashed var(--accent);border-radius:'+radius+'px"></div>';
     return '<div title="'+esc(cleanName(b.who))+' '+pad(b.f)+'–'+pad(b.t)+'" style="position:absolute;top:0;height:'+height+'px;left:'+l+'%;width:'+w+'%;background:var(--accent);border-radius:'+radius+'px;box-shadow:inset -1px 0 0 rgba(14,15,16,.5)'+(isMine(b.who)?';outline:2px solid #F5F6F6;outline-offset:-2px':'')+'"></div>';
   }).join('');
 }
@@ -271,6 +289,8 @@ const HELP = {
          '"+" betyder, at bookingen fortsætter næste dag.',
          'Batteriet viser procent, rækkevidde og om bilen lader. Teslaerne sender det selv (demo-tal indtil Tesla er koblet på). Orange tid = gamle data.',
          'Parkering: vores 6 ladepladser i P-hus Ejler Bille, 1. sal (med stik i). P-pladsen ved GE kun med over 60 %. Rød tekst = bilen skal lade.',
+         'Stiplet i baren = frigivet tid (navnet er overstreget i arket) – den kan tages.',
+         'Lås op åbner en halv time før din booking.',
          'Nålen viser, hvor bilen holder. Tesla: fra GPS, når turen afsluttes. Øvrige: valgt af den, der parkerede.',
          'Tryk på en bil for detaljer og dagens bookinger. Tesla kan låses op i app’en (kun demo endnu). De øvrige biler bruger nøglen i boksen.'],
   book: ['Vælg bil og dag, og tryk på de ledige timer, du vil have. Du kan vælge flere.',
@@ -622,10 +642,14 @@ function renderDetail(){
   else if(state.lock==='unlocked'){ primaryLabel='Start kørsel'; primaryBg='var(--accent)'; primaryColor='#07140D'; helper='Du har ~2 min til at sætte dig ind og køre.'; chip=['Ulåst','#34D399','rgba(52,211,153,.14)']; }
   else { primaryLabel='Afslut tur'; primaryBg='#2A2D2F'; primaryColor='#F5F6F6'; helper='God tur! Parkér og afslut, når du er færdig.'; chip=['Kører','#38BDF8','rgba(56,189,248,.14)']; }
   const list = bookings(c).length
-    ? bookings(c).map(b=>'<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1A1C1E;font-size:14px"><span style="color:#C9CDCE">'+pad(b.f)+':00–'+pad(b.t)+':00</span><span style="font-weight:'+(isMine(b.who)?'700':'500')+';color:'+(isMine(b.who)?'#34D399':'#C9CDCE')+'">'+esc(cleanName(b.who))+(isMine(b.who)?' (dig)':'')+'</span></div>').join('')
+    ? bookings(c).map(b=>'<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1A1C1E;font-size:14px"><span style="color:#C9CDCE">'+pad(b.f)+':00–'+pad(b.t)+':00</span>'
+      + (b.struck ? '<span style="color:#9BA1A3"><s>'+esc(cleanName(b.who))+'</s> · <span style="color:#34D399">frigivet – kan tages</span></span>'
+                  : '<span style="font-weight:'+(isMine(b.who)?'700':'500')+';color:'+(isMine(b.who)?'#34D399':'#C9CDCE')+'">'+esc(cleanName(b.who))+(isMine(b.who)?' (dig)':'')+'</span>')+'</div>').join('')
     : '<div class="muted" style="font-size:14px;padding:10px 0">Ingen bookinger</div>';
+  const uw=unlockWindow(c), blocked = state.lock==='locked' && !uw.ok;
+  if(blocked){ primaryBg='#242729'; primaryColor='#6B7173'; helper = uw.next ? 'Kan låses op fra kl. '+pad(Math.floor(uw.next.f-0.5))+':'+((uw.next.f-0.5)%1?'30':'00')+' – en halv time før din booking.' : 'Du har ingen booking på '+c.nick+' i dag. Lås op åbner en halv time før din booking.'; }
   const action = c.kind==='tesla'
-    ? dprofReminder()+'<button class="btn" data-act="unlock" style="background:'+primaryBg+';color:'+primaryColor+'">'+primaryLabel+'</button><div class="muted" style="font-size:13px;text-align:center;margin-top:12px">'+helper+'</div><div style="text-align:center;margin-top:14px"><button class="ghostlink" data-act="demo">Brug nøglekort i stedet</button></div>'
+    ? dprofReminder()+'<button class="btn" data-act="'+(blocked?'unlockblocked':'unlock')+'" style="background:'+primaryBg+';color:'+primaryColor+'">'+primaryLabel+'</button><div class="muted" style="font-size:13px;text-align:center;margin-top:12px">'+helper+'</div>'+(blocked?'<div style="text-align:center;margin-top:8px"><button class="ghostlink" data-act="unlock">Demo: prøv alligevel</button></div>':'')+'<div style="text-align:center;margin-top:14px"><button class="ghostlink" data-act="demo">Brug nøglekort i stedet</button></div>'
     : '<div class="empty" style="margin:0">'+svg('lock',16)+' Ingen fjernadgang — nøglen ligger i boksen</div>';
   return '<div class="pad" style="padding-top:30px;display:flex;justify-content:space-between;align-items:center">'
     + '<button class="back" data-go="home">'+svg('back',18)+' Oversigt</button>'
@@ -645,7 +669,7 @@ function renderDetail(){
 
 function renderBook(){
   const c=car(state.carId); const taken=[];
-  bookings(c).forEach(b=>{ for(let h=b.f;h<b.t;h++) taken.push(h); });
+  bookings(c).forEach(b=>{ if(b.struck) return; for(let h=b.f;h<b.t;h++) taken.push(h); });
   let grid='';
   for(let h=0;h<24;h++){
     if(taken.indexOf(h)>=0) grid+='<button class="hour taken" disabled>'+pad(h)+'</button>';
@@ -683,11 +707,11 @@ function renderMine(){
   const weekEnd=addDays(tk,6-dow), nextStart=addDays(weekEnd,1), nextEnd=addDays(weekEnd,7);
   const all=[];
   keys().forEach(k=>CARS.forEach(c=>bookings(c,k).forEach(b=>{ if(isMine(b.who)) all.push({k:k,c:c,b:b}); })));
-  const cardB = m => { const hrs=m.b.t-m.b.f; return '<div style="background:#1A1C1E;border-radius:16px;padding:13px 15px;margin-bottom:8px">'
+  const cardB = m => { const hrs=m.b.t-m.b.f; return '<div style="background:#1A1C1E;border-radius:16px;padding:13px 15px;margin-bottom:8px'+(m.b.struck?';border:1px dashed #34D399':'')+'">'+(m.b.struck?'<div style="font-size:12px;color:#34D399;margin-bottom:6px">Frigivet (overstreget) – du betaler, medmindre en anden tager tiden</div>':'')
     + '<div class="row"><div><div style="font-size:15px;font-weight:600">'+m.c.nick+' <span class="muted" style="font-weight:400;font-size:13px">· '+m.c.model+'</span></div>'
     + '<div class="muted" style="font-size:13px;margin-top:3px">'+dayShort(m.k)+' · '+pad(m.b.f)+':00–'+pad(m.b.t)+':00</div></div>'
     + '<div class="pill" style="color:#9BA1A3;background:#242729">'+hrs+' t · '+(hrs*rate(m.c,m.k))+' kr</div></div>'
-    + '<div style="position:relative;height:6px;margin-top:10px;background:#2A2D2F;border-radius:3px;overflow:hidden"><div style="position:absolute;top:0;height:6px;left:'+(m.b.f/24*100).toFixed(2)+'%;width:'+(hrs/24*100).toFixed(2)+'%;background:var(--accent)"></div><div style="position:absolute;top:0;left:0;height:6px;width:'+dimPct(m.k)+'%;background:rgba(26,28,30,.6)"></div></div></div>'; };
+    + '<div style="position:relative;height:6px;margin-top:10px;background:#2A2D2F;border-radius:3px;overflow:hidden"><div style="position:absolute;top:0;height:6px;left:'+(m.b.f/24*100).toFixed(2)+'%;width:'+(hrs/24*100).toFixed(2)+'%;box-sizing:border-box;'+(m.b.struck?'border:1.5px dashed var(--accent);background:rgba(52,211,153,.10)':'background:var(--accent)')+'"></div><div style="position:absolute;top:0;left:0;height:6px;width:'+dimPct(m.k)+'%;background:rgba(26,28,30,.6)"></div></div></div>'; };
   const sec = (title, items, emptyTxt) => '<div class="seclbl">'+title+'</div>'+(items.length?items.map(cardB).join(''):'<div class="empty">'+emptyTxt+'</div>');
   const today=all.filter(m=>m.k===tk), rest=all.filter(m=>m.k>tk && m.k<=weekEnd), next=all.filter(m=>m.k>=nextStart && m.k<=nextEnd), later=all.filter(m=>m.k>nextEnd);
   const sumH = a => a.reduce((s,m)=>s+(m.b.t-m.b.f),0);
@@ -721,6 +745,7 @@ function renderProfil(){
     + '<button class="btn" data-act="saveuser" style="background:var(--accent);color:#07140D;margin-top:14px">Gem</button>'
     + '<div class="muted" style="font-size:13px;margin-top:16px">Skriv navnet uden nummer, som det står i arket.</div>'
     + dprofHTML()
+    + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.5;color:#9BA1A3"><b style="color:#C9CDCE">Frigivet tid (overstreget i arket)</b> vises stiplet i barerne. Den kan tages af andre; tager ingen den, betaler den, der havde booket.<div style="margin-top:8px"><button class="ghostlink" data-act="demostruck" style="padding:0;color:#34D399">'+(DEMO_STRUCK?'Skjul eksempel':'Vis eksempel (demo)')+'</button></div></div>'
     + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:14px;margin-top:20px">'
     + '<div style="font-size:13px;font-weight:600">Data fra arket</div>'
     + '<div class="muted" style="font-size:13px;margin-top:6px">'+(SOURCE==='live'&&LAST_UPDATE ? 'Senest hentet kl. '+pad(LAST_UPDATE.getHours())+':'+pad(LAST_UPDATE.getMinutes())+' · '+keys().length+' dage' : (LOADING?'Henter …':'Ikke hentet endnu'))+'</div>'
@@ -780,6 +805,8 @@ document.addEventListener('click', (e)=>{
     else if(a==='saveuser'){ const el=document.getElementById('username'), v=((el&&el.value)||'').trim();
       if(v){ state.user=v; try{ localStorage.setItem('delebil_user', v); }catch(err){} toast('Navn gemt: '+v); state.view='mine'; render(); } }
     else if(a==='refresh') loadSheet(true);
+    else if(a==='unlockblocked') toast('Lås op åbner en halv time før din booking');
+    else if(a==='demostruck'){ DEMO_STRUCK=!DEMO_STRUCK; try{ localStorage.setItem('delebil_demostruck', DEMO_STRUCK?'1':'0'); }catch(e){} toast(DEMO_STRUCK?'Eksempel på frigivet tid vist':'Eksempel skjult'); render(); }
     else if(a==='parkopen'){ state.parkOpen=!state.parkOpen; render(); }
     else if(a==='parkother'){ const el=document.getElementById('parkother'), v=((el&&el.value)||'').trim(); if(!v){ toast('Skriv hvor bilen holder'); return; } setPark(state.carId, 'Andet: '+v, 'manual'); state.parkOpen=false; toast('P-plads gemt'); render(); }
     else if(a==='brodemo'){ PASS=demoPass(); render(); }

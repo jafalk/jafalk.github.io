@@ -75,7 +75,7 @@ const CARS = [
 // Farver, nummerplader, rækkevidde og udstyr er læst fra arket (Dec26). info opdateres live fra arkets kolonne B.
 const LONGRANGE_KM = 500;
 function carFlags(c){ const t=(c.info||[]).join(' ').toLowerCase(); return { autostol:/autostol/.test(t), krog:/krog/.test(t), kaeledyr:/kæledyr/.test(t), storbagage:/stort bagagerum/.test(t), longrange:(c.range||0)>=LONGRANGE_KM, digital:c.kind==='tesla' }; }
-function plateHTML(p){ return '<span style="display:inline-block;background:#FFFFFF;color:#111;border:1.5px solid #C8102E;border-radius:4px;padding:0 5px;font-size:11px;font-weight:700;letter-spacing:.5px;line-height:16px;font-family:inherit;vertical-align:1px;white-space:nowrap">'+esc(p||'')+'</span>'; }
+function plateHTML(p){ return '<span class="muted" style="font-size:13px;font-weight:500">· '+esc(p||'')+'</span>'; }
 function carFeatures(c){ return (c.range?[c.range+' km']:[]).concat((c.info||[]).map(x=>x.replace(/\s*ok$/i,''))); }
 const FILTERS = [['autostol','Autostol'],['krog','Krog'],['kaeledyr','Kæledyr'],['storbagage','Stort bagagerum'],['longrange','Longrange ('+LONGRANGE_KM+'+ km)'],['digital','Digital nøgle']];
 const COLORDER = ['else','carl','asger','sonja','kay','zap','zorro','ida','buzz']; // kolonne-rækkefølgen i hver dagsblok
@@ -221,10 +221,10 @@ async function loadStruck(){
 
 // ================= Ekstraudstyr (fanen "Ekstra") =================
 const EXTRAS = [
-  ['Tagboks','foran cykelkælderen – kun til Sonja, mindst 2 personer'],
-  ['Snekæder','cykelkælderen på "bilhylden"'],
-  ['Madras','barnevognsrummet'],
-  ['Cykelstativ','i det hemmelige bagagerum på Carl']
+  ['Tagboks','foran cykelkælderen – kun til Sonja, mindst 2 personer', 'sonja'],
+  ['Snekæder','cykelkælderen på "bilhylden"', null],
+  ['Madras','barnevognsrummet', null],
+  ['Cykelstativ','i det hemmelige bagagerum på Carl', null]
 ];
 const EKSTRA = {}; // dag -> tekst
 async function loadEkstra(){
@@ -236,7 +236,21 @@ async function loadEkstra(){
       Object.keys(monCol).forEach(m=>{ const v=String(r[monCol[m]]||'').trim(); if(v) EKSTRA['2026-'+pad(+m)+'-'+pad(d)]=v; }); });
   }catch(e){}
 }
+function extraTaken(name,k){ const v=(EKSTRA[k]||'').toLowerCase(); return v.indexOf(name.toLowerCase().slice(0,5))>=0 ? EKSTRA[k] : ''; }
 function ekstraHTML(k){
+  const c=car(state.carId); state.extras=state.extras||[];
+  const pills=EXTRAS.map(x=>{ const only=x[2] && x[2]!==c.id, taken=extraTaken(x[0],k), on=state.extras.indexOf(x[0])>=0;
+    const st = only ? 'background:#1A1C1E;color:#5B6163;border:1px dashed #2A2D2F;cursor:not-allowed' : (on ? 'background:var(--accent);color:#07140D;border:1px solid var(--accent)' : 'background:#1A1C1E;color:#C9CDCE;border:1px solid #2A2D2F');
+    return '<button class="pill" '+(only?'disabled':'data-extra="'+x[0]+'"')+' style="font-family:inherit;cursor:pointer;'+st+'">'+(on?'✓ ':'')+x[0]+(taken&&!on?' ·  optaget?':'')+'</button>'; }).join('');
+  const chosen=EXTRAS.filter(x=>state.extras.indexOf(x[0])>=0);
+  return '<div class="pad" style="padding-top:16px"><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.3px">EKSTRAUDSTYR TIL BOOKINGEN</div>'
+    + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+pills+'</div>'
+    + (c.id!=='sonja'?'<div class="muted" style="font-size:12px;margin-top:6px">Tagboks kan kun bruges på Sonja (faste tagbøjler).</div>':'')
+    + chosen.map(x=>'<div style="display:flex;gap:8px;margin-top:8px;font-size:13px"><b style="min-width:86px;color:#C9CDCE">'+x[0]+'</b><span class="muted">ligger '+esc(x[1])+(extraTaken(x[0],k)?' · <span style="color:#F59E0B">arket nævner: '+esc(extraTaken(x[0],k))+'</span>':'')+'</span></div>').join('')
+    + (EKSTRA[k]?'<div class="muted" style="font-size:12px;margin-top:10px">Allerede booket '+esc(dayShort(k))+' i fanen "Ekstra": '+esc(EKSTRA[k])+'</div>':'')
+    + '</div>';
+}
+function ekstraHTML_old(k){
   const v=EKSTRA[k];
   return '<div class="pad" style="padding-top:16px"><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.3px">EKSTRAUDSTYR</div>'
     + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:8px">'
@@ -729,7 +743,7 @@ function renderDetail(){
   return '<div class="pad" style="padding-top:30px;display:flex;justify-content:space-between;align-items:center">'
     + '<button class="back" data-go="home">'+svg('back',18)+' Oversigt</button>'
     + (c.kind==='tesla'?'<div class="chip" style="color:'+chip[1]+';background:'+chip[2]+'">'+chip[0]+'</div>':'')+'</div>'
-    + '<div class="pad" style="padding-top:12px"><div style="font-size:26px;font-weight:700">'+c.nick+'</div><div class="muted" style="font-size:15px;margin-top:4px">'+c.model+' '+plateHTML(c.plate)+'</div></div>'
+    + '<div class="pad" style="padding-top:12px"><div style="font-size:26px;font-weight:700">'+c.nick+'</div><div class="muted" style="font-size:15px;margin-top:2px">'+c.model+' · '+c.plate+'</div></div>'
     + dayStrip()
     + '<div class="pad" style="padding-top:12px"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:11px"><span style="font-size:30px;font-weight:700">'+bh+' t'+bplus+'</span><span class="muted" style="font-size:13px">'+(bplus?'booket · fortsætter dagen efter':'booket '+dayLong(state.day))+'</span></div>'+dayBarBig(c)+'</div>'
     + '<div class="pad" style="padding-top:14px"><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.3px">BOOKINGER · '+esc(dayLong(state.day).toUpperCase())+'</div>'+list
@@ -752,7 +766,7 @@ function renderBook(){
   }
   let confirm='Vælg en eller flere timer', cbg='#2A2D2F', cco='#6B7072', dis='disabled';
   if(state.sel.length){ const mn=Math.min(...state.sel), mx=Math.max(...state.sel)+1;
-    confirm='Book '+state.sel.length+(state.sel.length>1?' timer':' time')+' · '+(state.sel.length*rate(c,state.day))+' kr'; cbg='var(--accent)'; cco='#07140D'; dis=''; }
+    confirm='Book '+state.sel.length+(state.sel.length>1?' timer':' time')+((state.extras||[]).length?' + '+state.extras.join(', ').toLowerCase():'')+' · '+(state.sel.length*rate(c,state.day))+' kr'; cbg='var(--accent)'; cco='#07140D'; dis=''; }
   const matching=CARS.filter(matchFilters);
   if(!matchFilters(c) && matching.length){ state.carId=matching[0].id; state.sel=[]; return renderBook(); }
   const nActive=Object.values(state.filters).filter(v=>v!=='begge').length;
@@ -863,10 +877,11 @@ document.addEventListener('click', (e)=>{
     state.view=v; render(); document.getElementById('screen').scrollTop=0; return; }
   const pk=e.target.closest('[data-park]'); if(pk){ const pl=pk.getAttribute('data-park'), rl=parkRule(car(state.carId),pl); setPark(state.carId, pl, 'manual'); state.parkOpen=false; toast(rl && !/^Husk/.test(rl) ? rl : 'P-plads gemt (kun på denne telefon)'); render(); return; }
   const dp=e.target.closest('[data-dprof]'); if(dp){ state.dprof=dp.getAttribute('data-dprof'); try{ localStorage.setItem('delebil_dprof', state.dprof); }catch(err){} toast('Føreprofil: '+state.dprof); render(); return; }
+  const ex=e.target.closest('[data-extra]'); if(ex){ const n=ex.getAttribute('data-extra'); state.extras=state.extras||[]; const i=state.extras.indexOf(n); if(i>=0) state.extras.splice(i,1); else state.extras.push(n); render(); return; }
   const tbb=e.target.closest('[data-tab]'); if(tbb){ state.adminTab=tbb.getAttribute('data-tab'); render(); return; }
   const dy=e.target.closest('[data-day]'); if(dy){ state.day=dy.getAttribute('data-day'); state.sel=[]; render(); return; }
   const fb=e.target.closest('[data-filter]'); if(fb){ state.filters[fb.getAttribute('data-filter')]=fb.getAttribute('data-val'); state.sel=[]; render(); return; }
-  const cp=e.target.closest('[data-car]'); if(cp){ state.carId=cp.getAttribute('data-car'); state.sel=[]; render(); return; }
+  const cp=e.target.closest('[data-car]'); if(cp){ state.carId=cp.getAttribute('data-car'); state.sel=[]; if(state.carId!=='sonja' && state.extras) state.extras=state.extras.filter(x=>x!=='Tagboks'); render(); return; }
   const nm=e.target.closest('[data-name]'); if(nm){ const el=document.getElementById('username'); if(el) el.value=nm.getAttribute('data-name'); return; }
   const hour=e.target.closest('[data-hour]'); if(hour){ const h=+hour.getAttribute('data-hour'), i=state.sel.indexOf(h); if(i>=0) state.sel.splice(i,1); else state.sel.push(h); render(); return; }
   const act=e.target.closest('[data-act]');
@@ -877,7 +892,7 @@ document.addEventListener('click', (e)=>{
       else { state.lock='locked'; const c=car(state.carId); setPark(c.id, PLACES[Math.floor(Math.random()*6)], 'gps'); const rl=parkRule(c,parkText(c)); toast('Tur afsluttet (demo) · '+parkText(c)+(rl && !/^Husk/.test(rl)?' · '+rl:' · husk stik og kørestil standard')); }
       render();
     }
-    else if(a==='bookconfirm') toast('Demo — booking gemmes ikke i arket endnu');
+    else if(a==='bookconfirm') toast('Demo — booking'+((state.extras||[]).length?' og '+state.extras.join(', ').toLowerCase():'')+' gemmes ikke i arket endnu');
     else if(a==='saveuser'){ const el=document.getElementById('username'), v=((el&&el.value)||'').trim();
       if(v){ state.user=v; try{ localStorage.setItem('delebil_user', v); }catch(err){} toast('Navn gemt: '+v); state.view='mine'; render(); } }
     else if(a==='refresh') loadSheet(true);

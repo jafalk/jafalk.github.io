@@ -65,7 +65,7 @@ const CARS = [
   { id:'else',  nick:'Else',  model:'Model 3',          kind:'tesla', color:'#cfe2f3', plate:'DT 49 799', range:602, info:[] },
   { id:'carl',  nick:'Carl',  model:'Model 3',          kind:'tesla', color:'#ea9999', plate:'DT 24 355', range:491, info:['Krog (trailerstik i stykker)','Kæledyr ok'] },
   { id:'asger', nick:'Asger', model:'Model Y',          kind:'tesla', color:'#ffd966', plate:'DV 69 756', range:455, info:['Stort bagagerum'] },
-  { id:'sonja', nick:'Sonja', model:'Model Y',          kind:'tesla', color:'#fbbc04', plate:'DX 40 635', range:533, info:['Autostol','Krog','Kæledyr ok'] },
+  { id:'sonja', nick:'Sonja', model:'Model Y',          kind:'tesla', color:'#fbbc04', plate:'DX 40 635', range:533, info:['Autostol','Krog','Kæledyr ok','Stort bagagerum'] },
   { id:'kay',   nick:'Kay',   model:'Model 3 Highland', kind:'tesla', color:'#6aa84f', plate:'DZ 20 520', range:517, info:['Autostol'] },
   { id:'zap',   nick:'Zap',   model:'Renault Zoe',      kind:'key',   color:'#cccccc', plate:'DC 37 980', range:400, info:['Kæledyr ok','Helårsdæk'] },
   { id:'zorro', nick:'Zorro', model:'Renault Zoe',      kind:'key',   color:'#f3f3f3', plate:'DC 37 971', range:null, info:['Autostol','Helårsdæk'] },
@@ -74,9 +74,10 @@ const CARS = [
 ];
 // Farver, nummerplader, rækkevidde og udstyr er læst fra arket (Dec26). info opdateres live fra arkets kolonne B.
 const LONGRANGE_KM = 500;
-function carFlags(c){ const t=(c.info||[]).join(' ').toLowerCase(); return { autostol:/autostol/.test(t), krog:/krog/.test(t), kaeledyr:/kæledyr/.test(t), longrange:(c.range||0)>=LONGRANGE_KM, digital:c.kind==='tesla' }; }
+function carFlags(c){ const t=(c.info||[]).join(' ').toLowerCase(); return { autostol:/autostol/.test(t), krog:/krog/.test(t), kaeledyr:/kæledyr/.test(t), storbagage:/stort bagagerum/.test(t), longrange:(c.range||0)>=LONGRANGE_KM, digital:c.kind==='tesla' }; }
+function plateHTML(p){ return '<span style="display:inline-block;background:#FFFFFF;color:#111;border:1.5px solid #C8102E;border-radius:4px;padding:0 5px;font-size:11px;font-weight:700;letter-spacing:.5px;line-height:16px;font-family:inherit;vertical-align:1px;white-space:nowrap">'+esc(p||'')+'</span>'; }
 function carFeatures(c){ return (c.range?[c.range+' km']:[]).concat((c.info||[]).map(x=>x.replace(/\s*ok$/i,''))); }
-const FILTERS = [['autostol','Autostol'],['krog','Krog'],['kaeledyr','Kæledyr'],['longrange','Longrange ('+LONGRANGE_KM+'+ km)'],['digital','Digital nøgle']];
+const FILTERS = [['autostol','Autostol'],['krog','Krog'],['kaeledyr','Kæledyr'],['storbagage','Stort bagagerum'],['longrange','Longrange ('+LONGRANGE_KM+'+ km)'],['digital','Digital nøgle']];
 const COLORDER = ['else','carl','asger','sonja','kay','zap','zorro','ida','buzz']; // kolonne-rækkefølgen i hver dagsblok
 
 // ================= Hele arket (Nov26, Dec26, Jan27), hentet 30. nov 2026 =================
@@ -93,7 +94,8 @@ let SHEET_URL = DEFAULT_SHEET_URL;
 try { const u=localStorage.getItem('delebil_sheet'); if(u) SHEET_URL=u; } catch(e){}
 function sheetId(url){ const m=String(url||'').match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]{20,})/) || String(url||'').match(/^([a-zA-Z0-9_-]{30,})$/); return m ? m[1] : null; }
 function sheetBase(){ return 'https://docs.google.com/spreadsheets/d/'+sheetId(SHEET_URL)+'/gviz/tq?tqx=out:csv'; }
-const TABS = [ { name:'Nov26', y:2026, m:11, range:'A5:JK39' }, { name:'Dec26', y:2026, m:12, range:'A5:JT39' }, { name:'Jan27', y:2027, m:1, range:'A5:JT39' } ];
+const TABS = [ { name:'Nov26', y:2026, m:11, range:'A5:JK39' }, { name:'Dec26', y:2026, m:12, range:'A5:JT39' }, { name:'Jan27', y:2027, m:1, range:'A5:JT39' }, { name:'Feb27', y:2027, m:2, range:'A5:IS39' } ];
+const GIDS = { Nov26:'1518591975', Dec26:'1563183248', Jan27:'1181250707', Feb27:'1506066323' }; // til overstregning (HTML-visning)
 function parseCSV(text){
   const rows=[]; let row=[], f='', q=false;
   for(let i=0;i<text.length;i++){
@@ -164,10 +166,83 @@ async function loadSheet(manual){
     }catch(e){ /* blokeret eller offline: behold øjebliksbilledet */ }
   }
   LOADING=false;
-  if(got){ SOURCE='live'; LAST_UPDATE=new Date(); if(!DATA[state.day]) state.day=defaultDay(); await loadInfo(); }
+  if(got){ SOURCE='live'; LAST_UPDATE=new Date(); if(!DATA[state.day]) state.day=defaultDay(); await loadInfo(); await loadEkstra(); loadStruck(); }
   if(!got && SOURCE==='loading') SOURCE='failed';
   if(manual) toast(got ? 'Opdateret fra arket · '+got+' dage' : 'Kunne ikke hente arket');
   render();
+}
+
+// ================= Overstregning (frigivet tid) fra arkets HTML-visning =================
+// CSV mister formatering. HTML-visningen har overstregning som CSS-klasse på cellen.
+const STRUCK = {}; // dag -> bil -> {time:true}
+function parseStruckHTML(text, tab){
+  const doc=new DOMParser().parseFromString(text,'text/html');
+  let css=''; doc.querySelectorAll('style').forEach(st=>css+=st.textContent);
+  const cls={}; css.replace(/\.(s\d+)\{([^}]*)\}/g,(m,c,d)=>{ if(/line-through/.test(d)) cls[c]=1; return m; });
+  if(!Object.keys(cls).length) return 0;
+  let n=0;
+  doc.querySelectorAll('tbody tr').forEach(tr=>{
+    let col=0, hour=null;
+    tr.querySelectorAll('td').forEach(td=>{
+      if(td.classList.contains('freezebar-cell')) return;
+      const span=parseInt(td.getAttribute('colspan')||'1',10), txt=(td.textContent||'').trim();
+      if(col===0){ const m=txt.match(/^(\d{1,2})\s*-\s*\d{1,2}$/); hour = m ? parseInt(m[1],10) : null; }
+      else if(hour!==null && txt && cls[td.className]){
+        const d=Math.floor((col-1)/9)+1, id=COLORDER[(col-1)%9], k=tab.y+'-'+pad(tab.m)+'-'+pad(d);
+        STRUCK[k]=STRUCK[k]||{}; STRUCK[k][id]=STRUCK[k][id]||{}; STRUCK[k][id][hour]=true; n++;
+      }
+      col+=span;
+    });
+  });
+  return n;
+}
+function applyStruck(){
+  Object.keys(STRUCK).forEach(k=>{ if(!DATA[k]) return; Object.keys(STRUCK[k]).forEach(id=>{
+    const set=STRUCK[k][id], src=DATA[k][id]||[], out=[]; let cur=null;
+    src.forEach(b=>{ for(let h=b.f;h<b.t;h++){ const st=!!set[h];
+      if(cur && cur.who===b.who && cur.t===h && !!cur.struck===st) cur.t=h+1;
+      else { cur={f:h,t:h+1,who:b.who}; if(st) cur.struck=true; out.push(cur); } } });
+    DATA[k][id]=out; }); });
+}
+async function loadStruck(){
+  const tk=todayKey(), soon=addDays(tk,14);
+  const tabs=TABS.filter(t=>{ const first=t.y+'-'+pad(t.m)+'-01', last=t.y+'-'+pad(t.m)+'-31'; return tk<=last && soon>=first; });
+  let n=0;
+  for(const tab of tabs){
+    try{
+      const url=sheetBase().replace(/\/gviz\/tq.*$/,'')+'/htmlview/sheet?headers=false&gid='+GIDS[tab.name];
+      const r=await fetch(url,{cache:'no-store'}); if(!r.ok) continue;
+      n+=parseStruckHTML(await r.text(), tab);
+    }catch(e){}
+  }
+  if(n){ applyStruck(); render(); }
+  return n;
+}
+
+// ================= Ekstraudstyr (fanen "Ekstra") =================
+const EXTRAS = [
+  ['Tagboks','foran cykelkælderen – kun til Sonja, mindst 2 personer'],
+  ['Snekæder','cykelkælderen på "bilhylden"'],
+  ['Madras','barnevognsrummet'],
+  ['Cykelstativ','i det hemmelige bagagerum på Carl']
+];
+const EKSTRA = {}; // dag -> tekst
+async function loadEkstra(){
+  try{
+    const r=await fetch(sheetBase()+'&sheet=Ekstra',{cache:'no-store'}); if(!r.ok) return;
+    const rows=parseCSV(await r.text()); const hdr=rows[1]||[];
+    const monCol={}; hdr.forEach((h,i)=>{ const m=MONTHS.indexOf(String(h).trim().toLowerCase()); if(m>=0) monCol[m+1]=i; });
+    rows.forEach(r=>{ const d=parseInt(String(r[2]||'').trim(),10); if(!(d>=1&&d<=31)) return;
+      Object.keys(monCol).forEach(m=>{ const v=String(r[monCol[m]]||'').trim(); if(v) EKSTRA['2026-'+pad(+m)+'-'+pad(d)]=v; }); });
+  }catch(e){}
+}
+function ekstraHTML(k){
+  const v=EKSTRA[k];
+  return '<div class="pad" style="padding-top:16px"><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.3px">EKSTRAUDSTYR</div>'
+    + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:8px">'
+    + '<div style="font-size:13px;color:'+(v?'#F5F6F6':'#9BA1A3')+'">'+(v?'Booket '+esc(dayShort(k))+': <b>'+esc(v)+'</b>':'Intet ekstraudstyr booket '+esc(dayShort(k)))+'</div>'
+    + EXTRAS.map(x=>'<div style="display:flex;gap:8px;margin-top:8px;font-size:13px"><b style="min-width:86px;color:#C9CDCE">'+x[0]+'</b><span class="muted">'+esc(x[1])+'</span></div>').join('')
+    + '<div class="muted" style="font-size:12px;margin-top:10px">Bookes i arket under fanen "Ekstra" (læses kun her).</div></div></div>';
 }
 
 // ================= Dato-hjælpere =================
@@ -229,7 +304,7 @@ function statusLine(c){
   return next ? 'Ledig · booket '+pad(next.f)+'–'+pad(next.t) : 'Ledig resten af dagen';
 }
 
-let state = { view:'home', carId:'else', sel:[], lock:'locked', user:'Jacob F', day:null, filterOpen:false, filters:{autostol:'begge',krog:'begge',kaeledyr:'begge',longrange:'begge',digital:'begge'} };
+let state = { view:'home', carId:'else', sel:[], lock:'locked', user:'Jacob F', day:null, filterOpen:false, filters:{autostol:'begge',krog:'begge',kaeledyr:'begge',storbagage:'begge',longrange:'begge',digital:'begge'} };
 function matchFilters(c){ const f=carFlags(c); return Object.keys(state.filters).every(k=>state.filters[k]==='begge' || (state.filters[k]==='ja')===f[k]); }
 try { const u=localStorage.getItem('delebil_user'); if(u) state.user=u; } catch(e){}
 state.day = defaultDay();
@@ -568,7 +643,7 @@ function renderAdminKobl(){
   h+='</div><div class="seclbl">2 · Hver bil får nøglen (i bilen)</div>';
   h+=tes.map(c=>{ const st=kst(c.id), noVin=!VINS[c.id];
     const pill = st==='testok'?['Test OK','#34D399','rgba(52,211,153,.14)']:(st==='parret'?['Nøgle parret','#34D399','rgba(52,211,153,.14)']:(st==='sendt'?['Venter i bilen','#F59E0B','rgba(245,158,11,.14)']:['Mangler nøgle','#9BA1A3','#242729']));
-    let r='<div style="background:#1A1C1E;border-radius:14px;padding:12px 14px;margin-bottom:8px'+(ok?'':';opacity:.5')+'"><div class="row"><div><div style="font-size:15px;font-weight:600"><span style="color:'+c.color+'">'+c.nick+'</span> <span class="muted" style="font-size:13px;font-weight:500">· '+esc(c.plate)+'</span></div>'
+    let r='<div style="background:#1A1C1E;border-radius:14px;padding:12px 14px;margin-bottom:8px'+(ok?'':';opacity:.5')+'"><div class="row"><div><div style="font-size:15px;font-weight:600"><span style="color:'+c.color+'">'+c.nick+'</span> '+plateHTML(c.plate)+'</div>'
       + '<div class="muted" style="font-size:12px;margin-top:3px">'+(noVin?'<span style="color:#F59E0B">Mangler VIN – skriv den under Biler</span>':'VIN '+esc(VINS[c.id]))+'</div></div><div class="pill" style="color:'+pill[1]+';background:'+pill[2]+'">'+pill[0]+'</div></div>';
     if(ok){
       if(st==='mangler') r+='<div class="muted" style="font-size:12px;margin-top:6px">Ejeren sætter sig i bilen med nøglekortet. Linket åbner Tesla-appen, som spørger om GE Delebil må få en nøgle.</div>'+btn('koblpair','Send parringslink til ejer',true,' data-id="'+c.id+'"');
@@ -585,7 +660,7 @@ function renderAdminCars(){
   const row=c=>{ const t=teleOf(c), tesla=c.kind==='tesla', paired=isPaired(c.id);
     const st = !tesla ? ['Nøgle i boks','#9BA1A3','#242729'] : (!VINS[c.id] ? ['Mangler VIN','#F59E0B','rgba(245,158,11,.14)'] : (paired ? ['Nøgle parret','#34D399','rgba(52,211,153,.14)'] : ['Mangler nøgle','#F59E0B','rgba(245,158,11,.14)']));
     return '<div style="background:#1A1C1E;border-radius:14px;padding:12px 14px;margin-bottom:8px">'
-      + '<div class="row"><div><div style="font-size:15px;font-weight:600"><span style="color:'+c.color+'">'+c.nick+'</span> <span class="muted" style="font-size:13px;font-weight:500">· '+esc(c.plate)+'</span></div>'
+      + '<div class="row"><div><div style="font-size:15px;font-weight:600"><span style="color:'+c.color+'">'+c.nick+'</span> '+plateHTML(c.plate)+'</div>'
       + '<div class="muted" style="font-size:12px;margin-top:3px">'+esc(c.model)+(t?' · '+t.soc+' % · data '+teleWhen(t):(tesla?' · ingen data':''))+'</div></div>'
       + '<div class="pill" style="color:'+st[1]+';background:'+st[2]+'">'+st[0]+'</div></div>'
       + (tesla ? '<input data-vin="'+c.id+'" value="'+esc(VINS[c.id]||'')+'" placeholder="VIN (17 tegn, fra Motorregistret)" maxlength="17" autocomplete="off" spellcheck="false" style="width:100%;margin-top:10px;background:#141618;border:1px solid '+(VINS[c.id]?'#2A2D2F':'rgba(245,158,11,.5)')+';border-radius:9px;padding:9px 10px;color:#F5F6F6;font-size:14px;font-family:Consolas,monospace;text-transform:uppercase"/>' : '')
@@ -611,7 +686,7 @@ function renderAdmin(){
 function cardHead(c){
   const today=state.day===todayKey(); const s=STATUS[statusOf(c)];
   const pillR = today ? '<div class="pill" style="color:'+s.c+';background:'+s.bg+'">'+s.t+'</div>' : '';
-  return '<div class="row"><div><div style="font-size:16px;font-weight:600">'+c.nick+' <span class="muted" style="font-size:13px;font-weight:500">· '+esc(c.plate)+'</span></div><div class="muted" style="font-size:13px;margin-top:2px">'+c.model+'</div></div>'
+  return '<div class="row"><div><div style="font-size:16px;font-weight:600">'+c.nick+' '+plateHTML(c.plate)+'</div><div class="muted" style="font-size:13px;margin-top:2px">'+c.model+'</div></div>'
     + '<div style="display:flex;gap:6px;align-items:center">'+pillR+(c.kind==='key'?'<div class="pill" style="color:#9BA1A3;background:#242729;display:flex;align-items:center;gap:4px">'+svg('lock',12)+'Nøgle</div>':'')+'</div></div>';
 }
 function cardBody(c){
@@ -654,7 +729,7 @@ function renderDetail(){
   return '<div class="pad" style="padding-top:30px;display:flex;justify-content:space-between;align-items:center">'
     + '<button class="back" data-go="home">'+svg('back',18)+' Oversigt</button>'
     + (c.kind==='tesla'?'<div class="chip" style="color:'+chip[1]+';background:'+chip[2]+'">'+chip[0]+'</div>':'')+'</div>'
-    + '<div class="pad" style="padding-top:12px"><div style="font-size:26px;font-weight:700">'+c.nick+'</div><div class="muted" style="font-size:15px;margin-top:2px">'+c.model+' · '+c.plate+'</div></div>'
+    + '<div class="pad" style="padding-top:12px"><div style="font-size:26px;font-weight:700">'+c.nick+'</div><div class="muted" style="font-size:15px;margin-top:4px">'+c.model+' '+plateHTML(c.plate)+'</div></div>'
     + dayStrip()
     + '<div class="pad" style="padding-top:12px"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:11px"><span style="font-size:30px;font-weight:700">'+bh+' t'+bplus+'</span><span class="muted" style="font-size:13px">'+(bplus?'booket · fortsætter dagen efter':'booket '+dayLong(state.day))+'</span></div>'+dayBarBig(c)+'</div>'
     + '<div class="pad" style="padding-top:14px"><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.3px">BOOKINGER · '+esc(dayLong(state.day).toUpperCase())+'</div>'+list
@@ -692,13 +767,14 @@ function renderBook(){
     + filterHTML
     + '<div class="daystrip" style="padding-top:12px;flex-wrap:wrap">'+carPills+'</div>'
     + dayStrip()
-    + '<div class="muted pad" style="font-size:13px;padding-top:12px;padding-bottom:8px"><span style="color:'+c.color+';font-weight:600">'+c.nick+'</span> · '+esc(c.plate)+' · '+dayLong(state.day)+' · '+rate(c,state.day)+' kr/time'+(isWeekend(state.day)?' (weekend)':'')+(teleOf(c)?' · <span style="color:'+teleColor(teleOf(c))+'">'+teleOf(c).soc+' %</span>':'')+'</div>'
+    + '<div class="muted pad" style="font-size:13px;padding-top:12px;padding-bottom:8px"><span style="color:'+c.color+';font-weight:600">'+c.nick+'</span> '+plateHTML(c.plate)+' · '+dayLong(state.day)+' · '+rate(c,state.day)+' kr/time'+(isWeekend(state.day)?' (weekend)':'')+(teleOf(c)?' · <span style="color:'+teleColor(teleOf(c))+'">'+teleOf(c).soc+' %</span>':'')+'</div>'
     + '<div class="pad hourgrid">'+grid+'</div>'
     + '<div class="pad" style="display:flex;gap:16px;padding-top:12px">'
     + '<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#1C1F21;border:1px solid #2A2D2F"></span><span style="font-size:11px" class="muted">Ledig</span></div>'
     + '<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#17191B"></span><span style="font-size:11px" class="muted">Optaget (fra arket)</span></div>'
     + '<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:var(--accent)"></span><span style="font-size:11px" class="muted">Valgt</span></div></div>'
     + '<div style="flex:1"></div>'
+    + ekstraHTML(state.day)
     + '<div class="pad" style="padding-top:14px;padding-bottom:26px"><button class="btn" '+dis+' data-act="bookconfirm" style="background:'+cbg+';color:'+cco+'">'+confirm+'</button></div>';
 }
 
@@ -745,7 +821,7 @@ function renderProfil(){
     + '<button class="btn" data-act="saveuser" style="background:var(--accent);color:#07140D;margin-top:14px">Gem</button>'
     + '<div class="muted" style="font-size:13px;margin-top:16px">Skriv navnet uden nummer, som det står i arket.</div>'
     + dprofHTML()
-    + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.5;color:#9BA1A3"><b style="color:#C9CDCE">Frigivet tid (overstreget i arket)</b> vises stiplet i barerne. Den kan tages af andre; tager ingen den, betaler den, der havde booket.<div style="margin-top:8px"><button class="ghostlink" data-act="demostruck" style="padding:0;color:#34D399">'+(DEMO_STRUCK?'Skjul eksempel':'Vis eksempel (demo)')+'</button></div></div>'
+    + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.5;color:#9BA1A3"><b style="color:#C9CDCE">Frigivet tid (overstreget i arket)</b> vises stiplet i barerne. Den kan tages af andre; tager ingen den, betaler den, der havde booket. Læses direkte fra arket (denne og næste måned).<div style="margin-top:8px"><button class="ghostlink" data-act="demostruck" style="padding:0;color:#34D399">'+(DEMO_STRUCK?'Skjul ekstra eksempel':'Vis ekstra eksempel (demo)')+'</button></div></div>'
     + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:14px;margin-top:20px">'
     + '<div style="font-size:13px;font-weight:600">Data fra arket</div>'
     + '<div class="muted" style="font-size:13px;margin-top:6px">'+(SOURCE==='live'&&LAST_UPDATE ? 'Senest hentet kl. '+pad(LAST_UPDATE.getHours())+':'+pad(LAST_UPDATE.getMinutes())+' · '+keys().length+' dage' : (LOADING?'Henter …':'Ikke hentet endnu'))+'</div>'

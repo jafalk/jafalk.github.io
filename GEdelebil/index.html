@@ -63,13 +63,13 @@
 // ================= Bilparken =================
 const CARS = [
   { id:'else',  nick:'Else',  model:'Model 3',          kind:'tesla', color:'#cfe2f3', plate:'DT 49 799', range:602, info:[] },
-  { id:'carl',  nick:'Carl',  model:'Model 3',          kind:'tesla', color:'#ea9999', plate:'DT 24 355', range:491, info:['Krog','Kæledyr ok'] },
+  { id:'carl',  nick:'Carl',  model:'Model 3',          kind:'tesla', color:'#ea9999', plate:'DT 24 355', range:491, info:['Krog (trailerstik i stykker)','Kæledyr ok'] },
   { id:'asger', nick:'Asger', model:'Model Y',          kind:'tesla', color:'#ffd966', plate:'DV 69 756', range:455, info:['Stort bagagerum'] },
   { id:'sonja', nick:'Sonja', model:'Model Y',          kind:'tesla', color:'#fbbc04', plate:'DX 40 635', range:533, info:['Autostol','Krog','Kæledyr ok'] },
   { id:'kay',   nick:'Kay',   model:'Model 3 Highland', kind:'tesla', color:'#6aa84f', plate:'DZ 20 520', range:517, info:['Autostol'] },
   { id:'zap',   nick:'Zap',   model:'Renault Zoe',      kind:'key',   color:'#cccccc', plate:'DC 37 980', range:400, info:['Kæledyr ok','Helårsdæk'] },
   { id:'zorro', nick:'Zorro', model:'Renault Zoe',      kind:'key',   color:'#f3f3f3', plate:'DC 37 971', range:null, info:['Autostol','Helårsdæk'] },
-  { id:'ida',   nick:'Ida',   model:'VW ID.4',          kind:'key',   color:'#999999', plate:'EL 56 245', range:460, info:['Helårsdæk','Krog'] },
+  { id:'ida',   nick:'Ida',   model:'VW ID.4',          kind:'key',   color:'#999999', plate:'EL 56 245', range:460, info:['Helårsdæk','Krog','Kæledyr ok'] },
   { id:'buzz',  nick:'Buzz',  model:'VW ID. Buzz',      kind:'key',   color:'#6d9eeb', plate:'ER 69 267', range:469, info:['Autostol','Sommerdæk'] }
 ];
 // Farver, nummerplader, rækkevidde og udstyr er læst fra arket (Dec26). info opdateres live fra arkets kolonne B.
@@ -270,6 +270,7 @@ const HELP = {
          'Den grønne bjælke viser døgnet 00–24: grøn = booket. Tiden der er gået i dag er dæmpet. Dine egne bookinger har hvid kant.',
          '"+" betyder, at bookingen fortsætter næste dag.',
          'Batteriet viser procent, rækkevidde og om bilen lader. Teslaerne sender det selv (demo-tal indtil Tesla er koblet på). Orange tid = gamle data.',
+         'Parkering: vores 6 ladepladser i P-hus Ejler Bille, 1. sal (med stik i). P-pladsen ved GE kun med over 60 %. Rød tekst = bilen skal lade.',
          'Nålen viser, hvor bilen holder. Tesla: fra GPS, når turen afsluttes. Øvrige: valgt af den, der parkerede.',
          'Tryk på en bil for detaljer og dagens bookinger. Tesla kan låses op i app’en (kun demo endnu). De øvrige biler bruger nøglen i boksen.'],
   book: ['Vælg bil og dag, og tryk på de ledige timer, du vil have. Du kan vælge flere.',
@@ -362,10 +363,24 @@ function teleCard(c){
 }
 
 // ================= P-pladser =================
-const PLACES = ['Else Alfelts Vej, korttid','Asfalt, Else Alfelts-enden','Asfalt, Fælled-enden','Grus','Grus, yderst','Ørestad, anden P-plads'];
+const PLACE_GROUPS = [
+  ['P-hus Ejler Bille, 1. sal', ['Egen ladeplads','Anden plads i P-huset']],
+  ['P-plads ved GE (kun over 60 %)', ['Lav grus','Grus','Asfalt N','Asfalt S','Asfalt Ø','Asfalt V']],
+  ['Andet', ['Else Alfelts Vej, korttid','Ørestad, anden P-plads']]
+];
+const PLACES = [].concat.apply([], PLACE_GROUPS.map(g=>g[1]));
+const GE_SPOTS = PLACE_GROUPS[1][1];
+function parkRule(c, place){
+  const t = (typeof teleOf==='function') ? teleOf(c) : null;
+  if(GE_SPOTS.indexOf(place)>=0 && t && t.soc<60) return 'Under 60 % – bilen skal stå på en af vores 6 ladepladser i P-huset med stik i.';
+  if(place==='Anden plads i P-huset') return 'Ladeplads uden for vores egne: højst 4 timer på hverdage fra kl. 9, og bilen skal lade.';
+  if(place==='Egen ladeplads') return 'Husk stikket i – så må bilen holde her så længe, den vil.';
+  return '';
+}
 let PARK = {};
 try { PARK = JSON.parse(localStorage.getItem('delebil_park')||'{}')||{}; } catch(e){ PARK={}; }
-CARS.forEach((c,i)=>{ if(!PARK[c.id]) PARK[c.id]={ p:PLACES[i%5], by:null, at:null, src:'demo' }; });
+const PARK_DEMO = { else:'Egen ladeplads', carl:'Egen ladeplads', asger:'Grus', sonja:'Egen ladeplads', kay:'Asfalt N', zap:'Egen ladeplads', zorro:'Anden plads i P-huset', ida:'Lav grus', buzz:'Egen ladeplads' };
+CARS.forEach(c=>{ const p=PARK[c.id]; if(!p || (PLACES.indexOf(p.p)<0 && !/^Andet:/.test(p.p||''))) PARK[c.id]={ p:PARK_DEMO[c.id]||PLACES[0], by:null, at:null, src:'demo' }; });
 function savePark(){ try{ localStorage.setItem('delebil_park', JSON.stringify(PARK)); }catch(e){} }
 function hhmm(){ const n=new Date(); return pad(n.getHours())+':'+pad(n.getMinutes()); }
 function nowUse(c){ const h=nowH(); return bookings(c,todayKey()).find(b=>b.f<=h && h<b.t)||null; }
@@ -374,7 +389,7 @@ function parkMeta(c){ const p=PARK[c.id]||{}; if(p.src==='gps') return 'GPS'+(p.
 function parkLine(c){
   const u=nowUse(c);
   return '<div style="display:flex;align-items:center;gap:7px;margin-top:8px;color:#C9CDCE;font-size:13px">'+svg('pin',16)+'<span>'
-    + (u ? 'Ude og køre <span class="muted" style="font-size:12px">· sidst '+esc(parkText(c))+'</span>' : esc(parkText(c))+' <span class="muted" style="font-size:12px">· '+parkMeta(c)+'</span>')
+    + (u ? 'Ude og køre <span class="muted" style="font-size:12px">· sidst '+esc(parkText(c))+'</span>' : esc(parkText(c))+' <span class="muted" style="font-size:12px">· '+parkMeta(c)+'</span>'+(/^Under 60/.test(parkRule(c,parkText(c)))?' <span style="color:#F87171;font-size:12px">· skal lade</span>':''))
     + '</span></div>';
 }
 function setPark(id, p, src){ PARK[id]={ p:p, by:src==='gps'?null:cleanName(state.user), at:hhmm(), src:src }; savePark(); }
@@ -384,10 +399,11 @@ function parkCard(c){
     + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:8px">'
     + '<div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600">'+svg('pin',18)+(u?'Ude og køre · tilbage '+pad(u.t)+':00':esc(parkText(c)))+'</div>'
     + '<div class="muted" style="font-size:12px;margin-top:4px">'+(u?'Sidst: '+esc(parkText(c))+' · ':'')+parkMeta(c)+'</div>'
+    + (parkRule(c,parkText(c))?'<div style="font-size:12px;margin-top:4px;color:'+(/^Under 60/.test(parkRule(c,parkText(c)))?'#F87171':'#C9CDCE')+'">'+parkRule(c,parkText(c))+'</div>':'')
     + '<div class="muted" style="font-size:12px;margin-top:4px">'+(c.kind==='tesla'?'Tesla: hentes fra GPS, når turen afsluttes.':'Vælg pladsen, når du har parkeret.')+'</div>'
     + '<button class="ghostlink" data-act="parkopen" style="margin-top:8px;padding:0;color:#34D399">'+(open?'Luk':(c.kind==='tesla'?'Ret P-plads':'Hvor har du sat den?'))+'</button>';
-  if(open) h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'
-    + PLACES.map(p=>'<button class="pill" data-park="'+esc(p)+'" style="border:none;font-family:inherit;cursor:pointer;'+(parkText(c)===p?'background:var(--accent);color:#07140D':'background:#242729;color:#C9CDCE')+'">'+esc(p)+'</button>').join('')+'</div>'
+  if(open) h += PLACE_GROUPS.map(g=>'<div class="muted" style="font-size:11px;font-weight:600;letter-spacing:.3px;margin-top:12px">'+esc(g[0]).toUpperCase()+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'
+    + g[1].map(p=>'<button class="pill" data-park="'+esc(p)+'" style="border:none;font-family:inherit;cursor:pointer;'+(parkText(c)===p?'background:var(--accent);color:#07140D':'background:#242729;color:#C9CDCE')+'">'+esc(p)+'</button>').join('')+'</div>').join('')
     + '<div style="display:flex;gap:8px;margin-top:10px"><input id="parkother" placeholder="Andet – skriv hvor" autocomplete="off" style="flex:1;min-width:0;background:#1A1C1E;border:1px solid #2A2D2F;border-radius:10px;padding:10px;color:#F5F6F6;font-size:14px;font-family:inherit"/>'
     + '<button class="pill" data-act="parkother" style="border:none;font-family:inherit;cursor:pointer;background:#242729;color:#F5F6F6">Gem</button></div>';
   return h+'</div></div>';
@@ -444,10 +460,10 @@ function renderAdminUsers(){
 }
 
 // ---- Brokørsel ----
-const BRO_DEFAULT = [ { bro:'Storebælt', aftale:180, ge:200 }, { bro:'Øresund', aftale:200, ge:220 } ];
+const BRO_DEFAULT = [ { bro:'Storebælt', aftale:188, ge:193 }, { bro:'Øresund', aftale:183, ge:188 } ]; // GE-pris fra håndbogen 2026 (inkl. 5 kr MobilePay-gebyr)
 let BRO = BRO_DEFAULT.map(x=>Object.assign({},x));
-try { const s=JSON.parse(localStorage.getItem('delebil_bro')||'null'); if(s && s.length) BRO=s; } catch(e){}
-function saveBro(){ try{ localStorage.setItem('delebil_bro', JSON.stringify(BRO)); }catch(e){} }
+try { const s=JSON.parse(localStorage.getItem('delebil_bro2')||'null'); if(s && s.length) BRO=s; } catch(e){}
+function saveBro(){ try{ localStorage.setItem('delebil_bro2', JSON.stringify(BRO)); }catch(e){} }
 let PASS = [];
 function broOf(name){ const n=String(name||'').toLowerCase(); return BRO.find(b=>n.indexOf(b.bro.toLowerCase().slice(0,5))>=0) || (/sund|malmö|malmo|lernacken/.test(n)?BRO.find(b=>/øresund/i.test(b.bro)):null) || (/bælt|baelt|nyborg|korsør|halsskov|sprogø/.test(n)?BRO.find(b=>/storebælt/i.test(b.bro)):null); }
 function matchPass(p){
@@ -494,7 +510,7 @@ function renderAdminBro(){
     + '<label class="muted" style="font-size:11px">Aftale<input data-bro="'+i+'" data-f="aftale" inputmode="numeric" value="'+b.aftale+'" style="display:block;width:70px;background:#1A1C1E;border:1px solid #2A2D2F;border-radius:8px;padding:7px;color:#F5F6F6;font-size:14px;font-family:inherit"/></label>'
     + '<label class="muted" style="font-size:11px">GE-pris<input data-bro="'+i+'" data-f="ge" inputmode="numeric" value="'+b.ge+'" style="display:block;width:70px;background:#1A1C1E;border:1px solid #2A2D2F;border-radius:8px;padding:7px;color:#F5F6F6;font-size:14px;font-family:inherit"/></label></div>').join('');
   return '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:14px">'
-    + '<div style="font-size:13px;font-weight:600">Bropriser (kr pr. passage)</div><div class="muted" style="font-size:12px;margin-top:3px">Eksempelpriser – ret til jeres egne. GE-pris er det, brugeren betaler.</div>'+priceRows+'</div>'
+    + '<div style="font-size:13px;font-weight:600">Bropriser (kr pr. passage)</div><div class="muted" style="font-size:12px;margin-top:3px">GE-pris fra håndbogen 2026 (pr. enkelt overfart, inkl. 5 kr MobilePay-gebyr). Aftalepris er sat 5 kr lavere – ret, hvis den er anderledes.</div>'+priceRows+'</div>'
     + '<div style="background:#141618;border:1px solid #1E2123;border-radius:14px;padding:12px 14px;margin-top:12px">'
     + '<div style="font-size:13px;font-weight:600">Opgørelse fra Brobizz</div><div class="muted" style="font-size:12px;margin-top:3px">CSV med dato, tid, bro, nummerplade (og evt. beløb). Matches mod bil + booking i arket.</div>'
     + '<div style="display:flex;gap:8px;margin-top:10px"><label class="btn" style="background:#242729;color:#F5F6F6;font-size:15px;padding:13px;text-align:center;cursor:pointer">Upload CSV<input id="brofile" type="file" accept=".csv,text/csv" style="display:none"/></label>'
@@ -744,7 +760,7 @@ document.addEventListener('click', (e)=>{
   if(go){ const v=go.getAttribute('data-go'), id=go.getAttribute('data-id'); if(id) state.carId=id;
     if(v==='detail'){ state.lock='locked'; state.parkOpen=false; } if(v==='book') state.sel=[];
     state.view=v; render(); document.getElementById('screen').scrollTop=0; return; }
-  const pk=e.target.closest('[data-park]'); if(pk){ setPark(state.carId, pk.getAttribute('data-park'), 'manual'); state.parkOpen=false; toast('P-plads gemt (kun på denne telefon)'); render(); return; }
+  const pk=e.target.closest('[data-park]'); if(pk){ const pl=pk.getAttribute('data-park'), rl=parkRule(car(state.carId),pl); setPark(state.carId, pl, 'manual'); state.parkOpen=false; toast(rl && !/^Husk/.test(rl) ? rl : 'P-plads gemt (kun på denne telefon)'); render(); return; }
   const dp=e.target.closest('[data-dprof]'); if(dp){ state.dprof=dp.getAttribute('data-dprof'); try{ localStorage.setItem('delebil_dprof', state.dprof); }catch(err){} toast('Føreprofil: '+state.dprof); render(); return; }
   const tbb=e.target.closest('[data-tab]'); if(tbb){ state.adminTab=tbb.getAttribute('data-tab'); render(); return; }
   const dy=e.target.closest('[data-day]'); if(dy){ state.day=dy.getAttribute('data-day'); state.sel=[]; render(); return; }
@@ -757,7 +773,7 @@ document.addEventListener('click', (e)=>{
     if(a==='unlock'){
       if(state.lock==='locked'){ state.lock='unlocked'; toast(state.dprof?'Låst op (demo) · vælg '+state.dprof+' på skærmen':'Demo — ingen rigtig oplåsning endnu'); }
       else if(state.lock==='unlocked'){ state.lock='driving'; toast('Demo — kørsel ikke aktiveret'); }
-      else { state.lock='locked'; const c=car(state.carId); setPark(c.id, PLACES[Math.floor(Math.random()*5)], 'gps'); toast('Tur afsluttet (demo) · GPS: '+parkText(c)+' · husk kørestil standard'); }
+      else { state.lock='locked'; const c=car(state.carId); setPark(c.id, PLACES[Math.floor(Math.random()*6)], 'gps'); const rl=parkRule(c,parkText(c)); toast('Tur afsluttet (demo) · '+parkText(c)+(rl && !/^Husk/.test(rl)?' · '+rl:' · husk stik og kørestil standard')); }
       render();
     }
     else if(a==='bookconfirm') toast('Demo — booking gemmes ikke i arket endnu');

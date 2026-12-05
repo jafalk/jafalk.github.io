@@ -278,7 +278,7 @@ function nowH(){ const n=new Date(); return n.getHours()+n.getMinutes()/60; }
 function dimPct(k){ const t=todayKey(); if(k===t) return (nowH()/24*100).toFixed(2); return k<t ? '100' : '0'; }
 
 // ================= Booking-hjælpere =================
-const STATUS = { ledig:{ t:'Ledig', c:'#34D399', bg:'rgba(52,211,153,.14)' }, 'i brug':{ t:'I brug', c:'#F59E0B', bg:'rgba(245,158,11,.14)' } };
+const STATUS = { ledig:{ t:'Ledig', c:'#34D399', bg:'rgba(52,211,153,.14)' }, 'i brug':{ t:'I brug', c:'#F59E0B', bg:'rgba(245,158,11,.14)' }, frigivet:{ t:'Frigivet', c:'#34D399', bg:'rgba(52,211,153,.14)' } };
 function esc(s){ return String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
 function cleanName(who){ return String(who||'').replace(/\d+\.?/g,' ').replace(/\./g,' ').replace(/\s+/g,' ').trim(); }
 function isMine(who){ return cleanName(who).toLowerCase() === cleanName(state.user).toLowerCase(); }
@@ -307,15 +307,18 @@ function toMid(c,k){
   return bookings(c,nk).some(b=>b.f===0 && cleanName(b.who)===cleanName(last.who));
 }
 function rate(c,k){ const p=PRICES[k]&&PRICES[k][COLORDER.indexOf(c.id)]; if(p) return p; const we=isWeekend(k); return (c.id==='zap'||c.id==='zorro') ? (we?22:12) : (we?25:15); }
-function current(c){ if(state.day!==todayKey()) return null; const h=nowH(); return bookings(c).find(b=>b.f<=h && h<b.t)||null; }
-function statusOf(c){ return current(c) ? 'i brug' : 'ledig'; }
+function current(c){ if(state.day!==todayKey()) return null; const h=nowH(); return bookings(c).find(b=>!b.struck && b.f<=h && h<b.t)||null; }
+function freedNow(c){ if(state.day!==todayKey()) return null; const h=nowH(); return bookings(c).find(b=>b.struck && b.f<=h && h<b.t)||null; }
+function statusOf(c){ return current(c) ? 'i brug' : (freedNow(c) ? 'frigivet' : 'ledig'); }
 function statusLine(c){
   const list=bookings(c);
-  if(state.day!==todayKey()) return list.length ? list.map(b=>pad(b.f)+'–'+pad(b.t)).join(', ') : 'Fri hele dagen';
+  if(state.day!==todayKey()) return list.length ? list.map(b=>pad(b.f)+'–'+pad(b.t)+(b.struck?' frigivet':'')).join(', ') : 'Fri hele dagen';
   const cur=current(c);
   if(cur) return 'I brug · '+esc(cleanName(cur.who))+' til '+pad(cur.t)+':00';
+  const fr=freedNow(c);
+  if(fr) return 'Frigivet · '+pad(fr.f)+'–'+pad(fr.t)+' kan tages';
   const next=list.find(b=>b.f>nowH());
-  return next ? 'Ledig · booket '+pad(next.f)+'–'+pad(next.t) : 'Ledig resten af dagen';
+  return next ? 'Ledig · '+(next.struck?'frigivet ':'booket ')+pad(next.f)+'–'+pad(next.t) : 'Ledig resten af dagen';
 }
 
 let state = { view:'home', carId:'else', sel:[], lock:'locked', user:'Jacob F', day:null, filterOpen:false, filters:{autostol:'begge',krog:'begge',kaeledyr:'begge',storbagage:'begge',longrange:'begge',digital:'begge'} };
@@ -361,7 +364,9 @@ function dayBarBig(c){
 }
 function bookLine(c){
   const h=bookedCount(c), plus=toMid(c)?' +':'';
-  return '<div style="display:flex;align-items:center;gap:7px;margin-top:11px;color:#C9CDCE;font-size:13px">'+svg('clock',16)+'<span>'+(h===0?'Fri':'Booket '+h+' t'+plus)+'</span></div>';
+  const fr=bookings(c).filter(b=>b.struck), frh=fr.reduce((s,b)=>s+b.t-b.f,0);
+  const txt = h===0 ? (frh ? 'Frigivet '+fr.map(b=>pad(b.f)+'–'+pad(b.t)).join(', ') : 'Fri') : 'Booket '+h+' t'+plus+(frh?' · frigivet '+frh+' t':'');
+  return '<div style="display:flex;align-items:center;gap:7px;margin-top:11px;color:#C9CDCE;font-size:13px">'+svg('clock',16)+'<span>'+txt+'</span></div>';
 }
 function dayStrip(){
   const t=todayKey(); const ks=keys().filter(k=>k>=t);
@@ -492,7 +497,7 @@ const PARK_DEMO = { else:'Egen ladeplads', carl:'Egen ladeplads', asger:'Grus', 
 CARS.forEach(c=>{ const p=PARK[c.id]; if(!p || (PLACES.indexOf(p.p)<0 && !/^Andet:/.test(p.p||''))) PARK[c.id]={ p:PARK_DEMO[c.id]||PLACES[0], by:null, at:null, src:'demo' }; });
 function savePark(){ try{ localStorage.setItem('delebil_park', JSON.stringify(PARK)); }catch(e){} }
 function hhmm(){ const n=new Date(); return pad(n.getHours())+':'+pad(n.getMinutes()); }
-function nowUse(c){ const h=nowH(); return bookings(c,todayKey()).find(b=>b.f<=h && h<b.t)||null; }
+function nowUse(c){ const h=nowH(); return bookings(c,todayKey()).find(b=>!b.struck && b.f<=h && h<b.t)||null; }
 function parkText(c){ return (PARK[c.id]&&PARK[c.id].p)||'Ukendt'; }
 function parkMeta(c){ const p=PARK[c.id]||{}; if(p.src==='gps') return 'GPS'+(p.at?' kl. '+p.at:''); if(p.by) return 'sat af '+esc(p.by)+(p.at?' kl. '+p.at:''); return 'demo-placering'; }
 function parkLine(c){

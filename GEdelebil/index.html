@@ -157,16 +157,19 @@ async function loadInfo(){
 async function loadSheet(manual){
   if(LOADING) return; LOADING=true; if(manual) render();
   let got=0;
-  for(const tab of TABS){
+  // Alle månedsfaner hentes samtidig i stedet for i kø
+  const results = await Promise.all(TABS.map(async tab=>{
     try{
       const r=await fetch(sheetBase()+'&sheet='+tab.name+'&range='+tab.range, { cache:'no-store' });
-      if(!r.ok) continue;
-      const days=daysFromTab(parseCSV(await r.text()), tab);
-      Object.keys(days).forEach(k=>{ DATA[k]=days[k]; got++; });
-    }catch(e){ /* blokeret eller offline: behold øjebliksbilledet */ }
-  }
+      if(!r.ok) return null;
+      return daysFromTab(parseCSV(await r.text()), tab);
+    }catch(e){ return null; /* blokeret eller offline: behold øjebliksbilledet */ }
+  }));
+  results.forEach(days=>{ if(days) Object.keys(days).forEach(k=>{ DATA[k]=days[k]; got++; }); });
   LOADING=false;
-  if(got){ SOURCE='live'; LAST_UPDATE=new Date(); if(!DATA[state.day]) state.day=defaultDay(); await loadInfo(); await loadEkstra(); loadStruck(); }
+  if(got){ SOURCE='live'; LAST_UPDATE=new Date(); if(!DATA[state.day]) state.day=defaultDay(); render();
+    // Bilinfo, ekstraudstyr og overstregning hentes også samtidig
+    await Promise.all([loadInfo(), loadEkstra(), loadStruck()]); }
   if(!got && SOURCE==='loading') SOURCE='failed';
   if(manual) toast(got ? 'Opdateret fra arket · '+got+' dage' : 'Kunne ikke hente arket');
   render();
@@ -207,14 +210,13 @@ function applyStruck(){
 async function loadStruck(){
   const tk=todayKey(), soon=addDays(tk,14);
   const tabs=TABS.filter(t=>{ const first=t.y+'-'+pad(t.m)+'-01', last=t.y+'-'+pad(t.m)+'-31'; return tk<=last && soon>=first; });
-  let n=0;
-  for(const tab of tabs){
+  const texts = await Promise.all(tabs.map(async tab=>{
     try{
       const url=sheetBase().replace(/\/gviz\/tq.*$/,'')+'/htmlview/sheet?headers=false&gid='+GIDS[tab.name];
-      const r=await fetch(url,{cache:'no-store'}); if(!r.ok) continue;
-      n+=parseStruckHTML(await r.text(), tab);
-    }catch(e){}
-  }
+      const r=await fetch(url,{cache:'no-store'}); return r.ok ? [tab, await r.text()] : null;
+    }catch(e){ return null; }
+  }));
+  let n=0; texts.forEach(x=>{ if(x) n+=parseStruckHTML(x[1], x[0]); });
   if(n){ applyStruck(); render(); }
   return n;
 }

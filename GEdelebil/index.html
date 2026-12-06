@@ -276,6 +276,8 @@ function dayShort(k){ const d=dateOf(k); return WDS[d.getDay()]+' '+d.getDate()+
 function isWeekend(k){ const w=dateOf(k).getDay(); return w===0||w===6; }
 function keys(){ return Object.keys(DATA).sort(); }
 function defaultDay(){ const t=todayKey(); const ks=keys(); if(DATA[t]) return t; return ks.find(k=>k>=t) || ks[ks.length-1]; }
+function greeting(){ const h=new Date().getHours();
+  return h<5?'GOD NAT':h<10?'GODMORGEN':h<12?'GOD FORMIDDAG':h<18?'GOD EFTERMIDDAG':h<23?'GOD AFTEN':'GOD NAT'; }
 function nowH(){ const n=new Date(); return n.getHours()+n.getMinutes()/60; }
 function dimPct(k){ const t=todayKey(); if(k===t) return (nowH()/24*100).toFixed(2); return k<t ? '100' : '0'; }
 
@@ -718,7 +720,7 @@ function renderHome(){
   const today=state.day===todayKey();
   const first=(cleanName(state.user).split(' ')[0]||'').toUpperCase();
   const sum = today ? CARS.filter(c=>statusOf(c)==='ledig').length+' ledige nu' : CARS.reduce((s,c)=>s+bookedCount(c),0)+' timer booket';
-  return '<div class="pad" style="padding-top:30px"><div class="eyebrow">GOD AFTEN'+(first?', '+esc(first):'')+'</div>'
+  return '<div class="pad" style="padding-top:30px"><div class="eyebrow">'+greeting()+(first?', '+esc(first):'')+'</div>'
     + '<h1 style="margin-top:5px">Delebiler</h1><div class="sub">'+(today?'I dag':dayLong(state.day).replace(/^./,ch=>ch.toUpperCase()))+' · '+sum+'</div></div>'
     + helpBox('home')
     + dayStrip()

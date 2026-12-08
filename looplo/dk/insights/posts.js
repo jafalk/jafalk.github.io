@@ -19,6 +19,25 @@
    ───────────────────────────────────────────────────────────── */
 window.POSTS = [
   {
+    date: "2026-12-08", ai: true,
+    title: "Agentisk AI giver ledelse et klarere job",
+    body: "Agenterne kan tage udførelsen, opgaverne og farten. Det frigør tid og opmærksomhed til det, kun ledelsen kan bære: ansvaret, overgangene og risikoen. Når agenter overtager arbejdet, bliver midten af organisationen synlig - de grænseflader, mennesker før holdt sammen, uden at nogen så det. De organisationer, der tager ejerskab over koblingerne nu, står klar, når agenterne skalerer.",
+    tags: "#Looplo #AgenticAI",
+    en_title: "Agentic AI gives leadership a clearer job",
+    en_body: "Agents can take the execution, the tasks and the speed. That frees time and attention for what only leadership can carry: the responsibility, the handovers and the risk. When agents take over the work, the middle of the organisation becomes visible - the interfaces people used to hold together without anyone noticing. The organisations that take ownership of the couplings now will be ready when the agents scale.",
+    img: "billeder/koblingerne-er-jobbet.png",
+    url: "7535964022710513664"
+  },
+  {
+    date: "2026-12-05", ai: true,
+    title: "Samfundssind og tag ejerskab i en AI tsunami",
+    body: "Bill Gates' åbne brev til den nye amerikanske kongres gør AI til højeste prioritet og lægger syv skridt frem for de første 100 dage. Det mest afslørende er en stille konstatering: ansvaret for AI er spredt over så mange myndigheder og udvalg, at ingen har helheden. Borgeren falder sjældent igennem inde i én forvaltning, men mellem to. Når maskinerne overtager arbejdet inde i hver institution, bliver mellemrummene det eneste, der er tilbage at tage ansvar for, og ledelse må stå til ansvar for mere end bundlinjen.",
+    tags: "#Looplo #AgenticAI",
+    en_title: "Public spirit: taking ownership in an AI tsunami",
+    en_body: "Bill Gates' open letter to the incoming US Congress makes AI the highest priority and sets out seven steps for the first 100 days. The most revealing part is a quiet observation: responsibility for AI is spread across so many agencies and committees that nobody holds the whole. Citizens rarely fall through inside one agency, but between two. As machines take over the work inside each institution, the gaps in between become the only thing left to take responsibility for, and leadership must answer for more than the bottom line.",
+    url: "7535095881579167744"
+  },
+  {
     date: "2026-11-29", ai: true,
     title: "9 lag. Ingen ejer koblingerne.",
     body: "Basia Kubickas Agentic System Design deler en agent op i ni lag, fra model og hukommelse til orkestrering og governance. Hvert lag har en ejer. Men hvert lag trækker samtidig på flere domæner: AI, zero trust, enterprise-arkitektur, hyperscale cloud og psykologisk tryghed. Det er i koblingen mellem domænerne, udfordringerne opstår, og den har ingen ejer. Lagt over koblingsmatricen bliver det synligt, lag for lag.",

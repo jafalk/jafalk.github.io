@@ -186,6 +186,38 @@
   footer{background:var(--ink); color:#7E8B9C; padding:36px 0; border-top:1px solid #27344a; font-size:14px}
   footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between}
   .guard-line{color:#C9D2DE; font-family:var(--serif)}
+
+  /* fra agent-siden */
+
+
+  /* Agent-side: figur, 2-kolonne-varianter */
+  .fig-card{background:var(--white); border:1px solid var(--line); border-radius:12px; padding:22px;
+    box-shadow:0 14px 40px -28px rgba(20,28,43,.5)}
+  .fig-card svg{display:block; width:100%; height:auto}
+  .fig-card figcaption{margin-top:14px; font-family:var(--serif); font-size:.98rem; color:var(--grey); line-height:1.45}
+  .fig-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .sit-grid > *{min-width:0}
+  .ag .o-boks{fill:#EEF2F6; stroke:#3E5C76; stroke-width:1.4}
+  .ag .o-sys{fill:#fff; stroke:#D8DEE6; stroke-width:1.4}
+  .ag .o-baand{fill:#E6F1EA; stroke:#2F7D55; stroke-width:1.4}
+  .ag .o-led{stroke:#3E5C76; stroke-width:1.1; opacity:.4}
+  .ag .o-gab{fill:none; stroke:#B4432E; stroke-width:2; stroke-dasharray:5 5}
+  .ag .o-txt{font-family:Archivo,Arial,sans-serif; font-size:14px; font-weight:700; fill:#141C2B}
+  .ag .o-gron{font-family:Archivo,Arial,sans-serif; font-size:11.5px; font-weight:700; letter-spacing:.14em; fill:#2F7D55}
+  .ag .o-rod{font-family:Archivo,Arial,sans-serif; font-size:13px; font-weight:700; fill:#B4432E}
+  .ag .o-sp{font-family:"Source Serif 4",Georgia,serif; font-size:16px; font-weight:600; fill:#B4432E}
+  .ag .o-ak{font-family:Archivo,Arial,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.14em; fill:#8A97A8}
+  .get-grid.g2{grid-template-columns:repeat(2,1fr)}
+  .callout{margin-top:30px; background:var(--white); border:1px solid var(--line); border-left:3px solid var(--copper);
+    border-radius:10px; padding:24px 26px; max-width:860px}
+  .callout strong{display:block; font-family:var(--serif); font-size:clamp(1.2rem,2.4vw,1.5rem); font-weight:600; color:var(--ink); margin-bottom:6px; line-height:1.3}
+  .callout p{margin:0; color:var(--grey)}
+  .ctrl-grid.g2{grid-template-columns:repeat(2,1fr)}
+  .ctrl ul{margin:12px 0 0; padding-left:18px; color:#9AA6B6; font-size:.96rem}
+  .ctrl li{margin-bottom:6px}
+  .ctrl.yes{background:rgba(47,125,85,.08)}
+  .ctrl.yes .num{color:#6FC195}
+  .when-row .pain{color:var(--bad); margin-bottom:6px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fa829c17-cdd7-44e9-bea6-ad810ba60979" data-domains="looplo.com,www.looplo.com"></script>
 </head>
@@ -212,8 +244,7 @@
     <div class="wrap">
       <nav class="mainmenu">
         <a href="index.html">Custody</a>
-        <a href="ai.html" class="active">AI</a>
-        <a href="agents.html">Agentic</a>
+        <a href="ai.html" class="active">EA AI</a>
         <a href="verify.html">Verify</a>
         <a href="cases.html">Cases</a>
         <a href="insights/kobling.html" class="far">Insights</a>
@@ -337,7 +368,7 @@
       <div class="step"><div class="t">Step 4</div><h3>The world model</h3><p>The business as a model the agents act inside. The right thing happens by construction, and people only see the exception.</p><span class="who">The result</span></div>
     </div>
     <p class="stairs-note">A platform introduced at step 0 enforces nothing meaningful. It either blocks too much or runs on vendor defaults no one in your organisation chose.</p>
-    <a class="stairs-link" href="agents.html">Agents and orchestration →</a>
+    <a class="stairs-link" href="#agentic">Agents and orchestration →</a>
   </div>
 </section>
 
@@ -380,6 +411,205 @@ sec.addEventListener("keydown",e=>{const g=e.target.closest(".wsm-b");if(g&&(e.k
 x.addEventListener("click",close);ov.addEventListener("click",e=>{if(e.target===ov)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("open"))close()});}
 </script>
+</section>
+
+<section class="hero" id="agentic">
+  <div class="wrap">
+    <p class="eyebrow">Looplo Agentic</p>
+    <h1>All your systems can now talk to agents. <em>No one owns what they say.</em></h1>
+    <div class="tercet">
+      <span>MCP has become the industry's common plug.</span>
+      <span>Anything can connect to anything.</span>
+      <span>The connection is not the meaning.</span>
+    </div>
+    <p class="hero-sub">OpenAI, Google, Microsoft and Amazon are building in the Model Context Protocol, and the standard is now governed jointly under the Linux Foundation. Agents arrive from many platforms at once. The question is who governs them afterwards.</p>
+  </div>
+</section>
+
+<section class="sit" id="situation">
+  <div class="wrap sit-grid">
+    <div>
+      <p class="eyebrow sec-eyebrow">Sound familiar</p>
+      <p class="serif-line">It took five minutes to connect the agent. No one decided it.</p>
+      <p style="margin-top:26px">Agents in Copilot, in Salesforce, in your own systems. Each platform shows its own. None shows them all - or what they have access to.</p>
+      <p>One agent asks another, and the answer becomes an action in a third system. Each platform controls its own part. No one controls what happens in between.</p>
+    </div>
+    <figure class="fig-card" style="margin:0">
+      <div class="fig-scroll">
+          <svg class="ag" viewBox="0 0 720 300" role="img" aria-labelledby="ot od">
+          <title id="ot">The plug is standardised. The gap is not.</title>
+          <desc id="od">Three agents on different platforms are all connected to your systems through the same standardised plug, MCP. Between the agents, where the answer from one agent is used by another, there is no owner.</desc>
+          <text class="o-rod" x="360" y="22" text-anchor="middle">Between the agents: who owns what an answer means?</text>
+          <line class="o-led" x1="130" y1="88" x2="115" y2="214"/>
+          <line class="o-led" x1="130" y1="88" x2="285" y2="214"/>
+          <line class="o-led" x1="130" y1="88" x2="455" y2="214"/>
+          <line class="o-led" x1="130" y1="88" x2="625" y2="214"/>
+          <line class="o-led" x1="360" y1="88" x2="115" y2="214"/>
+          <line class="o-led" x1="360" y1="88" x2="285" y2="214"/>
+          <line class="o-led" x1="360" y1="88" x2="455" y2="214"/>
+          <line class="o-led" x1="360" y1="88" x2="625" y2="214"/>
+          <line class="o-led" x1="590" y1="88" x2="115" y2="214"/>
+          <line class="o-led" x1="590" y1="88" x2="285" y2="214"/>
+          <line class="o-led" x1="590" y1="88" x2="455" y2="214"/>
+          <line class="o-led" x1="590" y1="88" x2="625" y2="214"/>
+          <rect class="o-baand" x="20" y="132" width="680" height="32" rx="6"/>
+          <text class="o-gron" x="360" y="153" text-anchor="middle">MCP · ONE PLUG FOR EVERYTHING · STANDARDISED</text>
+          <rect class="o-boks" x="40" y="44" width="180" height="44" rx="6"/>
+          <text class="o-txt" x="130" y="71" text-anchor="middle">Copilot agent</text>
+          <rect class="o-boks" x="270" y="44" width="180" height="44" rx="6"/>
+          <text class="o-txt" x="360" y="71" text-anchor="middle">Agentforce agent</text>
+          <rect class="o-boks" x="500" y="44" width="180" height="44" rx="6"/>
+          <text class="o-txt" x="590" y="71" text-anchor="middle">Own agent</text>
+          <path class="o-gab" d="M220 66 C 234 40, 256 40, 270 66"/>
+          <text class="o-sp" x="245.0" y="44" text-anchor="middle">?</text>
+          <path class="o-gab" d="M450 66 C 464 40, 486 40, 500 66"/>
+          <text class="o-sp" x="475.0" y="44" text-anchor="middle">?</text>
+          <rect class="o-sys" x="40" y="214" width="150" height="40" rx="6"/>
+          <text class="o-txt" x="115" y="239" text-anchor="middle">Cases</text>
+          <rect class="o-sys" x="210" y="214" width="150" height="40" rx="6"/>
+          <text class="o-txt" x="285" y="239" text-anchor="middle">Finance</text>
+          <rect class="o-sys" x="380" y="214" width="150" height="40" rx="6"/>
+          <text class="o-txt" x="455" y="239" text-anchor="middle">HR</text>
+          <rect class="o-sys" x="550" y="214" width="150" height="40" rx="6"/>
+          <text class="o-txt" x="625" y="239" text-anchor="middle">Documents</text>
+          <text class="o-ak" x="40" y="282">YOUR SYSTEMS</text>
+          <text class="o-ak" x="700" y="282" text-anchor="end">CONNECTED ALIKE - UNDERSTOOD DIFFERENTLY</text>
+          </svg>
+      </div>
+      <figcaption>The plug is standardised: any agent talks to any system the same way. What the standard does not cover is the field at the top - what an answer means when another agent acts on it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="stakken">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">The AI stack</p>
+    <h2>The stack does not fail on its own</h2>
+    <figure style="margin:24px 0 0"><img src="img/ai_stack_couplings.png" alt="The AI stack as one pillar with six layers: compute, data, models, retrieval, agents and the app. From the stack, couplings run out to six domains: business and processes, enterprise architecture, people and organisation, data ownership and governance, security and compliance, law and regulation. It fails in the couplings no one owns." width="1600" height="1381" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid #D8DEE6"></figure>
+  </div>
+</section>
+
+<section id="systemdesign">
+<style>
+#systemdesign .sd-lead{max-width:70ch;color:#3a4a5c}
+#systemdesign .sd-list{margin-top:20px;display:grid;gap:8px;max-width:760px}
+#systemdesign .sd-b{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #D8DEE6;border-left:5px solid #2F7D55;border-radius:10px;padding:14px 16px;font:inherit;color:#1F3A5F;cursor:pointer;min-height:56px}
+#systemdesign .sd-b:nth-child(8){border-left-color:#C77D3A;background:#FBF3EB}
+#systemdesign .sd-b:hover,#systemdesign .sd-b:focus-visible{box-shadow:0 2px 10px rgba(31,58,95,.15);outline:none;border-color:#2F7D55}
+#systemdesign .sd-n{font-weight:800;color:#2F7D55;min-width:1.4em}
+#systemdesign .sd-t{font-weight:700;font-size:17px;flex:1}
+#systemdesign .sd-c{display:flex;gap:4px;flex-wrap:wrap}
+#systemdesign .sd-c i{font-style:normal;font-size:11px;font-weight:800;color:#fff;border-radius:4px;padding:2px 6px;letter-spacing:.5px}
+#systemdesign .sd-a{font-size:22px;color:#6B7685}
+#systemdesign .sd-src{font-size:13px;color:#6B7685;margin-top:12px}
+#systemdesign .sd-cta{display:inline-block;margin-top:16px;background:#4FE0C0;color:#0E1B2E;font-weight:700;padding:10px 18px;border-radius:8px;text-decoration:none}
+#sd-ov{position:fixed;inset:0;background:rgba(15,25,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#sd-ov.open{display:flex}
+#sd-dlg{background:#fff;color:#1F3A5F;border-radius:14px;border:2px solid #2F7D55;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px 24px 20px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#sd-dlg h3{margin:0 44px 12px 0;font-size:24px;line-height:1.15}
+#sd-dlg h4{margin:14px 0 4px;font-size:12px;letter-spacing:1.2px;color:#C77D3A}
+#sd-dlg p{margin:0;line-height:1.55;color:#2c3e52}
+#sd-dlg .k{border-left:4px solid #C77D3A;padding-left:12px}
+#sd-dlg .q{border-left:4px solid #2F7D55;padding-left:12px;font-weight:700}
+#sd-dlg .src{font-size:12.5px;color:#6B7685;margin-top:14px}
+#sd-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #D8DEE6;background:#F1F3F6;color:#1F3A5F;font-size:22px;cursor:pointer}
+</style>
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">Agentic system design</p>
+    <h2>Nine layers. Nobody owns the couplings.</h2>
+    <p class="sd-lead">Basia Kubicka's Agentic System Design splits an agent into nine layers. Each layer draws on several domains at once, and the challenge sits in the coupling between them. Tap a layer to read more.</p>
+    <div class="sd-list"><button type="button" class="sd-b" data-i="0"><span class="sd-n">1</span><span class="sd-t">Interface</span><span class="sd-c"><i style="background:#2F6FD0" title="Zero Trust">ZT</i><i style="background:#C77D3A" title="Enterprise architecture">EA</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="1"><span class="sd-n">2</span><span class="sd-t">AI Gateway</span><span class="sd-c"><i style="background:#2F6FD0" title="Zero Trust">ZT</i><i style="background:#1F8FB8" title="Hyperscale Cloud">HC</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="2"><span class="sd-n">3</span><span class="sd-t">Orchestration</span><span class="sd-c"><i style="background:#7B4FD6" title="Agentic AI">AI</i><i style="background:#C77D3A" title="Enterprise architecture">EA</i><i style="background:#C9487A" title="Psychological safety">EQ</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="3"><span class="sd-n">4</span><span class="sd-t">Models</span><span class="sd-c"><i style="background:#7B4FD6" title="Agentic AI">AI</i><i style="background:#2F6FD0" title="Zero Trust">ZT</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="4"><span class="sd-n">5</span><span class="sd-t">Tools (MCP)</span><span class="sd-c"><i style="background:#2F6FD0" title="Zero Trust">ZT</i><i style="background:#1F8FB8" title="Hyperscale Cloud">HC</i><i style="background:#7B4FD6" title="Agentic AI">AI</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="5"><span class="sd-n">6</span><span class="sd-t">Knowledge</span><span class="sd-c"><i style="background:#C77D3A" title="Enterprise architecture">EA</i><i style="background:#2F6FD0" title="Zero Trust">ZT</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="6"><span class="sd-n">7</span><span class="sd-t">Async backbone</span><span class="sd-c"><i style="background:#1F8FB8" title="Hyperscale Cloud">HC</i><i style="background:#C77D3A" title="Enterprise architecture">EA</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="7"><span class="sd-n">8</span><span class="sd-t">Trust layer</span><span class="sd-c"><i style="background:#2F6FD0" title="Zero Trust">ZT</i><i style="background:#C9487A" title="Psychological safety">EQ</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="8"><span class="sd-n">9</span><span class="sd-t">CI/CD</span><span class="sd-c"><i style="background:#C77D3A" title="Enterprise architecture">EA</i><i style="background:#1F8FB8" title="Hyperscale Cloud">HC</i></span><span class="sd-a" aria-hidden="true">›</span></button></div>
+    <p class="sd-src">Layers after Basia Kubicka, Agentic System Design (2026). The couplings are Looplo's reading.</p>
+    <a class="sd-cta" href="https://looplo.si/couplings.html">See the full coupling matrix →</a>
+  </div>
+  <div id="sd-ov" aria-hidden="true"><div id="sd-dlg" role="dialog" aria-modal="true" aria-labelledby="sd-t"><button id="sd-x" aria-label="Close">×</button><div id="sd-dc"></div></div></div>
+<script>
+{const D=[{"t": "1. Interface", "w": "Where people and systems meet the agent: web, mobile, Teams, Slack and APIs.", "k": "The same agent has five entry points, each with its own assumptions about identity and rights. A right granted in one channel seeps into the next.", "q": "Who owns the agent's identity and mandate across the channels?", "d": ["Zero Trust", "Enterprise architecture"]}, {"t": "2. AI Gateway", "w": "Login, usage limits, cost control, caching and model selection.", "k": "The gateway picks a model by price and load and so quietly moves the line for what is allowed. Nobody decided that.", "q": "Who owns the trust boundary when routing moves it?", "d": ["Zero Trust", "Hyperscale Cloud"]}, {"t": "3. Orchestration", "w": "The agent's loop: tool choice, stop rules and checkpoints, with a supervisor and sub-agents.", "k": "The handoffs between agents, and from agent to human, have no owner. Context is lost at every handover.", "q": "Who owns the handoff?", "d": ["Agentic AI", "Enterprise architecture", "Psychological safety"]}, {"t": "4. Models", "w": "Small model first, large model when needed, and a backup model.", "k": "When the model changes, does the mandate travel with it? Authority must not sit in the model, because the model can be swapped.", "q": "Who owns the authority when the model can be swapped?", "d": ["Agentic AI", "Zero Trust"]}, {"t": "5. Tools (MCP)", "w": "MCP servers, internal APIs and human approval.", "k": "The agent crosses into every tool with keys. MCP standardises the plug, not the ownership of what flows across it. Human approval is often the first thing to be skipped.", "q": "Who owns what flows across the plug?", "d": ["Zero Trust", "Hyperscale Cloud", "Agentic AI"]}, {"t": "6. Knowledge", "w": "RAG and GraphRAG, short-term state and long-term memory.", "k": "What the agent knows and what it is allowed to know are two different things. Memory outlives the session, and data leaks live in the gap.", "q": "Who owns the line for what the agent may fetch and remember?", "d": ["Enterprise architecture", "Zero Trust"]}, {"t": "7. Async backbone", "w": "Long tasks run as events and resume after a crash.", "k": "An agent that runs for a long time becomes a persistent insider. After a crash it wakes up with context and rights nobody has looked at.", "q": "Who owns the revived agent's context and rights?", "d": ["Hyperscale Cloud", "Enterprise architecture"]}, {"t": "8. Trust layer", "w": "Guardrails, fallbacks, handoff, kill switch, evals, tracing and identity, around everything.", "k": "The layer is drawn around everything, but it is a layer, not an owner. A kill switch solves containment, not mandate. Governance becomes compensation for dependencies nobody owns.", "q": "Who owns the failure when the agent does something wrong?", "d": ["Zero Trust", "Psychological safety"]}, {"t": "9. CI/CD", "w": "Prompts and agent configuration shipped as code: commit, build, eval gate, canary and full rollout.", "k": "The eval gate tests the box, not the coupling. Rollback restores the box, not the couplings it has already triggered.", "q": "Who owns the consequence of a change across the agents?", "d": ["Enterprise architecture", "Hyperscale Cloud"]}],TT={"eb": "Agentic system design", "h2": "Nine layers. Nobody owns the couplings.", "lead": "Basia Kubicka's Agentic System Design splits an agent into nine layers. Each layer draws on several domains at once, and the challenge sits in the coupling between them. Tap a layer to read more.", "w": "WHAT THE LAYER DOES", "k": "THE COUPLING NOBODY OWNS", "q": "THE QUESTION", "d": "DOMAINS THE LAYER COUPLES", "close": "Close", "src": "Layers after Basia Kubicka, Agentic System Design (2026). The couplings are Looplo's reading.", "cta": "See the full coupling matrix", "href": "https://looplo.si/couplings.html"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=document.getElementById("systemdesign"),ov=document.getElementById("sd-ov"),dc=document.getElementById("sd-dc"),x=document.getElementById("sd-x");let back=null;
+const open=i=>{const b=D[i];dc.innerHTML=`<h3 id="sd-t">${esc(b.t)}</h3><h4>${esc(TT.w)}</h4><p>${esc(b.w)}</p><h4>${esc(TT.k)}</h4><p class="k">${esc(b.k)}</p><h4>${esc(TT.q)}</h4><p class="q">${esc(b.q)}</p><h4>${esc(TT.d)}</h4><p>${esc(b.d.join(" · "))}</p><p class="src">${esc(TT.src)}</p>`;
+ back=document.activeElement;ov.classList.add("open");ov.setAttribute("aria-hidden","false");x.focus()};
+const close=()=>{ov.classList.remove("open");ov.setAttribute("aria-hidden","true");if(back&&back.focus)back.focus()};
+sec.addEventListener("click",e=>{const g=e.target.closest(".sd-b");if(g)open(+g.dataset.i)});
+x.addEventListener("click",close);ov.addEventListener("click",e=>{if(e.target===ov)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("open"))close()});}
+</script>
+</section>
+
+<section class="get" id="right-now">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">What is happening right now</p>
+    <h2>Four things at once</h2>
+    <p class="lead" style="margin-bottom:26px">Most organisations meet them as separate decisions: a licence here, a pilot there. Together they decide who ends up governing your agents.</p>
+    <div class="get-grid g2">
+      <div class="card"><div class="n">The standard · connect everything</div><h3>One plug for everything</h3><p>MCP makes it equally easy to connect any agent to any system.</p></div>
+      <div class="card"><div class="n">The platforms · orchestrate with us</div><h3>Each its own orchestration</h3><p>Every major vendor offers its own way of running agents - built to work best with its own data.</p></div>
+      <div class="card"><div class="n">Security · add a layer on top</div><h3>Control on top of control</h3><p>Control planes, gateways and guards on agent behaviour are emerging to keep track of it all.</p></div>
+      <div class="card"><div class="n">The agents · call each other</div><h3>Chains across platforms</h3><p>Agents on different platforms start using each other's answers as the basis for action.</p></div>
+    </div>
+    <div class="callout">
+      <strong>It looks like a tool choice. It is a question of ownership.</strong>
+      <p>All four solve the connection. None of them decides what an answer means when it crosses from one platform to another - or who is accountable for it. That field does not shrink with more tools. It grows.</p>
+    </div>
+  </div>
+</section>
+
+<section class="control" id="the-choice">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">The obvious solution</p>
+    <h2>One platform works as long as everything lives in one place</h2>
+    <p class="lead">Putting all agents with one vendor is the fastest choice and often a sensible first step. But it is worth knowing the limit before the architecture is locked.</p>
+    <div class="ctrl-grid g2">
+      <div class="ctrl"><div class="num">A</div><h3>The platform governs</h3><p>Orchestration, rules and logs sit with the vendor.</p>
+        <ul><li>Works best when the data already lives in the platform</li><li>A split landscape creates blind spots</li><li>The rules follow the vendor, not you</li><li>Switching means rebuilding the rules</li></ul></div>
+      <div class="ctrl yes"><div class="num">B</div><h3>You own the couplings</h3><p>The dependency map, the rules and the trail sit with you. The platforms execute.</p>
+        <ul><li>Platforms can be chosen and replaced as needed</li><li>The same rules apply across platforms</li><li>Handovers between agents have an owner</li><li>The trail holds, even when the vendor changes</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="the-plan">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">The plan</p>
+    <h2>Four steps. The dependency map before the choice.</h2>
+    <p class="lead">The first two steps are delivered with Looplo Custody and need no new software. They are what make the next choices cheaper and easier to justify.</p>
+    <div class="when-list" style="margin-top:26px">
+        <div class="when-row"><span class="i">01</span><div><h3>Build the dependency map</h3><p class="pain">Today: There is no single list of which agents are running, which systems they are connected to, and who granted the access.</p><p>An overview of agents, MCP connections and access across platforms - with a named owner on each line.</p></div></div>
+        <div class="when-row"><span class="i">02</span><div><h3>Describe the handovers</h3><p class="pain">Today: Agents use each other's answers without anyone having decided what an answer may be used for.</p><p>A register of where agents call each other and the systems, what the handover may lead to, and when a person must step in.</p></div></div>
+        <div class="when-row"><span class="i">03</span><div><h3>Shared rules across platforms</h3><p class="pain">Today: Each platform has its own rules for agents. They stop applying when the agent crosses into another.</p><p>Rules for what an agent may do, on whose behalf and with which data - written once and valid on any platform.</p></div></div>
+        <div class="when-row"><span class="i">04</span><div><h3>Choose the platform from the dependency map</h3><p class="pain">Today: The orchestration tool is chosen first, and the architecture is adapted afterwards.</p><p>An independent basis for choosing platform and vendor, where the requirements come from your dependency map, not from the sales material.</p></div></div>
+    </div>
+    <p class="when-note">The dependency map does not go out of date when the platform changes. Licences and tools come and go. The overview of what your agents may do, and who owns it, is yours.</p>
+  </div>
+</section>
+
+<section class="next" id="getting-started">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">How we start</p>
+    <h2>The first step needs no new platform</h2>
+    <p>The mapping can be done while there is still disagreement about the tools. It makes exactly that disagreement easier to settle.</p>
+    <div class="tags">
+      <span class="tag"><b>01</b> Meeting · one, maybe two</span>
+      <span class="tag"><b>02</b> Custody mapping · two to three weeks</span>
+      <span class="tag"><b>03</b> Coupling register · handovers and owners</span>
+      <span class="tag"><b>04</b> Decision basis · platform and rules</span>
+    </div>
+    <p style="margin-top:22px">Independent of platform. Looplo sells no platform and takes no share of vendor sales - we help you choose, and keep control afterwards.</p>
+  </div>
+</section>
+
+<section class="get" id="for-discussion">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">For discussion</p>
+    <h2>Four questions worth asking internally</h2>
+    <p class="lead">If the first one cannot be answered, that is where to start.</p>
+    <div class="when-list" style="margin-top:22px">
+        <div class="when-row"><span class="i">01</span><div><h3 style="font-weight:600">How many agents are running in your organisation today, and who gave them access?</h3></div></div>
+        <div class="when-row"><span class="i">02</span><div><h3 style="font-weight:600">If an agent on one platform acts on an answer from an agent on another, who owns the decision?</h3></div></div>
+        <div class="when-row"><span class="i">03</span><div><h3 style="font-weight:600">What happens to your rules for agents the day you switch orchestration tool?</h3></div></div>
+        <div class="when-row"><span class="i">04</span><div><h3 style="font-weight:600">Who can show the regulator what an agent did a year ago?</h3></div></div>
+    </div>
+  </div>
 </section>
 
 <section class="cta" id="kontakt">

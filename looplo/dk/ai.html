@@ -186,6 +186,38 @@
   footer{background:var(--ink); color:#7E8B9C; padding:36px 0; border-top:1px solid #27344a; font-size:14px}
   footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between}
   .guard-line{color:#C9D2DE; font-family:var(--serif)}
+
+  /* fra agent-siden */
+
+
+  /* Agent-side: figur, 2-kolonne-varianter */
+  .fig-card{background:var(--white); border:1px solid var(--line); border-radius:12px; padding:22px;
+    box-shadow:0 14px 40px -28px rgba(20,28,43,.5)}
+  .fig-card svg{display:block; width:100%; height:auto}
+  .fig-card figcaption{margin-top:14px; font-family:var(--serif); font-size:.98rem; color:var(--grey); line-height:1.45}
+  .fig-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .sit-grid > *{min-width:0}
+  .ag .o-boks{fill:#EEF2F6; stroke:#3E5C76; stroke-width:1.4}
+  .ag .o-sys{fill:#fff; stroke:#D8DEE6; stroke-width:1.4}
+  .ag .o-baand{fill:#E6F1EA; stroke:#2F7D55; stroke-width:1.4}
+  .ag .o-led{stroke:#3E5C76; stroke-width:1.1; opacity:.4}
+  .ag .o-gab{fill:none; stroke:#B4432E; stroke-width:2; stroke-dasharray:5 5}
+  .ag .o-txt{font-family:Archivo,Arial,sans-serif; font-size:14px; font-weight:700; fill:#141C2B}
+  .ag .o-gron{font-family:Archivo,Arial,sans-serif; font-size:11.5px; font-weight:700; letter-spacing:.14em; fill:#2F7D55}
+  .ag .o-rod{font-family:Archivo,Arial,sans-serif; font-size:13px; font-weight:700; fill:#B4432E}
+  .ag .o-sp{font-family:"Source Serif 4",Georgia,serif; font-size:16px; font-weight:600; fill:#B4432E}
+  .ag .o-ak{font-family:Archivo,Arial,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.14em; fill:#8A97A8}
+  .get-grid.g2{grid-template-columns:repeat(2,1fr)}
+  .callout{margin-top:30px; background:var(--white); border:1px solid var(--line); border-left:3px solid var(--copper);
+    border-radius:10px; padding:24px 26px; max-width:860px}
+  .callout strong{display:block; font-family:var(--serif); font-size:clamp(1.2rem,2.4vw,1.5rem); font-weight:600; color:var(--ink); margin-bottom:6px; line-height:1.3}
+  .callout p{margin:0; color:var(--grey)}
+  .ctrl-grid.g2{grid-template-columns:repeat(2,1fr)}
+  .ctrl ul{margin:12px 0 0; padding-left:18px; color:#9AA6B6; font-size:.96rem}
+  .ctrl li{margin-bottom:6px}
+  .ctrl.yes{background:rgba(47,125,85,.08)}
+  .ctrl.yes .num{color:#6FC195}
+  .when-row .pain{color:var(--bad); margin-bottom:6px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fa829c17-cdd7-44e9-bea6-ad810ba60979" data-domains="looplo.com,www.looplo.com"></script>
 </head>
@@ -212,8 +244,7 @@
     <div class="wrap">
       <nav class="mainmenu">
         <a href="index.html">Custody</a>
-        <a href="ai.html" class="active">AI</a>
-        <a href="agenter.html">Agentic</a>
+        <a href="ai.html" class="active">EA AI</a>
         <a href="verify.html">Verify</a>
         <a href="cases.html">Cases</a>
         <a href="insights/kobling.html" class="far">Insights</a>
@@ -337,7 +368,7 @@
       <div class="step"><div class="t">Trin 4</div><h3>Verdensmodellen</h3><p>Forretningen som en model, agenterne handler inde i. Det rigtige sker ved konstruktion, og mennesket ser kun undtagelsen.</p><span class="who">Resultatet</span></div>
     </div>
     <p class="stairs-note">En platform indført på trin 0 håndhæver ingenting meningsfuldt. Den blokerer for meget eller står på leverandørens standarder, som ingen hos jer har valgt.</p>
-    <a class="stairs-link" href="agenter.html">Agenter og orkestrering →</a>
+    <a class="stairs-link" href="#agentic">Agenter og orkestrering →</a>
   </div>
 </section>
 
@@ -380,6 +411,205 @@ sec.addEventListener("keydown",e=>{const g=e.target.closest(".wsm-b");if(g&&(e.k
 x.addEventListener("click",close);ov.addEventListener("click",e=>{if(e.target===ov)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("open"))close()});}
 </script>
+</section>
+
+<section class="hero" id="agentic">
+  <div class="wrap">
+    <p class="eyebrow">Looplo Agentic</p>
+    <h1>Alle jeres systemer kan nu tale med agenter. <em>Ingen ejer, hvad de siger.</em></h1>
+    <div class="tercet">
+      <span>MCP er blevet branchens fælles stik.</span>
+      <span>Alt kan forbindes til alt.</span>
+      <span>Forbindelsen er ikke betydningen.</span>
+    </div>
+    <p class="hero-sub">OpenAI, Google, Microsoft og Amazon bygger Model Context Protocol ind, og standarden styres nu i fællesskab under Linux Foundation. Agenterne kommer fra mange platforme på én gang. Spørgsmålet er, hvem der styrer dem bagefter.</p>
+  </div>
+</section>
+
+<section class="sit" id="situation">
+  <div class="wrap sit-grid">
+    <div>
+      <p class="eyebrow sec-eyebrow">Genkender du det</p>
+      <p class="serif-line">Det tog fem minutter at koble agenten på. Ingen besluttede det.</p>
+      <p style="margin-top:26px">Agenter i Copilot, i Salesforce, i jeres egne systemer. Hver platform viser sine egne. Ingen viser dem alle - eller hvad de har adgang til.</p>
+      <p>Én agent spørger en anden, og svaret bliver til en handling i et tredje system. Hver platform kontrollerer sin egen del. Ingen kontrollerer det, der sker imellem.</p>
+    </div>
+    <figure class="fig-card" style="margin:0">
+      <div class="fig-scroll">
+          <svg class="ag" viewBox="0 0 720 300" role="img" aria-labelledby="ot od">
+          <title id="ot">Stikket er standardiseret. Mellemrummet er ikke.</title>
+          <desc id="od">Tre agenter i forskellige platforme er alle forbundet til jeres systemer gennem det samme standardiserede stik, MCP. Mellem agenterne, hvor svar fra én bruges af en anden, er der ingen ejer.</desc>
+          <text class="o-rod" x="360" y="22" text-anchor="middle">Mellem agenterne: hvem ejer, hvad et svar betyder?</text>
+          <line class="o-led" x1="130" y1="88" x2="115" y2="214"/>
+          <line class="o-led" x1="130" y1="88" x2="285" y2="214"/>
+          <line class="o-led" x1="130" y1="88" x2="455" y2="214"/>
+          <line class="o-led" x1="130" y1="88" x2="625" y2="214"/>
+          <line class="o-led" x1="360" y1="88" x2="115" y2="214"/>
+          <line class="o-led" x1="360" y1="88" x2="285" y2="214"/>
+          <line class="o-led" x1="360" y1="88" x2="455" y2="214"/>
+          <line class="o-led" x1="360" y1="88" x2="625" y2="214"/>
+          <line class="o-led" x1="590" y1="88" x2="115" y2="214"/>
+          <line class="o-led" x1="590" y1="88" x2="285" y2="214"/>
+          <line class="o-led" x1="590" y1="88" x2="455" y2="214"/>
+          <line class="o-led" x1="590" y1="88" x2="625" y2="214"/>
+          <rect class="o-baand" x="20" y="132" width="680" height="32" rx="6"/>
+          <text class="o-gron" x="360" y="153" text-anchor="middle">MCP · SAMME STIK TIL ALT · STANDARDISERET</text>
+          <rect class="o-boks" x="40" y="44" width="180" height="44" rx="6"/>
+          <text class="o-txt" x="130" y="71" text-anchor="middle">Copilot-agent</text>
+          <rect class="o-boks" x="270" y="44" width="180" height="44" rx="6"/>
+          <text class="o-txt" x="360" y="71" text-anchor="middle">Agentforce-agent</text>
+          <rect class="o-boks" x="500" y="44" width="180" height="44" rx="6"/>
+          <text class="o-txt" x="590" y="71" text-anchor="middle">Egen agent</text>
+          <path class="o-gab" d="M220 66 C 234 40, 256 40, 270 66"/>
+          <text class="o-sp" x="245.0" y="44" text-anchor="middle">?</text>
+          <path class="o-gab" d="M450 66 C 464 40, 486 40, 500 66"/>
+          <text class="o-sp" x="475.0" y="44" text-anchor="middle">?</text>
+          <rect class="o-sys" x="40" y="214" width="150" height="40" rx="6"/>
+          <text class="o-txt" x="115" y="239" text-anchor="middle">Sager</text>
+          <rect class="o-sys" x="210" y="214" width="150" height="40" rx="6"/>
+          <text class="o-txt" x="285" y="239" text-anchor="middle">Økonomi</text>
+          <rect class="o-sys" x="380" y="214" width="150" height="40" rx="6"/>
+          <text class="o-txt" x="455" y="239" text-anchor="middle">HR</text>
+          <rect class="o-sys" x="550" y="214" width="150" height="40" rx="6"/>
+          <text class="o-txt" x="625" y="239" text-anchor="middle">Dokumenter</text>
+          <text class="o-ak" x="40" y="282">JERES SYSTEMER</text>
+          <text class="o-ak" x="700" y="282" text-anchor="end">FORBUNDET ENS - FORSTÅET FORSKELLIGT</text>
+          </svg>
+      </div>
+      <figcaption>Stikket er standardiseret: enhver agent taler med ethvert system på samme måde. Det, standarden ikke dækker, er feltet øverst - hvad et svar betyder, når en anden agent handler på det.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="stakken">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">AI-stakken</p>
+    <h2>Stakken fejler ikke i sig selv</h2>
+    <figure style="margin:24px 0 0"><img src="img/ai_stak_koblinger.png" alt="AI-stakken som én søjle med seks lag: regnekraften, data, modellerne, opslaget, agenterne og appen. Fra stakken går koblinger ud til seks domæner: forretning og processer, enterprise-arkitektur, mennesker og organisation, data-ejerskab og governance, sikkerhed og compliance, jura og regulering. Det fejler i koblingerne, som ingen ejer." width="1600" height="1381" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid #D8DEE6"></figure>
+  </div>
+</section>
+
+<section id="systemdesign">
+<style>
+#systemdesign .sd-lead{max-width:70ch;color:#3a4a5c}
+#systemdesign .sd-list{margin-top:20px;display:grid;gap:8px;max-width:760px}
+#systemdesign .sd-b{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #D8DEE6;border-left:5px solid #2F7D55;border-radius:10px;padding:14px 16px;font:inherit;color:#1F3A5F;cursor:pointer;min-height:56px}
+#systemdesign .sd-b:nth-child(8){border-left-color:#C77D3A;background:#FBF3EB}
+#systemdesign .sd-b:hover,#systemdesign .sd-b:focus-visible{box-shadow:0 2px 10px rgba(31,58,95,.15);outline:none;border-color:#2F7D55}
+#systemdesign .sd-n{font-weight:800;color:#2F7D55;min-width:1.4em}
+#systemdesign .sd-t{font-weight:700;font-size:17px;flex:1}
+#systemdesign .sd-c{display:flex;gap:4px;flex-wrap:wrap}
+#systemdesign .sd-c i{font-style:normal;font-size:11px;font-weight:800;color:#fff;border-radius:4px;padding:2px 6px;letter-spacing:.5px}
+#systemdesign .sd-a{font-size:22px;color:#6B7685}
+#systemdesign .sd-src{font-size:13px;color:#6B7685;margin-top:12px}
+#systemdesign .sd-cta{display:inline-block;margin-top:16px;background:#4FE0C0;color:#0E1B2E;font-weight:700;padding:10px 18px;border-radius:8px;text-decoration:none}
+#sd-ov{position:fixed;inset:0;background:rgba(15,25,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#sd-ov.open{display:flex}
+#sd-dlg{background:#fff;color:#1F3A5F;border-radius:14px;border:2px solid #2F7D55;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px 24px 20px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#sd-dlg h3{margin:0 44px 12px 0;font-size:24px;line-height:1.15}
+#sd-dlg h4{margin:14px 0 4px;font-size:12px;letter-spacing:1.2px;color:#C77D3A}
+#sd-dlg p{margin:0;line-height:1.55;color:#2c3e52}
+#sd-dlg .k{border-left:4px solid #C77D3A;padding-left:12px}
+#sd-dlg .q{border-left:4px solid #2F7D55;padding-left:12px;font-weight:700}
+#sd-dlg .src{font-size:12.5px;color:#6B7685;margin-top:14px}
+#sd-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #D8DEE6;background:#F1F3F6;color:#1F3A5F;font-size:22px;cursor:pointer}
+</style>
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">Agentisk systemdesign</p>
+    <h2>Ni lag. Koblingerne ingen ejer.</h2>
+    <p class="sd-lead">Basia Kubickas Agentic System Design deler en agent op i ni lag. Hvert lag trækker på flere domæner på én gang, og udfordringen sidder i koblingen mellem dem. Tryk på et lag for at læse mere.</p>
+    <div class="sd-list"><button type="button" class="sd-b" data-i="0"><span class="sd-n">1</span><span class="sd-t">Interface</span><span class="sd-c"><i style="background:#2F6FD0" title="Zero Trust">ZT</i><i style="background:#C77D3A" title="Enterprise-arkitektur">EA</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="1"><span class="sd-n">2</span><span class="sd-t">AI Gateway</span><span class="sd-c"><i style="background:#2F6FD0" title="Zero Trust">ZT</i><i style="background:#1F8FB8" title="Hyperscale Cloud">HC</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="2"><span class="sd-n">3</span><span class="sd-t">Orchestration</span><span class="sd-c"><i style="background:#7B4FD6" title="Agentisk AI">AI</i><i style="background:#C77D3A" title="Enterprise-arkitektur">EA</i><i style="background:#C9487A" title="Psykologisk tryghed">EQ</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="3"><span class="sd-n">4</span><span class="sd-t">Models</span><span class="sd-c"><i style="background:#7B4FD6" title="Agentisk AI">AI</i><i style="background:#2F6FD0" title="Zero Trust">ZT</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="4"><span class="sd-n">5</span><span class="sd-t">Tools (MCP)</span><span class="sd-c"><i style="background:#2F6FD0" title="Zero Trust">ZT</i><i style="background:#1F8FB8" title="Hyperscale Cloud">HC</i><i style="background:#7B4FD6" title="Agentisk AI">AI</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="5"><span class="sd-n">6</span><span class="sd-t">Knowledge</span><span class="sd-c"><i style="background:#C77D3A" title="Enterprise-arkitektur">EA</i><i style="background:#2F6FD0" title="Zero Trust">ZT</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="6"><span class="sd-n">7</span><span class="sd-t">Async backbone</span><span class="sd-c"><i style="background:#1F8FB8" title="Hyperscale Cloud">HC</i><i style="background:#C77D3A" title="Enterprise-arkitektur">EA</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="7"><span class="sd-n">8</span><span class="sd-t">Trust layer</span><span class="sd-c"><i style="background:#2F6FD0" title="Zero Trust">ZT</i><i style="background:#C9487A" title="Psykologisk tryghed">EQ</i></span><span class="sd-a" aria-hidden="true">›</span></button><button type="button" class="sd-b" data-i="8"><span class="sd-n">9</span><span class="sd-t">CI/CD</span><span class="sd-c"><i style="background:#C77D3A" title="Enterprise-arkitektur">EA</i><i style="background:#1F8FB8" title="Hyperscale Cloud">HC</i></span><span class="sd-a" aria-hidden="true">›</span></button></div>
+    <p class="sd-src">Lagene efter Basia Kubicka, Agentic System Design (2026). Koblingerne er Looplos læsning.</p>
+    <a class="sd-cta" href="https://looplo.si/dk/koblinger.html">Se hele koblingsmatricen →</a>
+  </div>
+  <div id="sd-ov" aria-hidden="true"><div id="sd-dlg" role="dialog" aria-modal="true" aria-labelledby="sd-t"><button id="sd-x" aria-label="Luk">×</button><div id="sd-dc"></div></div></div>
+<script>
+{const D=[{"t": "1. Interface", "w": "Hvor mennesker og systemer møder agenten: web, mobil, Teams, Slack og API'er.", "k": "Samme agent har fem indgange, hver med egne antagelser om identitet og rettigheder. En rettighed givet i én kanal siver over i den næste.", "q": "Hvem ejer agentens identitet og mandat på tværs af kanalerne?", "d": ["Zero Trust", "Enterprise-arkitektur"]}, {"t": "2. AI Gateway", "w": "Login, forbrugsgrænser, omkostningsstyring, caching og valg af model.", "k": "Gatewayen vælger model efter pris og belastning og flytter dermed i stilhed grænsen for, hvad der er tilladt. Ingen besluttede det.", "q": "Hvem ejer tillidsgrænsen, når routingen flytter den?", "d": ["Zero Trust", "Hyperscale Cloud"]}, {"t": "3. Orchestration", "w": "Agentens løkke: valg af værktøj, stopregler og checkpoints, med en supervisor og sub-agenter.", "k": "Overgangene mellem agenter og fra agent til menneske har ingen ejer. Konteksten taber sig i hver aflevering.", "q": "Hvem ejer overgangen mellem agenterne?", "d": ["Agentisk AI", "Enterprise-arkitektur", "Psykologisk tryghed"]}, {"t": "4. Models", "w": "Lille model først, stor model ved behov og en backup-model.", "k": "Når modellen skifter, rejser mandatet så med? Autoriteten må ikke sidde i modellen, for modellen kan udskiftes.", "q": "Hvem ejer autoriteten, når modellen kan udskiftes?", "d": ["Agentisk AI", "Zero Trust"]}, {"t": "5. Tools (MCP)", "w": "MCP-servere, interne API'er og menneskelig godkendelse.", "k": "Agenten krydser ind i hvert værktøj med nøgler. MCP standardiserer stikket, ikke ejerskabet af det der flyder over. Den menneskelige godkendelse er tit det første der springes over.", "q": "Hvem ejer det, der flyder over stikket?", "d": ["Zero Trust", "Hyperscale Cloud", "Agentisk AI"]}, {"t": "6. Knowledge", "w": "RAG og GraphRAG, korttidsstate og langtidshukommelse.", "k": "Hvad agenten ved, og hvad den må vide, er to forskellige ting. Hukommelsen overlever sessionen, og datalæk bor i mellemrummet.", "q": "Hvem ejer grænsen for, hvad agenten må hente og huske?", "d": ["Enterprise-arkitektur", "Zero Trust"]}, {"t": "7. Async backbone", "w": "Lange opgaver kører som events og genoptages efter et nedbrud.", "k": "En agent der kører længe, bliver en vedvarende insider. Efter et nedbrud vågner den med kontekst og rettigheder, ingen har set på.", "q": "Hvem ejer den genvakte agents kontekst og rettigheder?", "d": ["Hyperscale Cloud", "Enterprise-arkitektur"]}, {"t": "8. Trust layer", "w": "Guardrails, fallbacks, handoff, kill switch, evals, tracing og identitet, rundt om alt.", "k": "Laget er tegnet rundt om alt, men det er et lag, ikke en ejer. En kill switch løser indeslutning, ikke mandat. Governance bliver kompensation for afhængigheder, ingen ejer.", "q": "Hvem ejer fejlen, når agenten gør noget forkert?", "d": ["Zero Trust", "Psykologisk tryghed"]}, {"t": "9. CI/CD", "w": "Prompts og agent-konfiguration leveres som kode: commit, build, eval gate, canary og fuld udrulning.", "k": "Eval gate tester kassen, ikke koblingen. Rollback genskaber kassen, ikke de koblinger den allerede har udløst.", "q": "Hvem ejer konsekvensen af en ændring på tværs af agenterne?", "d": ["Enterprise-arkitektur", "Hyperscale Cloud"]}],TT={"eb": "Agentisk systemdesign", "h2": "Ni lag. Koblingerne ingen ejer.", "lead": "Basia Kubickas Agentic System Design deler en agent op i ni lag. Hvert lag trækker på flere domæner på én gang, og udfordringen sidder i koblingen mellem dem. Tryk på et lag for at læse mere.", "w": "HVAD LAGET GØR", "k": "KOBLINGEN INGEN EJER", "q": "SPØRGSMÅLET", "d": "DOMÆNER LAGET KOBLER", "close": "Luk", "src": "Lagene efter Basia Kubicka, Agentic System Design (2026). Koblingerne er Looplos læsning.", "cta": "Se hele koblingsmatricen", "href": "https://looplo.si/dk/koblinger.html"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=document.getElementById("systemdesign"),ov=document.getElementById("sd-ov"),dc=document.getElementById("sd-dc"),x=document.getElementById("sd-x");let back=null;
+const open=i=>{const b=D[i];dc.innerHTML=`<h3 id="sd-t">${esc(b.t)}</h3><h4>${esc(TT.w)}</h4><p>${esc(b.w)}</p><h4>${esc(TT.k)}</h4><p class="k">${esc(b.k)}</p><h4>${esc(TT.q)}</h4><p class="q">${esc(b.q)}</p><h4>${esc(TT.d)}</h4><p>${esc(b.d.join(" · "))}</p><p class="src">${esc(TT.src)}</p>`;
+ back=document.activeElement;ov.classList.add("open");ov.setAttribute("aria-hidden","false");x.focus()};
+const close=()=>{ov.classList.remove("open");ov.setAttribute("aria-hidden","true");if(back&&back.focus)back.focus()};
+sec.addEventListener("click",e=>{const g=e.target.closest(".sd-b");if(g)open(+g.dataset.i)});
+x.addEventListener("click",close);ov.addEventListener("click",e=>{if(e.target===ov)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("open"))close()});}
+</script>
+</section>
+
+<section class="get" id="lige-nu">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">Det der sker lige nu</p>
+    <h2>Fire ting på én gang</h2>
+    <p class="lead" style="margin-bottom:26px">De fleste møder dem som enkeltbeslutninger: et licensvalg her, en pilot der. Tilsammen afgør de, hvem der ender med at styre jeres agenter.</p>
+    <div class="get-grid g2">
+      <div class="card"><div class="n">Standarden · forbind alt</div><h3>Ét stik til alt</h3><p>MCP gør det lige let at koble enhver agent på ethvert system.</p></div>
+      <div class="card"><div class="n">Platformene · orkestrér hos os</div><h3>Hver sin orkestrering</h3><p>Hver stor leverandør tilbyder sin egen styring af agenter - bygget til at virke bedst med egne data.</p></div>
+      <div class="card"><div class="n">Sikkerheden · læg et lag ovenpå</div><h3>Kontrol oven på kontrol</h3><p>Kontrolplaner, gateways og vagter på agenternes adfærd vokser frem for at holde styr på det hele.</p></div>
+      <div class="card"><div class="n">Agenterne · kald hinanden</div><h3>Kæder på tværs</h3><p>Agenter i forskellige platforme begynder at bruge hinandens svar som grundlag for handling.</p></div>
+    </div>
+    <div class="callout">
+      <strong>Det ligner et værktøjsvalg. Det er et ejerskabsspørgsmål.</strong>
+      <p>Alle fire løser forbindelsen. Ingen af dem afgør, hvad et svar betyder, når det krydser fra én platform til en anden - eller hvem der hæfter for det. Det felt bliver ikke mindre af flere værktøjer. Det bliver større.</p>
+    </div>
+  </div>
+</section>
+
+<section class="control" id="valget">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">Den nærliggende løsning</p>
+    <h2>Én platform holder, så længe alt bor ét sted</h2>
+    <p class="lead">At samle agenterne hos én leverandør er det hurtigste valg og ofte et fornuftigt første skridt. Men det er værd at kende grænsen, før arkitekturen låses.</p>
+    <div class="ctrl-grid g2">
+      <div class="ctrl"><div class="num">A</div><h3>Platformen styrer</h3><p>Orkestrering, regler og log ligger hos leverandøren.</p>
+        <ul><li>Virker bedst, når data allerede bor i platformen</li><li>Et splittet landskab giver blinde vinkler</li><li>Reglerne følger leverandøren, ikke jer</li><li>Et skifte betyder, at reglerne skal bygges om</li></ul></div>
+      <div class="ctrl yes"><div class="num">B</div><h3>I ejer koblingerne</h3><p>Overblikket, reglerne og sporet ligger hos jer. Platformene udfører.</p>
+        <ul><li>Platforme kan vælges og skiftes ud fra behov</li><li>De samme regler gælder på tværs</li><li>Overgangene mellem agenter har en ejer</li><li>Sporet holder, også når leverandøren skifter</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="planen">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">Planen</p>
+    <h2>Fire skridt. Styr på koblingerne før valget.</h2>
+    <p class="lead">De to første skridt leveres med Looplo Custody og kræver ingen ny software. Det er dem, der gør de næste valg billigere og lettere at begrunde.</p>
+    <div class="when-list" style="margin-top:26px">
+        <div class="when-row"><span class="i">01</span><div><h3>Få overblik over agentlandskabet</h3><p class="pain">I dag: Der findes ingen samlet liste over, hvilke agenter der kører, hvilke systemer de er koblet på, og hvem der har givet adgangen.</p><p>Et overblik over agenter, MCP-forbindelser og adgange på tværs af platforme - med en navngiven ejer pr. linje.</p></div></div>
+        <div class="when-row"><span class="i">02</span><div><h3>Beskriv overgangene</h3><p class="pain">I dag: Agenter bruger hinandens svar, uden at nogen har besluttet, hvad et svar må bruges til.</p><p>Et register over hvor agenter kalder hinanden og systemerne, hvad overgangen må føre til, og hvornår et menneske skal ind.</p></div></div>
+        <div class="when-row"><span class="i">03</span><div><h3>Fælles regler på tværs</h3><p class="pain">I dag: Hver platform har sine egne regler for agenter. De gælder ikke, når agenten krydser over i en anden.</p><p>Regler for hvad en agent må, på hvis vegne og med hvilke data - skrevet én gang og gældende uanset platform.</p></div></div>
+        <div class="when-row"><span class="i">04</span><div><h3>Vælg platform ud fra overblikket</h3><p class="pain">I dag: Orkestreringsværktøjet vælges først, og arkitekturen tilpasses bagefter.</p><p>Et uafhængigt beslutningsgrundlag for platform og leverandør, hvor kravene kommer fra jeres overblik, ikke fra salgsmaterialet.</p></div></div>
+    </div>
+    <p class="when-note">Overblikket forældes ikke, når platformen skifter. Licenser og værktøjer kommer og går. Overblikket over hvad jeres agenter må, og hvem der ejer det, er jeres.</p>
+  </div>
+</section>
+
+<section class="next" id="indgang">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">Sådan går vi ind</p>
+    <h2>Første skridt kræver ingen ny platform</h2>
+    <p>Kortlægningen kan gennemføres, mens der stadig er uenighed om værktøjerne. Den gør netop den uenighed lettere at afgøre.</p>
+    <div class="tags">
+      <span class="tag"><b>01</b> Møde · et, evt. to</span>
+      <span class="tag"><b>02</b> Custody-kortlægning · to til tre uger</span>
+      <span class="tag"><b>03</b> Koblingsregister · overgange og ejere</span>
+      <span class="tag"><b>04</b> Beslutningsgrundlag · platform og regler</span>
+    </div>
+    <p style="margin-top:22px">Uafhængigt af platform. Looplo sælger ingen platform og tager ingen andel af leverandørsalg - vi hjælper jer med at vælge, og med at beholde styringen bagefter.</p>
+  </div>
+</section>
+
+<section class="get" id="droeftelse">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">Til drøftelse</p>
+    <h2>Fire spørgsmål værd at stille internt</h2>
+    <p class="lead">Kan det første ikke besvares, er det dér, man starter.</p>
+    <div class="when-list" style="margin-top:22px">
+        <div class="when-row"><span class="i">01</span><div><h3 style="font-weight:600">Hvor mange agenter kører hos jer i dag, og hvem har givet dem adgang?</h3></div></div>
+        <div class="when-row"><span class="i">02</span><div><h3 style="font-weight:600">Hvis en agent i én platform handler på et svar fra en agent i en anden, hvem ejer så afgørelsen?</h3></div></div>
+        <div class="when-row"><span class="i">03</span><div><h3 style="font-weight:600">Hvad sker der med jeres regler for agenter den dag, I skifter orkestreringsværktøj?</h3></div></div>
+        <div class="when-row"><span class="i">04</span><div><h3 style="font-weight:600">Hvem kan dokumentere over for tilsynet, hvad en agent gjorde for et år siden?</h3></div></div>
+    </div>
+  </div>
 </section>
 
 <section class="cta" id="kontakt">

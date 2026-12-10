@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="f3t f3d" style="width:100%;height:auto;display:block" font-family="Inter, sans-serif">
+<title id="f3t">Kontrollerne lukkes én ad gangen</title>
+<desc id="f3d">Fire faser: læs og rør intet, skyggedrift, håndhæv ved én kobling, vokse og pille ned. Koblinger holdt af motoren vokser, mens manuelle kontroller bliver færre.</desc>
+<line x1="40" y1="380" x2="760" y2="380" stroke="#C9D6D3" stroke-width="2"/>
+<circle cx="130.0" cy="40" r="18" fill="#1F6F78"/>
+<text x="130.0" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">1</text>
+<text x="130.0" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Læs, rør intet</text>
+<rect x="138.0" y="180.0" width="46" height="200.0" rx="6" fill="#B9C3C8"/>
+<text x="130.0" y="410" text-anchor="middle" font-size="15" fill="#3D4C57">Nul risiko</text>
+<circle cx="310.0" cy="40" r="18" fill="#1F6F78"/>
+<text x="310.0" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">2</text>
+<text x="310.0" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Skyggedrift</text>
+<rect x="256.0" y="320" width="46" height="60" rx="6" fill="none" stroke="#7FC4B8" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="318.0" y="180.0" width="46" height="200.0" rx="6" fill="#B9C3C8"/>
+<text x="310.0" y="410" text-anchor="middle" font-size="15" fill="#3D4C57">Nul risiko</text>
+<circle cx="490.0" cy="40" r="18" fill="#1F6F78"/>
+<text x="490.0" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">3</text>
+<text x="490.0" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Håndhæv ved</text>
+<text x="490.0" y="108" text-anchor="middle" font-size="17" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">én kobling</text>
+<rect x="436.0" y="336.0" width="46" height="44.0" rx="6" fill="#7FC4B8"/>
+<rect x="498.0" y="208.0" width="46" height="172.0" rx="6" fill="#B9C3C8"/>
+<text x="490.0" y="410" text-anchor="middle" font-size="15" fill="#3D4C57">Lille, valgt risiko</text>
+<circle cx="670.0" cy="40" r="18" fill="#E0912F"/>
+<text x="670.0" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">4</text>
+<text x="670.0" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Vokse og pille ned</text>
+<rect x="616.0" y="204.0" width="46" height="176.0" rx="6" fill="#7FC4B8"/>
+<rect x="678.0" y="320.0" width="46" height="60.0" rx="6" fill="#B9C3C8"/>
+<text x="670.0" y="410" text-anchor="middle" font-size="15" fill="#3D4C57">Målbart mindre</text>
+<rect x="150" y="440" width="20" height="20" rx="4" fill="#7FC4B8"/><text x="180" y="456" font-size="16" fill="#12202B">Koblinger, motoren holder</text>
+<rect x="440" y="440" width="20" height="20" rx="4" fill="#B9C3C8"/><text x="470" y="456" font-size="16" fill="#12202B">Manuelle kontroller</text>
+<text x="400" y="500" text-anchor="middle" font-size="19" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Ingen big bang. Kontrollerne lukkes én ad gangen.</text>
+</svg>

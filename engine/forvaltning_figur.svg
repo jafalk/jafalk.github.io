@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 690" role="img" aria-labelledby="fig-t fig-d" style="width:100%;height:auto;display:block" font-family="Inter, sans-serif">
-<title id="fig-t">AI-assisteret forvaltning</title>
-<desc id="fig-d">Fem trin rundt om modellen af forretningen: agenterne ser, foreslår en ændring, testene tjekker, et menneske afgør, og modellen husker med en ny version.</desc>
+<title id="fig-t">AI-assisted stewardship</title>
+<desc id="fig-d">Five steps around the model of the business: the agents see, propose a change, the tests check, a human decides, and the model remembers with a new version.</desc>
 <defs><marker id="pil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1F6F78"/></marker></defs>
 <path d="M440.9 186.1 A140 140 0 0 1 514.7 239.7" fill="none" stroke="#1F6F78" stroke-width="3" marker-end="url(#pil)"/>
 <path d="M540.0 317.6 A140 140 0 0 1 511.8 404.3" fill="none" stroke="#1F6F78" stroke-width="3" marker-end="url(#pil)"/>
@@ -8,38 +8,38 @@
 <path d="M288.2 404.3 A140 140 0 0 1 260.0 317.6" fill="none" stroke="#1F6F78" stroke-width="3" marker-end="url(#pil)"/>
 <path d="M285.3 239.7 A140 140 0 0 1 359.1 186.1" fill="none" stroke="#1F6F78" stroke-width="3" marker-end="url(#pil)"/>
 <circle cx="400" cy="320" r="96" fill="#12202B"/><circle cx="400" cy="320" r="104" fill="none" stroke="#7FC4B8" stroke-width="3"/>
-<text x="400" y="306" text-anchor="middle" font-size="22" font-weight="700" fill="#F4F6F5" font-family="Space Grotesk, sans-serif">Modellen af</text>
-<text x="400" y="334" text-anchor="middle" font-size="22" font-weight="700" fill="#F4F6F5" font-family="Space Grotesk, sans-serif">forretningen</text>
-<text x="400" y="364" text-anchor="middle" font-size="17" fill="#7FC4B8">ejet af jer</text>
+<text x="400" y="306" text-anchor="middle" font-size="22" font-weight="700" fill="#F4F6F5" font-family="Space Grotesk, sans-serif">The model of</text>
+<text x="400" y="334" text-anchor="middle" font-size="22" font-weight="700" fill="#F4F6F5" font-family="Space Grotesk, sans-serif">the business</text>
+<text x="400" y="364" text-anchor="middle" font-size="17" fill="#7FC4B8">owned by you</text>
 <rect x="293.0" y="18.0" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#1F6F78" stroke-width="2"/>
 <circle cx="321.0" cy="48.0" r="16" fill="#1F6F78"/>
 <text x="321.0" y="54.0" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
-<text x="347.0" y="56.0" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Ser</text>
-<text x="309.0" y="86.0" font-size="16" fill="#3D4C57">kilder, beslutninger</text>
-<text x="309.0" y="107.0" font-size="16" fill="#3D4C57">og andre domæner</text>
+<text x="347.0" y="56.0" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">See</text>
+<text x="309.0" y="86.0" font-size="16" fill="#3D4C57">sources, decisions</text>
+<text x="309.0" y="107.0" font-size="16" fill="#3D4C57">and other domains</text>
 <rect x="530.8" y="190.7" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#1F6F78" stroke-width="2"/>
 <circle cx="558.8" cy="220.7" r="16" fill="#1F6F78"/>
 <text x="558.8" y="226.7" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
-<text x="584.8" y="228.7" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Foreslår</text>
-<text x="546.8" y="258.7" font-size="16" fill="#3D4C57">en ændring med</text>
-<text x="546.8" y="279.7" font-size="16" fill="#3D4C57">begrundelse</text>
+<text x="584.8" y="228.7" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Propose</text>
+<text x="546.8" y="258.7" font-size="16" fill="#3D4C57">a change with</text>
+<text x="546.8" y="279.7" font-size="16" fill="#3D4C57">its reasons</text>
 <rect x="439.9" y="470.3" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#1F6F78" stroke-width="2"/>
 <circle cx="467.9" cy="500.3" r="16" fill="#1F6F78"/>
 <text x="467.9" y="506.3" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
-<text x="493.9" y="508.3" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Tjekker</text>
-<text x="455.9" y="538.3" font-size="16" fill="#3D4C57">alle regler skal</text>
-<text x="455.9" y="559.3" font-size="16" fill="#3D4C57">stadig holde</text>
+<text x="493.9" y="508.3" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Check</text>
+<text x="455.9" y="538.3" font-size="16" fill="#3D4C57">all rules must</text>
+<text x="455.9" y="559.3" font-size="16" fill="#3D4C57">still hold</text>
 <rect x="146.1" y="470.3" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#E0912F" stroke-width="3"/>
 <circle cx="174.1" cy="500.3" r="16" fill="#E0912F"/>
 <text x="174.1" y="506.3" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
-<text x="200.1" y="508.3" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Afgør</text>
-<text x="162.1" y="538.3" font-size="16" fill="#3D4C57">et menneske siger</text>
-<text x="162.1" y="559.3" font-size="16" fill="#3D4C57">ja eller nej</text>
+<text x="200.1" y="508.3" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Decide</text>
+<text x="162.1" y="538.3" font-size="16" fill="#3D4C57">a human says</text>
+<text x="162.1" y="559.3" font-size="16" fill="#3D4C57">yes or no</text>
 <rect x="55.2" y="190.7" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#1F6F78" stroke-width="2"/>
 <circle cx="83.2" cy="220.7" r="16" fill="#1F6F78"/>
 <text x="83.2" y="226.7" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">5</text>
-<text x="109.2" y="228.7" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Husker</text>
-<text x="71.2" y="258.7" font-size="16" fill="#3D4C57">ny version, den gamle</text>
-<text x="71.2" y="279.7" font-size="16" fill="#3D4C57">kan efterprøves</text>
-<text x="400" y="664" text-anchor="middle" font-size="20" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">AI foreslår. Test og menneske afgør.</text>
+<text x="109.2" y="228.7" font-size="25" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">Remember</text>
+<text x="71.2" y="258.7" font-size="16" fill="#3D4C57">new version, the old</text>
+<text x="71.2" y="279.7" font-size="16" fill="#3D4C57">can be verified</text>
+<text x="400" y="664" text-anchor="middle" font-size="20" font-weight="700" fill="#12202B" font-family="Space Grotesk, sans-serif">AI proposes. Tests and people decide.</text>
 </svg>

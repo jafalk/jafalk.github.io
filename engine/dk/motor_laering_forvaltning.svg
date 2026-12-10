@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
+<rect width="1200" height="1060" fill="#f7f8f7"/>
+<text x="40" y="44" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#1d2b28" font-weight="bold">De lilla pile: sådan lærer modellen, og sådan holdes den ajour</text>
+<text x="40" y="70" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#5f6b68">To kredsløb: AI-baseret læring (1–3) og AI-assisteret forvaltning (4–5). Begge arbejder på virksomhedens egen model.</text>
+<rect x="430" y="110" width="340" height="460" rx="10" fill="#eaf7f1" stroke="#1d9e75" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="450" y="134" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" font-weight="bold">Virksomhedens egen model</text>
+<rect x="450" y="150" width="300" height="64" rx="6" fill="#ffffff" stroke="#1d9e75" stroke-width="1"/>
+<text x="600" y="176" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Erfaringen</text>
+<text x="600" y="196" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#2c2c2a" text-anchor="middle">lærte sammenhænge og trænede modeller</text>
+<rect x="450" y="300" width="300" height="64" rx="6" fill="#ffffff" stroke="#1d9e75" stroke-width="1"/>
+<text x="600" y="326" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Den fælles ordbog</text>
+<text x="600" y="346" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#2c2c2a" text-anchor="middle">de ord, alle er enige om</text>
+<rect x="450" y="450" width="300" height="90" rx="6" fill="#ffffff" stroke="#1d9e75" stroke-width="1"/>
+<text x="600" y="476" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Forretningsområdet</text>
+<text x="600" y="496" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#2c2c2a" text-anchor="middle">kunder, biler, aftaler, og hvad der sker</text>
+<text x="600" y="516" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#2c2c2a" text-anchor="middle">de konkrete eksemplarer i drift</text>
+<rect x="80" y="290" width="240" height="80" rx="6" fill="#e6e3f7" stroke="#534ab7" stroke-width="1"/>
+<text x="200" y="324" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">AI-baseret</text>
+<text x="200" y="344" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">læring</text>
+<text x="200" y="392" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3c3489" text-anchor="middle">finder nye sammenhænge</text>
+<rect x="880" y="370" width="240" height="80" rx="6" fill="#e6e3f7" stroke="#534ab7" stroke-width="1"/>
+<text x="1000" y="404" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">AI-assisteret</text>
+<text x="1000" y="424" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">forvaltning</text>
+<text x="1000" y="472" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3c3489" text-anchor="middle">AI foreslår, mennesker godkender</text>
+<rect x="430" y="588" width="340" height="40" rx="6" fill="#ffffff" stroke="#085041" stroke-width="1.4"/><text x="600" y="613" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" text-anchor="middle"><tspan font-weight="bold">Historikken</tspan> · alt, hvad der er sket</text>
+<line x1="600" y1="586" x2="600" y2="543" stroke="#5f6b68" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="322" y1="300" x2="448" y2="190" stroke="#534ab7" stroke-width="2" marker-end="url(#a)"/>
+<line x1="448" y1="332" x2="322" y2="332" stroke="#534ab7" stroke-width="2" marker-end="url(#a)"/>
+<line x1="428" y1="606" x2="300" y2="372" stroke="#534ab7" stroke-width="2" marker-end="url(#a)"/>
+<line x1="878" y1="392" x2="752" y2="340" stroke="#534ab7" stroke-width="2" marker-end="url(#a)"/>
+<line x1="878" y1="430" x2="752" y2="492" stroke="#534ab7" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="385.0" cy="245.0" r="13" fill="#534ab7"/><text x="385.0" y="250.0" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="385.0" cy="332.0" r="13" fill="#534ab7"/><text x="385.0" y="337.0" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="364.0" cy="489.0" r="13" fill="#534ab7"/><text x="364.0" y="494.0" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="815.0" cy="366.0" r="13" fill="#534ab7"/><text x="815.0" y="371.0" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<circle cx="815.0" cy="461.0" r="13" fill="#534ab7"/><text x="815.0" y="466.0" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="40" y="686" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" font-weight="bold">AI-baseret læring: sådan bliver erfaringen til</text>
+<rect x="40" y="702" width="360" height="132" rx="8" fill="#ffffff" stroke="#534ab7" stroke-width="1"/>
+<circle cx="66" cy="729" r="13" fill="#534ab7"/><text x="66" y="734" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="88" y="734" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#26215c" font-weight="bold">Læringen skriver det lærte ind</text>
+<text x="58" y="764" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">Nye sammenhænge og trænede modeller</text>
+<text x="58" y="784" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">gemmes i erfaringen med en sikkerhed.</text>
+<text x="58" y="818" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68" font-style="italic">Fx: lavt batteri og frost → når ikke næste tur</text>
+<rect x="420" y="702" width="360" height="132" rx="8" fill="#ffffff" stroke="#534ab7" stroke-width="1"/>
+<circle cx="446" cy="729" r="13" fill="#534ab7"/><text x="446" y="734" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="468" y="734" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#26215c" font-weight="bold">Ordbogen giver læringen sit sprog</text>
+<text x="438" y="764" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">Læringen tænker kun i ord, som alle er</text>
+<text x="438" y="784" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">enige om. Derfor kan den forklares.</text>
+<text x="438" y="818" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68" font-style="italic">Fx: frost, lang booking, fredag eftermiddag</text>
+<rect x="800" y="702" width="360" height="132" rx="8" fill="#ffffff" stroke="#534ab7" stroke-width="1"/>
+<circle cx="826" cy="729" r="13" fill="#534ab7"/><text x="826" y="734" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="848" y="734" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#26215c" font-weight="bold">Læringen lærer af historikken</text>
+<text x="818" y="764" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">Alt, hvad der er sket i drift, gemmes og</text>
+<text x="818" y="784" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">overskrives aldrig. Historikken er jeres.</text>
+<text x="818" y="818" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68" font-style="italic">Fx: batteriets forløb på hver tur med testbilen</text>
+<text x="40" y="872" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" font-weight="bold">AI-assisteret forvaltning: sådan holdes modellen ajour</text>
+<rect x="40" y="888" width="360" height="132" rx="8" fill="#ffffff" stroke="#534ab7" stroke-width="1"/>
+<circle cx="66" cy="915" r="13" fill="#534ab7"/><text x="66" y="920" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="88" y="920" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#26215c" font-weight="bold">Forvaltningen holder ordbogen ajour</text>
+<text x="58" y="950" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">AI foreslår nye ord, når forretningen</text>
+<text x="58" y="970" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">ændrer sig. Et menneske godkender.</text>
+<text x="58" y="1004" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68" font-style="italic">Fx: et nyt ord for weekendbookinger</text>
+<rect x="420" y="888" width="360" height="132" rx="8" fill="#ffffff" stroke="#534ab7" stroke-width="1"/>
+<circle cx="446" cy="915" r="13" fill="#534ab7"/><text x="446" y="920" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="468" y="920" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#26215c" font-weight="bold">Forvaltningen holder modellen ajour</text>
+<text x="438" y="950" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">AI foreslår ændringen, når virksomheden</text>
+<text x="438" y="970" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">ændrer sig. Test og menneske afgør.</text>
+<text x="438" y="1004" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68" font-style="italic">Fx: bilejeren viste sig at være foreningens konto</text>
+<rect x="800" y="888" width="360" height="132" rx="8" fill="#faeeda" stroke="#ba7517" stroke-width="1"/>
+<text x="818" y="920" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#633806" font-weight="bold">Grænsen</text>
+<text x="818" y="950" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">Læringen ændrer aldrig de faste regler.</text>
+<text x="818" y="970" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">Forvaltningen ændrer intet uden godkendelse.</text>
+<text x="818" y="990" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a">Alt logges med version.</text>
+<circle cx="1016" cy="1043" r="5" fill="#C2791C"/><text x="1160" y="1048" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="end" font-weight="bold">Looplo · CC BY 4.0</text>
+</svg>

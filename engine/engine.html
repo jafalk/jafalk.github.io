@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The engine · Looplo.ai Engine</title>
+<meta name="description" content="The engine's layers, three ways to build, and migration without a big bang.">
+<meta property="og:title" content="The engine · Looplo.ai Engine">
+<meta property="og:description" content="The engine's layers, three ways to build, and migration without a big bang.">
+<meta property="og:url" content="https://looplo.ai/engine.html">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F5}
+a{color:#1F6F78}a:hover{color:#134A50}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+html{scroll-behavior:smooth}
+@media (max-width:640px){h2{font-size:28px!important;line-height:1.15}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fa829c17-cdd7-44e9-bea6-ad810ba60979" data-domains="looplo.ai,www.looplo.ai"></script>
+</head>
+<body>
+<div style="font-family: Inter, sans-serif; color: #12202B; background: #F4F6F5">
+<div style="background: #12202B; color: #F4F6F5">
+<div style="max-width: 1120px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
+<a href="index.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.04em; color: #F4F6F5; text-decoration: none">LOOPLO.AI ENGINE<span style="font-size: 12px; vertical-align: super; letter-spacing: 0">™</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px">
+<a href="principles.html" style="color: #C9D6D3; text-decoration: none">Principles</a>
+<a href="engine.html" style="color: #7FC4B8; text-decoration: none">The engine</a>
+<a href="stewardship.html" style="color: #C9D6D3; text-decoration: none">Stewardship</a>
+<a href="cases.html" style="color: #C9D6D3; text-decoration: none">Cases</a>
+<a href="about.html" style="color: #C9D6D3; text-decoration: none">About</a>
+<a href="contact.html" style="color: #C9D6D3; text-decoration: none">Contact</a>
+<a href="dk/motoren.html" style="color: #F4F6F5; text-decoration: none; border: 1px solid #5F6B69; border-radius: 6px; padding: 1px 8px; font-size: 13px">DA</a>
+</div>
+</div>
+<div style="max-width: 1120px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #7FC4B8">The engine</div>
+<h1 style="margin: 0; font-size: clamp(30px, 6vw, 48px); line-height: 1.12; font-weight: 600; max-width: 860px">One engine. Only the model and the rules change.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #C9D6D3; max-width: 720px">The layers are reused from domain to domain, and the engine goes in alongside what already exists.</p>
+</div>
+</div>
+
+<div style="max-width:1120px;margin:0 auto;padding:24px 32px 8px"><figure style="margin:0;background:#FFFFFF;border-radius:16px;padding:16px"><img src="motor_lag.svg" alt="The grounded architecture: the company's own model, fixed rules, digital workers, traceability and a human with an emergency brake" style="width:100%;height:auto;display:block" loading="lazy"></figure><p style="margin:10px 0 0;font-size:14px;color:#5F6B69">The company owns the model, the rules and the history. The language models are rented and can be replaced.</p></div>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 38px">The engine in six layers</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D4C57">Only layers 3 and 4 change between domains: the concepts and the rules. The rest is reused. That is why it is one engine with many uses, not many solutions that never get finished.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D4C57">Built on open W3C standards: RDF/OWL for the model, SHACL for the rules and DCR for the transitions. The model is portable, and it speaks the same language as the Danish public-sector rules for concept and data modeling.</p>
+</div>
+<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="background: #12202B; color: #F4F6F5; border-radius: 10px; padding: 16px 20px; display: flex; gap: 16px; align-items: baseline"><b style="min-width: 28px">↑</b><div><b>Peer</b> · a human decides where needed and holds the emergency brake</div></div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 16px 20px; display: flex; gap: 16px; align-items: baseline"><b style="min-width: 28px; color: #1F6F78">6</b><div><b>Trace and verification (Verify)</b> · every decision with the rule that triggered it</div></div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 16px 20px; display: flex; gap: 16px; align-items: baseline"><b style="min-width: 28px; color: #1F6F78">5</b><div><b>Agents and action</b> · act only within what the gate allows</div></div>
+<div style="background: #DCEFEA; border-radius: 10px; padding: 16px 20px; display: flex; gap: 16px; align-items: baseline"><b style="min-width: 28px; color: #1F6F78">4</b><div><b>Rules and gate</b> · deterministic, symbolic, never guessed</div></div>
+<div style="background: #DCEFEA; border-radius: 10px; padding: 16px 20px; display: flex; gap: 16px; align-items: baseline"><b style="min-width: 28px; color: #1F6F78">3</b><div><b>The world model</b> · the semantic layer you own</div></div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 16px 20px; display: flex; gap: 16px; align-items: baseline"><b style="min-width: 28px; color: #1F6F78">2</b><div><b>Perception</b> · the language model reads in the unstructured, but does not decide</div></div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 16px 20px; display: flex; gap: 16px; align-items: baseline"><b style="min-width: 28px; color: #1F6F78">1</b><div><b>Sources</b> · systems, documents, APIs, events and telemetry</div></div>
+</div>
+</div>
+
+<div style="max-width:1120px;margin:0 auto;padding:24px 32px 8px"><figure style="margin:0;background:#FFFFFF;border-radius:16px;padding:16px"><img src="motor_byggemaader.svg" alt="One engine, three ways to build: one owner, federated combiner and federated connector" style="width:100%;height:auto;display:block" loading="lazy"></figure><p style="margin:10px 0 0;font-size:14px;color:#5F6B69">The same engine is built on in three ways. Only the model and the rules change from domain to domain.</p></div>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 32px 40px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 38px">Alongside, not instead of</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="border-top: 3px solid #1F6F78; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Space Grotesk', sans-serif; font-size: 18px">1 · Read</b><span style="line-height: 1.55; color: #3D4C57">The engine reads along and touches nothing.</span></div>
+<div style="border-top: 3px solid #1F6F78; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Space Grotesk', sans-serif; font-size: 18px">2 · Shadow mode</b><span style="line-height: 1.55; color: #3D4C57">It decides alongside and is compared with what happens today.</span></div>
+<div style="border-top: 3px solid #1F6F78; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Space Grotesk', sans-serif; font-size: 18px">3 · Enforce in one place</b><span style="line-height: 1.55; color: #3D4C57">The gate takes over at one coupling.</span></div>
+<div style="border-top: 3px solid #1F6F78; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Space Grotesk', sans-serif; font-size: 18px">4 · Grow and dismantle</b><span style="line-height: 1.55; color: #3D4C57">More couplings, and the governance apparatus gets measurably smaller.</span></div>
+</div>
+</div>
+
+<div style="background: #12202B; color: #F4F6F5; margin-top: 72px">
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 620px">
+<h2 style="margin: 0; font-size: 38px">Looplo finds the coupling. The engine holds it.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9D6D3">Want to see the engine run in your own domain? Write, and let's talk.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 17px">
+<a href="mailto:jacob@falkentorp.dk" style="color: #7FC4B8">jacob@falkentorp.dk</a>
+<span>+45 31 42 12 10</span>
+<span style="color: #9AA8B1">Looplo · Copenhagen</span>
+</div>
+</div>
+</div>
+
+</div>
+</body>
+</html>

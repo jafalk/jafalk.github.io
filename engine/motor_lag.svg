@@ -1,57 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="870" viewBox="0 0 1200 870">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
 <rect width="1200" height="870" fill="#f7f8f7"/>
-<text x="40" y="44" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#1d2b28" text-anchor="start" font-weight="bold">Den grundede arkitektur</text>
-<text x="40" y="70" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#5f6b68" text-anchor="start">Virksomheden ejer sin egen model og erfaring. Sprogmodeller som ChatGPT bruges kun til at læse og forklare.</text>
+<text x="40" y="44" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#1d2b28" text-anchor="start" font-weight="bold">The grounded architecture</text>
+<text x="40" y="70" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#5f6b68" text-anchor="start">The company owns its own model and experience. Language models like ChatGPT are used only to read and explain.</text>
 <rect x="340" y="92" width="820" height="34" rx="6" fill="#faeeda" stroke="#ba7517" stroke-width="1"/>
-<text x="750.0" y="114" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#633806" text-anchor="middle" font-weight="bold">Et menneske har altid det sidste ord og en nødbremse</text>
+<text x="750.0" y="114" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#633806" text-anchor="middle" font-weight="bold">A human always has the last word and an emergency brake</text>
 <rect x="340" y="134" width="820" height="34" rx="6" fill="#faeeda" stroke="#ba7517" stroke-width="1"/>
-<text x="750.0" y="156" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#633806" text-anchor="middle" font-weight="bold">Hver beslutning kan spores: hvilken regel og hvilken erfaring der lå bag</text>
+<text x="750.0" y="156" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#633806" text-anchor="middle" font-weight="bold">Every decision can be traced: which rule and which experience were behind it</text>
 <rect x="340" y="184" width="820" height="64" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="750.0" y="206" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#1d2b28" text-anchor="middle" font-weight="bold">Digitale medarbejdere, der udfører opgaver</text>
-<text x="476.66666666666663" y="234" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Forudsiger</text>
-<text x="750.0" y="234" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Orkestreret LLM-sværm: Mistral, Claude, ChatGPT, Gemini</text>
-<text x="1095" y="234" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Holder øje</text>
+<text x="750.0" y="206" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#1d2b28" text-anchor="middle" font-weight="bold">Digital workers that carry out tasks</text>
+<text x="476.66666666666663" y="234" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Predicts</text>
+<text x="750.0" y="234" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Orchestrated LLM swarm: Mistral, Claude, ChatGPT, Gemini</text>
+<text x="1095" y="234" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Monitors</text>
 <rect x="340" y="262" width="820" height="40" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="750.0" y="288" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Faste regler, der aldrig gættes: hvad må ske, og i hvilken rækkefølge</text>
+<text x="750.0" y="288" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Fixed rules, never guessed: what may happen, and in what order</text>
 <rect x="340" y="318" width="820" height="330" rx="10" fill="#eaf7f1" stroke="#1d9e75" stroke-width="1" stroke-dasharray="6 4"/>
-<text x="360" y="344" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#085041" text-anchor="start" font-weight="bold">Virksomhedens egen model af sig selv · ejet, ikke lejet</text>
+<text x="360" y="344" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#085041" text-anchor="start" font-weight="bold">The company's own model of itself · owned, not rented</text>
 <rect x="360" y="360" width="780" height="70" rx="6" fill="#ffffff" stroke="#1d9e75" stroke-width="1"/>
-<text x="750.0" y="386" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Erfaringen</text>
-<text x="750.0" y="410" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Lærte sammenhænge og trænede modeller, bygget på jeres egen historik</text>
+<text x="750.0" y="386" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">The experience</text>
+<text x="750.0" y="410" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Learned patterns and trained models, built on your own history</text>
 <rect x="360" y="442" width="780" height="60" rx="6" fill="#ffffff" stroke="#1d9e75" stroke-width="1"/>
-<text x="750.0" y="466" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Den fælles ordbog</text>
-<text x="750.0" y="488" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">De ord, alle afdelinger er enige om. Nye ord må komme til, men et ord skifter aldrig betydning</text>
+<text x="750.0" y="466" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">The shared vocabulary</text>
+<text x="750.0" y="488" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">The words all departments agree on. New words may be added, but a word never changes meaning</text>
 <rect x="360" y="514" width="780" height="118" rx="6" fill="#ffffff" stroke="#1d9e75" stroke-width="1"/>
-<text x="750.0" y="538" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Forretningsområdet</text>
-<text x="750.0" y="562" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Kunder, biler, aftaler, og hvordan de hænger sammen</text>
-<text x="750.0" y="584" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Hvad der kan ske med dem, fx booket, låst op, afsluttet</text>
-<text x="750.0" y="606" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">De konkrete eksemplarer i drift lige nu</text>
+<text x="750.0" y="538" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">The business domain</text>
+<text x="750.0" y="562" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Customers, cars, agreements, and how they connect</text>
+<text x="750.0" y="584" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">What can happen to them, e.g. booked, unlocked, completed</text>
+<text x="750.0" y="606" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">The concrete instances in production right now</text>
 <rect x="40" y="358" width="250" height="70" rx="6" fill="#e6e3f7" stroke="#534ab7" stroke-width="1"/>
-<text x="165" y="388" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">AI-baseret</text><text x="165" y="408" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">læring</text>
+<text x="165" y="388" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">AI-based</text><text x="165" y="408" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">learning</text>
 <rect x="40" y="538" width="250" height="70" rx="6" fill="#e6e3f7" stroke="#534ab7" stroke-width="1"/>
-<text x="165" y="568" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">AI-assisteret</text><text x="165" y="588" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">forvaltning</text>
+<text x="165" y="568" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">AI-assisted</text><text x="165" y="588" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#26215c" text-anchor="middle" font-weight="bold">stewardship</text>
 <line x1="292" y1="386" x2="358" y2="394" stroke="#534ab7" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="358" y1="468" x2="292" y2="414" stroke="#534ab7" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="292" y1="572" x2="358" y2="574" stroke="#534ab7" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="358" y1="522" x2="294" y2="430" stroke="#534ab7" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="292" y1="546" x2="358" y2="494" stroke="#534ab7" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="1100" y1="514" x2="1100" y2="503" stroke="#1d9e75" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="165" y="448" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3c3489" text-anchor="middle">finder nye sammenhænge i det, der sker</text>
-<text x="165" y="628" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3c3489" text-anchor="middle">AI foreslår, mennesker godkender</text>
+<text x="165" y="448" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3c3489" text-anchor="middle">finds new patterns in what happens</text>
+<text x="165" y="628" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3c3489" text-anchor="middle">AI proposes, people approve</text>
 <rect x="40" y="728" width="1120" height="56" rx="8" fill="#ffffff" stroke="#5f6b68" stroke-width="1" stroke-dasharray="6 4"/>
-<text x="600" y="752" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#1d2b28" text-anchor="middle" font-weight="bold">Virksomheden i drift</text>
-<text x="600" y="772" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">Handler · hændelser · målinger · brugere</text>
+<text x="600" y="752" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#1d2b28" text-anchor="middle" font-weight="bold">The company in operation</text>
+<text x="600" y="772" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">Transactions · events · measurements · users</text>
 <line x1="750.0" y1="666" x2="750.0" y2="650" stroke="#5f6b68" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="40" y="846" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68" text-anchor="start">Bygger på international forskning i verdensmodeller (2026), udvidet med regler, sporbarhed og menneskelig kontrol</text>
+<text x="40" y="846" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68" text-anchor="start">Builds on international research in world models (2026), extended with rules, traceability and human control</text>
 <circle cx="1016" cy="841" r="5" fill="#C2791C"/>
 <text x="1160" y="846" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="end" font-weight="bold">Looplo · CC BY 4.0</text>
-<rect x="1086" y="328" width="62" height="20" rx="10" fill="#085041"/><text x="1117.0" y="342" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">JERES</text>
-<rect x="1086" y="272" width="62" height="20" rx="10" fill="#085041"/><text x="1117.0" y="286" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">JERES</text>
-<rect x="946" y="221" width="58" height="20" rx="10" fill="#5f6b68"/><text x="975.0" y="235" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">LEJET</text>
-<rect x="40" y="800" width="62" height="20" rx="10" fill="#085041"/><text x="71" y="814" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">JERES</text><text x="110" y="815" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68">ejes af virksomheden og kan flyttes</text>
-<rect x="360" y="800" width="58" height="20" rx="10" fill="#5f6b68"/><text x="389" y="814" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">LEJET</text><text x="426" y="815" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68">kan skiftes ud eller outsources, når fundamentet er på plads</text>
-<rect x="340" y="668" width="820" height="44" rx="6" fill="#ffffff" stroke="#085041" stroke-width="1.4"/><text x="750" y="695" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle"><tspan font-weight="bold">Historikken</tspan> · alt, hvad der er sket, gemt og aldrig overskrevet</text>
+<rect x="1086" y="328" width="62" height="20" rx="10" fill="#085041"/><text x="1117.0" y="342" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">YOURS</text>
+<rect x="1086" y="272" width="62" height="20" rx="10" fill="#085041"/><text x="1117.0" y="286" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">YOURS</text>
+<rect x="946" y="221" width="58" height="20" rx="10" fill="#5f6b68"/><text x="975.0" y="235" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">RENTED</text>
+<rect x="40" y="800" width="62" height="20" rx="10" fill="#085041"/><text x="71" y="814" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">YOURS</text><text x="110" y="815" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68">owned by the company and portable</text>
+<rect x="360" y="800" width="58" height="20" rx="10" fill="#5f6b68"/><text x="389" y="814" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">RENTED</text><text x="426" y="815" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#5f6b68">can be replaced or outsourced once the foundation is in place</text>
+<rect x="340" y="668" width="820" height="44" rx="6" fill="#ffffff" stroke="#085041" stroke-width="1.4"/><text x="750" y="695" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle"><tspan font-weight="bold">The history</tspan> · everything that happened, kept and never overwritten</text>
 <line x1="750.0" y1="726" x2="750.0" y2="714" stroke="#5f6b68" stroke-width="1.6" marker-end="url(#a)"/>
-<rect x="1086" y="680" width="62" height="20" rx="10" fill="#085041"/><text x="1117" y="694" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">JERES</text>
+<rect x="1086" y="680" width="62" height="20" rx="10" fill="#085041"/><text x="1117" y="694" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">YOURS</text>
 </svg>

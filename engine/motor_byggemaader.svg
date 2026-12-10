@@ -2,34 +2,34 @@
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#5f6b68" stroke-width="1.6"/></marker></defs>
 <rect width="1200" height="600" fill="#f7f8f7"/>
 <text x="40" y="44" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#1d2b28" text-anchor="start" font-weight="bold">Én motor, tre måder at bygge på</text>
-<text x="210.0" y="88" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1d2b28" text-anchor="middle" font-weight="bold">Én ejer</text>
-<text x="210.0" y="108" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">Delebil · store organisationer</text>
-<text x="590.0" y="88" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1d2b28" text-anchor="middle" font-weight="bold">Fødereret · samler</text>
-<text x="590.0" y="108" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">Telekom og infrastruktur</text>
-<text x="980.0" y="88" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1d2b28" text-anchor="middle" font-weight="bold">Fødereret · forbinder</text>
-<text x="980.0" y="108" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">Nordisk erhvervsliv, på tværs</text>
+<text x="210.0" y="88" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1d2b28" text-anchor="middle" font-weight="bold">Én virksomhed</text>
+<text x="210.0" y="108" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">fx delebil og store organisationer</text>
+<text x="590.0" y="88" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1d2b28" text-anchor="middle" font-weight="bold">Mange kilder, én model</text>
+<text x="590.0" y="108" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">fx telekom og infrastruktur</text>
+<text x="980.0" y="88" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1d2b28" text-anchor="middle" font-weight="bold">Flere firmaer, hver sin model</text>
+<text x="980.0" y="108" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">fx samarbejde på tværs af firmaer</text>
 <rect x="40" y="124" width="1120" height="34" rx="6" fill="#faeeda" stroke="#ba7517" stroke-width="1"/>
-<text x="600" y="146" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#633806" text-anchor="middle" font-weight="bold">Peer · menneskelig efterprøvning (en specialist kan sige nej)</text>
+<text x="600" y="146" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#633806" text-anchor="middle" font-weight="bold">Et menneske har altid det sidste ord og en nødbremse</text>
 <rect x="40" y="166" width="1120" height="34" rx="6" fill="#faeeda" stroke="#ba7517" stroke-width="1"/>
-<text x="600" y="188" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#633806" text-anchor="middle" font-weight="bold">Verify · maskinel efterprøvning (hver beslutning spores til sin regel)</text>
+<text x="600" y="188" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#633806" text-anchor="middle" font-weight="bold">Hver beslutning kan spores: hvilken regel der lå bag</text>
 <rect x="40" y="222" width="340" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="210.0" y="249" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Agenter og handling</text>
+<text x="210.0" y="249" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Digitale medarbejdere</text>
 <rect x="40" y="274" width="340" height="42" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="210.0" y="301" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Regler og gate</text>
+<text x="210.0" y="301" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Faste regler</text>
 <rect x="40" y="326" width="340" height="42" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="210.0" y="353" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Verdensmodel</text>
+<text x="210.0" y="353" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Egen model af forretningen</text>
 <rect x="40" y="378" width="340" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="210.0" y="405" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Opfattelse (sprogmodel)</text>
+<text x="210.0" y="405" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Læser ind (sprogmodel, lejet)</text>
 <rect x="40" y="430" width="340" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="210.0" y="457" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Kilder</text>
+<text x="210.0" y="457" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Data og systemer</text>
 <rect x="420" y="222" width="340" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="590.0" y="249" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Agenter og handling</text>
+<text x="590.0" y="249" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Digitale medarbejdere</text>
 <rect x="420" y="274" width="340" height="42" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="590.0" y="301" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Regler og gate</text>
+<text x="590.0" y="301" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Faste regler</text>
 <rect x="420" y="326" width="340" height="42" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="590.0" y="353" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Verdensmodel</text>
+<text x="590.0" y="353" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#085041" text-anchor="middle" font-weight="bold">Egen model af forretningen</text>
 <rect x="420" y="378" width="340" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="590.0" y="405" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Opfattelse (sprogmodel)</text>
+<text x="590.0" y="405" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#2c2c2a" text-anchor="middle">Læser ind (sprogmodel, lejet)</text>
 <rect x="420" y="430" width="106" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
 <text x="473.0" y="457" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#1d2b28" text-anchor="middle">Operatør</text>
 <rect x="537" y="430" width="106" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
@@ -37,41 +37,41 @@
 <rect x="654" y="430" width="106" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
 <text x="707.0" y="457" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#1d2b28" text-anchor="middle">Måling</text>
 <rect x="800" y="222" width="112" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="856.0" y="249" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Agenter</text>
+<text x="856.0" y="249" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Udfører</text>
 <rect x="800" y="274" width="112" height="42" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="856.0" y="301" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" text-anchor="middle" font-weight="bold">Gate</text>
+<text x="856.0" y="301" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" text-anchor="middle" font-weight="bold">Regler</text>
 <rect x="800" y="326" width="112" height="42" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="856.0" y="353" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" text-anchor="middle" font-weight="bold">Model</text>
+<text x="856.0" y="353" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" text-anchor="middle" font-weight="bold">Egen model</text>
 <rect x="800" y="378" width="112" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="856.0" y="405" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Opfattelse</text>
+<text x="856.0" y="405" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Læser ind</text>
 <rect x="800" y="430" width="112" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="856.0" y="457" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Kilder</text>
+<text x="856.0" y="457" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Data</text>
 <rect x="1048" y="222" width="112" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="1104.0" y="249" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Agenter</text>
+<text x="1104.0" y="249" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Udfører</text>
 <rect x="1048" y="274" width="112" height="42" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="1104.0" y="301" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" text-anchor="middle" font-weight="bold">Gate</text>
+<text x="1104.0" y="301" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" text-anchor="middle" font-weight="bold">Regler</text>
 <rect x="1048" y="326" width="112" height="42" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="1104.0" y="353" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" text-anchor="middle" font-weight="bold">Model</text>
+<text x="1104.0" y="353" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#085041" text-anchor="middle" font-weight="bold">Egen model</text>
 <rect x="1048" y="378" width="112" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="1104.0" y="405" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Opfattelse</text>
+<text x="1104.0" y="405" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Læser ind</text>
 <rect x="1048" y="430" width="112" height="42" rx="6" fill="#eef0ef" stroke="#9aa3a1" stroke-width="1"/>
-<text x="1104.0" y="457" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Kilder</text>
+<text x="1104.0" y="457" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="middle">Data</text>
 <text x="856" y="500" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">Firma A</text>
 <text x="1104" y="500" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="middle">Firma B</text>
 <rect x="928" y="268" width="104" height="54" rx="6" fill="#e6e3f7" stroke="#534ab7" stroke-width="1"/>
-<text x="980" y="288" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#26215c" text-anchor="middle" font-weight="bold">Hub</text>
-<text x="980" y="306" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#3c3489" text-anchor="middle">sprog + kontrakt</text>
+<text x="980" y="288" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#26215c" text-anchor="middle" font-weight="bold">Mødested</text>
+<text x="980" y="306" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#3c3489" text-anchor="middle">fælles ord + aftale</text>
 <line x1="914" y1="295.0" x2="924" y2="295.0" stroke="#5f6b68" stroke-width="1.5" marker-end="url(#a)"/>
 <line x1="1046" y1="295.0" x2="1036" y2="295.0" stroke="#5f6b68" stroke-width="1.5" marker-end="url(#a)"/>
 <line x1="473.0" y1="429" x2="473.0" y2="422" stroke="#5f6b68" stroke-width="1.5" marker-end="url(#a)"/>
 <line x1="590.0" y1="429" x2="590.0" y2="422" stroke="#5f6b68" stroke-width="1.5" marker-end="url(#a)"/>
 <line x1="707.0" y1="429" x2="707.0" y2="422" stroke="#5f6b68" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="547" width="16" height="16" rx="6" fill="#d8f1e8" stroke="#1d9e75" stroke-width="1"/>
-<text x="64" y="560" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="start">Ejet model og regler: skifter pr. domæne</text>
+<text x="64" y="560" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="start">Jeres model og regler: skifter fra område til område</text>
 <rect x="420" y="547" width="16" height="16" rx="6" fill="#faeeda" stroke="#ba7517" stroke-width="1"/>
-<text x="444" y="560" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="start">Tværgående discipliner</text>
+<text x="444" y="560" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="start">Kontrol og sporbarhed</text>
 <rect x="640" y="547" width="16" height="16" rx="6" fill="#e6e3f7" stroke="#534ab7" stroke-width="1"/>
-<text x="664" y="560" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="start">Hub ved siden af stakkene</text>
+<text x="664" y="560" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#2c2c2a" text-anchor="start">Fælles mødested mellem firmaer</text>
 <circle cx="1016" cy="555" r="5" fill="#C2791C"/>
 <text x="1160" y="560" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5f6b68" text-anchor="end" font-weight="bold">Looplo · CC BY 4.0</text>
 </svg>

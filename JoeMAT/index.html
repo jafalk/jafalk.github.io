@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mål og assist</title>
+<meta name="claude:search" content="En fælles tæller til fodboldmål og assists for en gruppe venner, med store plus- og minusknapper. Hver spiller tæller mål med fod, hoved og straffe i sine IRL-stævner, og i FIFA for sine avatarer uge for uge på tværs af årgange fra FIFA 07 til EA FC. Grønt banedesign med resultattavle-tal og en stilling over alle spillere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f5a32,#08311c);--pitch:light-dark(#137040,#0b4026);--ink:#fff;--soft:rgba(255,255,255,.72);--line:rgba(255,255,255,.28);--card:light-dark(#ffffff,#0f1a14);--cink:light-dark(#0b1f14,#eaf5ee);--cmute:light-dark(#4d6357,#9fb7a9);--acc:#e8ff3a;--minus:light-dark(#e9efe9,#1c2b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;align-items:end;justify-content:space-between;gap:12px;padding-top:8px}
+h1{font:800 40px/1.05 "Barlow Condensed",sans-serif;margin:0;text-transform:none}
+h2{font:800 26px/1.1 "Barlow Condensed",sans-serif;margin:28px 0 12px}
+.sync{font-size:13px;color:var(--soft)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(255,255,255,.12);font-weight:600;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#0b1f14}
+.tabs .add{border:2px dashed var(--line);background:none}
+.board{position:relative;margin-top:10px;background:var(--pitch);border:2px solid var(--line);border-radius:18px;padding:18px 16px 20px;overflow:hidden}
+.board::before{content:"";position:absolute;left:50%;top:-60px;width:160px;height:160px;margin-left:-80px;border:2px solid var(--line);border-radius:50%;pointer-events:none}
+.bhead{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bname{font:800 30px/1.05 "Barlow Condensed",sans-serif}
+.kind{font-size:14px;color:var(--soft)}
+.ghost{min-height:44px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.12);font-weight:600;font-size:15px}
+.stats{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:520px){.stats{gap:10px}.stat{padding:10px}.stat .num{font-size:56px}.minus,.plus{min-height:60px;font-size:36px}}
+.stat{background:var(--card);color:var(--cink);border-radius:16px;padding:14px;text-align:center}
+.stat .lab{font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.stat .num{font:800 72px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.minus,.plus{min-height:72px;border-radius:14px;font:800 44px/1 "Barlow Condensed",sans-serif;touch-action:manipulation;transition:transform .08s}
+.minus{background:var(--minus);color:var(--cink)}
+.plus{background:#0b1f14;color:var(--acc)}
+:root[data-theme=dark] .plus{background:var(--acc);color:#0b1f14}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plus{background:var(--acc);color:#0b1f14}}
+.minus:active,.plus:active{transform:scale(.96)}
+.minus:disabled{opacity:.4;cursor:default}
+.total{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.total b{font:800 28px/1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.bump{animation:bump .25s}
+@keyframes bump{50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.bump{animation:none}.minus,.plus{transition:none}}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);text-align:start;width:100%}
+.item .n{font-weight:600}
+.item .v{font:800 22px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.bars{grid-column:1/-1;display:flex;height:10px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.1)}
+.bars i{display:block;height:100%}
+.bars .g{background:var(--acc)}.bars .a{background:#8fd9ff}
+.key{display:flex;gap:16px;font-size:14px;color:var(--soft);margin:-4px 0 12px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--acc)}
+.key span+span::before{background:#8fd9ff}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.sum div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.sum b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif}
+.sum small{color:var(--soft);font-size:14px}
+dialog{border:0;border-radius:18px;background:var(--card);color:var(--cink);padding:20px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:0 0 12px;font:800 26px/1.1 "Barlow Condensed",sans-serif}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text]{width:100%;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--cmute);background:transparent;color:inherit}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 14px;border-radius:10px;background:var(--minus);color:var(--cink);font-weight:600}
+.seg button[aria-pressed=true]{background:#0b1f14;color:var(--acc)}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sugg button{min-height:36px;padding:0 10px;border-radius:8px;background:var(--minus);color:var(--cink);font-size:14px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.acts button{min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;background:var(--minus);color:var(--cink)}
+.acts .ok{background:#0b1f14;color:var(--acc)}
+.acts .del{background:#c62828;color:#fff;margin-right:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b1f14;color:#fff;padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:15px}
+.toast[hidden]{display:none}
+.toast button{color:var(--acc);font-weight:600;min-height:36px;background:none}
+footer{font-size:13px;color:var(--soft);margin:28px 0 12px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:rgba(0,0,0,.2);padding:5px;border-radius:16px;margin-top:14px}
+.modes button{min-height:48px;border-radius:12px;font:800 22px/1 "Barlow Condensed",sans-serif;background:none}
+.modes button[aria-pressed=true]{background:#fff;color:#0b1f14}
+.sub{font-size:14px;color:var(--soft);margin:12px 0 0}
+.tabs.small button{min-height:40px;font-size:15px;background:rgba(255,255,255,.08)}
+.tabs.small button[aria-pressed=true]{background:#fff;color:#0b1f14}
+.month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;background:rgba(0,0,0,.18);border-radius:14px;padding:4px}
+.month button{min-width:48px;min-height:44px;border-radius:10px;background:rgba(255,255,255,.1);font:800 24px/1 "Barlow Condensed",sans-serif}
+.month span{font:800 22px/1 "Barlow Condensed",sans-serif;text-transform:capitalize}
+.empty{text-align:center;padding:28px 16px;border:2px dashed var(--line);border-radius:18px;margin-top:10px}
+.empty p{margin:0 0 14px}
+.empty button{min-height:48px;padding:0 20px;border-radius:12px;background:var(--acc);color:#0b1f14;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:8px;max-height:46vh;overflow:auto}
+.grid button{min-height:44px;border-radius:10px;background:var(--minus);color:var(--cink);font-weight:600}
+.grid button:disabled{opacity:.35}
+.hint{font-size:14px;color:var(--cmute);margin:4px 0 0}
+.none{color:var(--soft);font-size:15px;margin:0}
+.who{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px;font-size:15px;color:var(--soft)}
+.ro .row{display:none}
+.lead td,.lead th{padding:8px 6px;text-align:end;font-variant-numeric:tabular-nums}
+.lead{width:100%;border-collapse:collapse}
+.lead th{font-weight:600;color:var(--soft);font-size:14px}
+.lead td:first-child,.lead th:first-child{text-align:start}
+.lead tr{border-bottom:1px solid var(--line)}
+.lead tbody tr{cursor:pointer}
+.lead tr.me td:first-child{font-weight:600;color:var(--acc)}
+.split{font-size:14px;color:var(--soft)}
+select{font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--cmute);background:transparent;color:inherit;width:100%}
+.grid button[aria-pressed=true]{background:#0b1f14;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Mål og assist</h1>
+  <span><span class="sync" id="sync">Gemmes på denne enhed</span> <button class="ghost" id="avBtn">Avatarer</button> <button class="ghost" id="adminBtn" hidden>Admin</button></span>
+</header>
+<div id="main">
+
+<div class="who" id="who"></div>
+
+<div class="modes" role="group" aria-label="Vælg IRL eller FIFA">
+  <button data-mode="irl">IRL</button>
+  <button data-mode="fifa">FIFA</button>
+</div>
+
+<div id="pick"></div>
+
+<section class="board" id="board" aria-live="polite">
+  <div class="bhead">
+    <div><div class="bname" id="bname"></div><div class="kind" id="bkind"></div></div>
+    <button class="ghost" id="edit">Ret</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="total"><span id="tlab">Mål i alt</span><b id="nt">0</b></div>
+</section>
+<div class="empty" id="empty" hidden><p id="etext"></p><button id="ebtn"></button></div>
+
+<div id="over"></div>
+<footer><span id="foot"></span> <span id="ver"></span></footer>
+</div>
+<section id="avpage" hidden>
+<h2>Avatarer pr. spiller</h2>
+<p class="none">Alle spilleres FIFA-avatarer med mål og assist i alt. Tryk på en avatar for at se den uge for uge.</p>
+<div id="avlist"></div>
+<p><button class="ghost" data-back="1">Tilbage til tælleren</button></p>
+</section>
+<section id="admin" hidden>
+<h2>Admin</h2>
+<p class="none">Kun du som ejer ser denne side. Her kan du rette spillernes navne og fjerne en spiller med alle hans tal.</p>
+<div id="alist"></div>
+<h2>Sådan kommer vennerne med</h2>
+<p class="none">Tryk på Del øverst på siden og inviter vennerne med niveauet Contributor (bidragyder), så de kan tælle deres egne mål. Med Viewer kan de kun se stillingen. Hver ven kan kun rette sine egne tal.</p>
+<p><button class="ghost" id="adminBack">Tilbage til tælleren</button></p>
+<footer>Version <span class="vno"></span></footer>
+</section>
+</div>
+
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Fortryd</button></div>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h3 id="dtitle">Tilføj</h3>
+    <div id="f-name"><label for="nm" id="nlab">Navn</label><input type="text" id="nm" maxlength="40" autocomplete="off"><p class="hint" id="nhint"></p></div>
+    <div id="f-pos"><label for="pos">Position</label><select id="pos"></select></div>
+    <div id="f-eds"><label>Årgange spilleren er med i</label><div class="grid" id="edgrid"></div></div>
+    <div class="acts">
+      <button type="button" class="del" id="del">Slet</button>
+      <button type="button" id="cancel">Annuller</button>
+      <button type="submit" class="ok" id="save">Gem</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+const VERSION='3.1';const KEY='maal-assist-v3';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EDS=[];for(let y=7;y<=23;y++)EDS.push('FIFA '+String(y).padStart(2,'0'));EDS.push('FC 24','FC 25','FC 26');
+const POS=['','MM','HB','CB','VB','CDM','CM','CAM','HK','VK','ANG'];
+const F=[['fod','Mål · fod'],['hoved','Mål · hoved'],['straf','Mål · straffe'],['a','Assist']];
+const MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const goals=o=>(o.fod||0)+(o.hoved||0)+(o.straf||0);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const monday=d=>{d=new Date(d.getFullYear(),d.getMonth(),d.getDate());d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
+function wkey(mon){const d=new Date(mon);d.setDate(d.getDate()+3);const y=d.getFullYear(),j=new Date(y,0,4);const n=1+Math.round(((d-j)/864e5-3+(j.getDay()+6)%7)/7);return y+'-U'+String(n).padStart(2,'0')}
+function wlabel(ds){const m=parse(ds),s=new Date(m);s.setDate(s.getDate()+6);return 'Uge '+(+wkey(m).split('-U')[1])+' · '+m.getDate()+'. '+(m.getMonth()===s.getMonth()?'':MON[m.getMonth()]+' ')+'– '+s.getDate()+'. '+MON[s.getMonth()]+' '+s.getFullYear()}
+const edk=n=>n.replace(/[^A-Za-z0-9]/g,'_');
+
+/* players: uid -> {nick, docs:Map}. me = egen id (eller 'lokal' uden konto) */
+let me='lokal',col=null,profRef=null,profSaved=false,user=null,names={};
+const players=new Map([[me,{nick:'',docs:new Map()}]]);
+let ui={mode:'irl',view:'lokal',tn:null,av:null,ed:null,w:ymd(monday(new Date()))};
+let last=null;
+const pending=new Map(),writing=new Set();
+const mine=()=>players.get(me).docs;
+const P=()=>players.get(ui.view)||players.get(me);
+const ro=()=>ui.view!==me;
+const pname=id=>{const p=players.get(id);return (p&&p.nick)||names[id]||(id===me?'Dig':'Spiller')};
+
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){mine().clear();d.docs.forEach(([k,v])=>mine().set(k,v));players.get(me).nick=d.nick||'';Object.assign(ui,d.ui||{});ui.w=ymd(monday(new Date()));ui.view=me;return true}}catch(e){}return false}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify({docs:[...mine()],nick:players.get(me).nick,ui:{mode:ui.mode,tn:ui.tn,av:ui.av,ed:ui.ed}}))}catch(e){}}
+
+/* Omdan data fra version 1 og 2 */
+function convert(entries){
+  const out=new Map(),eds={},now=ymd(monday(new Date()));
+  entries.forEach(([id,o])=>{if(o.t==='ed'||(!o.t&&o.k==='fifa'))eds[id]=o.name});
+  entries.forEach(([id,o])=>{
+    if(o.t==='tn'||(!o.t&&o.k==='real'))out.set(id,{t:'tn',name:o.name==='Mig som spiller'?'Mit stævne':o.name,fod:o.g||0,hoved:0,straf:0,a:o.a||0,o:o.o||1});
+    else if(o.t==='pl'&&eds[o.ed])out.set(id,{t:'av',name:o.name,pos:'',eds:[eds[o.ed]],o:o.o||1});
+    else if(!o.t&&o.k==='fifa'&&(o.g||o.a)){out.set(id+'_p',{t:'av',name:'Min spiller',pos:'',eds:[o.name],o:1});out.set('c_'+id+'_p_'+edk(o.name)+'_'+wkey(parse(now)),{t:'c',av:id+'_p',ed:o.name,w:wkey(parse(now)),d:now,fod:o.g||0,hoved:0,straf:0,a:o.a||0})}
+  });
+  entries.forEach(([id,o])=>{
+    if(o.t!=='c'||!out.get(o.pl))return;const ed=out.get(o.pl).eds[0];const d=ymd(monday(parse(o.m+'-01')));const k='c_'+o.pl+'_'+edk(ed)+'_'+wkey(parse(d));
+    const x=out.get(k)||{t:'c',av:o.pl,ed,w:wkey(parse(d)),d,fod:0,hoved:0,straf:0,a:0};x.fod+=o.g||0;x.a+=o.a||0;out.set(k,x)});
+  return out;
+}
+
+const list=(docs,t)=>[...docs].filter(([,o])=>o.t===t).map(([id,o])=>({id,...o}));
+const sum=(l,f)=>l.reduce((s,x)=>s+(f==='g'?goals(x):(x[f]||0)),0);
+const totals=docs=>{const t=list(docs,'tn'),c=list(docs,'c');return {irl:sum(t,'g'),irla:sum(t,'a'),fifa:sum(c,'g'),fifaa:sum(c,'a'),tn:t.length}};
+
+function target(){
+  const d=P().docs;
+  if(ui.mode==='irl')return d.get(ui.tn)?ui.tn:null;
+  return d.get(ui.av)&&ui.ed?'c_'+ui.av+'_'+edk(ui.ed)+'_'+wkey(parse(ui.w)):null;
+}
+
+const chips=(l,sel,add,cls)=>`<nav class="tabs ${cls||''}">`+l.map(i=>`<button data-sel="${esc(i.id)}" data-k="${add}" aria-pressed="${i.id===sel}">${esc(i.name)}${i.pos?' · '+esc(i.pos):''}</button>`).join('')+(ro()||!add?'':`<button class="add" data-add="${add}">+ ${add==='tn'?'Nyt stævne':'Avatar'}</button>`)+'</nav>';
+function bars(rows){const mx=Math.max(1,...rows.map(r=>r.g+r.a));return `<div class="key"><span>Mål</span><span>Assist</span></div><div class="list">`+rows.map(r=>`<button class="item" ${r.attr||''}><span class="n">${esc(r.name)}</span><span class="v">${r.g} mål · ${r.a} ass.</span><span class="bars"><i class="g" style="width:${r.g/mx*100}%"></i><i class="a" style="width:${r.a/mx*100}%"></i></span>${r.split?`<span class="split" style="grid-column:1/-1">${r.split}</span>`:''}</button>`).join('')+'</div>'}
+const split=l=>`Fod ${sum(l,'fod')} · hoved ${sum(l,'hoved')} · straffe ${sum(l,'straf')}`;
+
+function render(){
+  if(!players.get(ui.view))ui.view=me;
+  const d=P().docs,who=pname(ui.view);
+  // Hvem
+  const others=[...players.keys()].filter(k=>k!==me);
+  $('who').innerHTML=(ro()?`<span>Du ser <b>${esc(who)}</b>s tal</span><button class="ghost" data-view="${esc(me)}">Tilbage til mine</button>`:`<span>${me==='lokal'?'Dine tal':'Du tæller som <b>'+esc(pname(me))+'</b>'}</span>${me==='lokal'?'':'<button class="ghost" id="nick">Skift navn</button>'}`);
+  document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===ui.mode));
+  $('board').classList.toggle('ro',ro());$('edit').hidden=ro();
+  let pick='',over='',empty=null,name='',kind='',foot='';
+  if(ui.mode==='irl'){
+    const l=list(d,'tn').sort((a,b)=>b.o-a.o);if(!d.get(ui.tn))ui.tn=l[0]?.id||null;
+    pick=chips(l,ui.tn,'tn');
+    if(!ui.tn)empty=ro()?[who+' har ikke tilføjet nogen stævner endnu.','','']:['Tilføj dit første stævne, så kan du tælle mål og assist for det.','Nyt stævne','tn'];
+    else{name=d.get(ui.tn).name;kind='IRL · stævne'}
+    if(l.length)over='<h2>Alle stævner</h2>'+bars(l.map(t=>({name:t.name,g:goals(t),a:t.a||0,split:split([t]),attr:`data-sel="${esc(t.id)}" data-k="tn"`})))+`<div class="sum"><div><small>IRL i alt</small><b>${sum(l,'g')}+${sum(l,'a')}</b><small>mål + assist</small></div><div><small>Stævner</small><b>${l.length}</b></div></div>`;
+    foot='Tryk på et stævne i listen for at skifte til det.';
+  }else{
+    const avs=list(d,'av').sort((a,b)=>a.o-b.o);if(!d.get(ui.av))ui.av=avs[0]?.id||null;
+    pick=`<p class="sub">Avatar</p>`+chips(avs,ui.av,'av');
+    if(!ui.av)empty=ro()?[who+' har ikke oprettet nogen avatarer endnu.','','']:['Opret din første avatar: den FIFA-spiller du spiller med, hans position og de årgange han er med i.','Ny avatar','av'];
+    else{
+      const av=d.get(ui.av),eds=[...(av.eds||[])].sort((a,b)=>EDS.indexOf(a)-EDS.indexOf(b));
+      if(!eds.includes(ui.ed))ui.ed=eds[eds.length-1]||null;
+      pick+=`<p class="sub">Årgang</p><nav class="tabs small">`+eds.map(e=>`<button data-ed="${esc(e)}" aria-pressed="${e===ui.ed}">${esc(e)}</button>`).join('')+'</nav>';
+      pick+=`<div class="month"><button data-w="-7" aria-label="Forrige uge">‹</button><span>${wlabel(ui.w)}</span><button data-w="7" aria-label="Næste uge">›</button></div>`;
+      if(!ui.ed)empty=['Vælg hvilke årgange '+av.name+' er med i.','Ret avatar','edit'];
+      name=av.name+(av.pos?' · '+av.pos:'');kind=(ui.ed||'')+' · '+wlabel(ui.w);
+      const cs=list(d,'c').filter(c=>c.av===ui.av&&(goals(c)||c.a));
+      const wk=new Map();cs.forEach(c=>{const x=wk.get(c.d)||[];x.push(c);wk.set(c.d,x)});
+      over=`<h2>${esc(av.name)} uge for uge</h2>`+(wk.size?bars([...wk].sort((a,b)=>b[0].localeCompare(a[0])).map(([ds,l])=>({name:wlabel(ds),g:sum(l,'g'),a:sum(l,'a'),split:[...new Set(l.map(c=>c.ed))].join(', ')+' · '+split(l),attr:`data-week="${ds}"`}))):'<p class="none">Ingen tal endnu.</p>');
+      if(cs.length)over+=`<h2>${esc(av.name)} pr. årgang</h2>`+bars(eds.map(e=>{const l=cs.filter(c=>c.ed===e);return {name:e,g:sum(l,'g'),a:sum(l,'a'),attr:`data-ed="${esc(e)}"`}}).filter(r=>r.g||r.a));
+    }
+    if(avs.length>1){const c=list(d,'c');over+='<h2>Alle avatarer</h2>'+bars(avs.map(a=>{const l=c.filter(x=>x.av===a.id);return {name:a.name,g:sum(l,'g'),a:sum(l,'a'),attr:`data-sel="${esc(a.id)}" data-k="av"`}}))}
+    foot='FIFA-tal tælles for den uge, der står over tælleren. Brug pilene for at se eller rette andre uger.';
+  }
+  // Stilling for alle spillere
+  if(players.size>1||me!=='lokal'){
+    const rows=[...players].map(([id,p])=>({id,...totals(p.docs)})).sort((a,b)=>(b.irl+b.fifa)-(a.irl+a.fifa));
+    over+=`<h2>Stilling</h2><table class="lead"><thead><tr><th>Spiller</th><th>IRL mål</th><th>FIFA mål</th><th>Assist</th></tr></thead><tbody>`+rows.map(r=>`<tr data-view="${esc(r.id)}" class="${r.id===me?'me':''}"><td>${esc(pname(r.id))}</td><td>${r.irl}</td><td>${r.fifa}</td><td>${r.irla+r.fifaa}</td></tr>`).join('')+'</tbody></table>'+(players.size<2?'<p class="none" style="margin-top:8px">Del siden med dine venner, så kommer de med her, når de har talt deres første mål.</p>':'');
+  }
+  $('pick').innerHTML=pick;$('over').innerHTML=over;$('foot').textContent=foot;
+  $('board').hidden=!!empty;$('empty').hidden=!empty;
+  if(empty){$('etext').textContent=empty[0];$('ebtn').hidden=!empty[1];$('ebtn').textContent=empty[1];$('ebtn').dataset.add=empty[2]}
+  else{
+    const v=d.get(target())||{};
+    $('bname').textContent=name;$('bkind').textContent=kind;
+    $('stats').innerHTML=F.map(([f,l])=>`<div class="stat"><div class="lab">${l}</div><div class="num" id="n-${f}">${v[f]||0}</div><div class="row"><button class="minus" data-f="${f}" data-d="-1" aria-label="Fjern en: ${l}" ${(v[f]||0)<=0?'disabled':''}>−</button><button class="plus" data-f="${f}" data-d="1" aria-label="Tilføj en: ${l}">+</button></div></div>`).join('');
+    $('tlab').textContent=ui.mode==='irl'?'Mål i stævnet':'Mål i ugen';$('nt').textContent=goals(v);
+  }
+  saveLocal();
+  if(user)resolveNames();
+  if(!$('admin').hidden)renderAdmin();
+  if(!$('avpage').hidden)renderAv();
+}
+
+function renderAdmin(){
+  $('alist').innerHTML='<div class="list">'+[...players].map(([id,p])=>{const t=totals(p.docs);return `<div class="item"><span class="n">${esc(pname(id))}${id===me?' (dig)':''}</span><span class="v">${t.irl+t.fifa} mål</span><span class="split" style="grid-column:1/-1">${t.tn} stævner · ${list(p.docs,'av').length} avatarer · ${p.docs.size} poster</span><span style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" data-arename="${esc(id)}">Ret navn</button>${id===me?'':`<button class="ghost" data-adel="${esc(id)}">Fjern spiller</button>`}</span></div>`}).join('')+'</div>';
+}
+let tt;
+function toast(msg){$('tmsg').textContent=msg;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4000)}
+
+function change(id,f,d){
+  let o=mine().get(id);
+  if(!o){o={t:'c',av:ui.av,ed:ui.ed,w:wkey(parse(ui.w)),d:ui.w,fod:0,hoved:0,straf:0,a:0};mine().set(id,o)}
+  const v=(o[f]||0)+d;if(v<0)return false;o[f]=v;push(id);return true;
+}
+function bump(f,d){
+  if(ro())return;const id=target();if(!id||!change(id,f,d))return;
+  last={id,f,d};render();
+  const el=$('n-'+f);if(el){el.classList.add('bump')}
+  toast(`${d>0?'+1':'−1'} ${F.find(x=>x[0]===f)[1].toLowerCase()} · ${$('bname').textContent}`);
+}
+$('undo').onclick=()=>{if(last&&mine().get(last.id)){change(last.id,last.f,-last.d);render()}last=null;$('toast').hidden=true};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,tr[data-view]');if(!b||b.closest('dialog'))return;
+  const s=b.dataset;
+  if(s.f){bump(s.f,+s.d);return}
+  if(s.mode){ui.mode=s.mode;render();return}
+  if(s.view){ui.view=s.view;ui.tn=ui.av=null;render();scrollTo({top:0});return}
+  if(b.id==='nick'){openDlg('nick');did=null;return}
+  if(s.add){s.add==='edit'?openDlg('av',ui.av):openDlg(s.add,null);return}
+  if(s.w){const m=parse(ui.w);m.setDate(m.getDate()+ +s.w);ui.w=ymd(m);render();return}
+  if(s.week){ui.w=s.week;render();$('board').scrollIntoView({block:'center'});return}
+  if(s.ed){ui.ed=s.ed;render();return}
+  if(s.sel){ui[s.k]=s.sel;render();if(b.closest('#over'))$('board').scrollIntoView({block:'center'})}
+});
+let dbRef=null,owner=false;
+let page='main';
+function show(p){page=p;$('admin').hidden=p!=='admin';$('avpage').hidden=p!=='av';$('main').hidden=p!=='main';render();scrollTo({top:0})}
+function showAdmin(on){show(on?'admin':'main')}
+$('avBtn').onclick=()=>show('av');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b)show('main')});
+$('avlist').onclick=e=>{const b=e.target.closest('button[data-pl]');if(!b)return;ui.view=b.dataset.pl;ui.mode='fifa';ui.av=b.dataset.av;show('main')};
+function renderAv(){
+  const ps=[...players].sort((a,b)=>a[0]===me?-1:b[0]===me?1:0);
+  $('avlist').innerHTML=ps.map(([id,p])=>{const avs=list(p.docs,'av').sort((a,b)=>a.o-b.o),c=list(p.docs,'c');
+    return `<h2>${esc(pname(id))}${id===me?' (dig)':''}</h2>`+(avs.length?'<div class="list">'+avs.map(a=>{const l=c.filter(x=>x.av===a.id);const eds=[...(a.eds||[])].sort((x,y)=>EDS.indexOf(x)-EDS.indexOf(y));return `<button class="item" data-pl="${esc(id)}" data-av="${esc(a.id)}"><span class="n">${esc(a.name)}${a.pos?' · '+esc(a.pos):''}</span><span class="v">${sum(l,'g')} mål · ${sum(l,'a')} ass.</span><span class="split" style="grid-column:1/-1">${esc(eds.join(', ')||'Ingen årgange valgt')}</span><span class="split" style="grid-column:1/-1">${split(l)} · ${new Set(l.filter(x=>goals(x)||x.a).map(x=>x.w)).size} uger med tal</span></button>`}).join('')+'</div>':'<p class="none">Ingen avatarer endnu.</p>')}).join('');
+}
+$('adminBtn').onclick=()=>showAdmin(true);$('adminBack').onclick=()=>showAdmin(false);
+$('alist').onclick=async e=>{
+  const b=e.target.closest('button');if(!b||!dbRef)return;
+  if(b.dataset.arename){openDlg('nick');did=b.dataset.arename;$('nm').value=players.get(did).nick||names[did]||'';$('dtitle').textContent='Ret navn';return}
+  if(b.dataset.adel){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tryk igen: slet alt';return}
+    const id=b.dataset.adel,p=players.get(id);b.disabled=true;b.textContent='Sletter…';
+    for(const k of [...p.docs.keys()]){try{await dbRef.doc('players/'+id+'/items/'+k).delete()}catch(e){}}
+    try{await dbRef.doc('players/'+id).delete()}catch(e){}
+    players.delete(id);if(ui.view===id)ui.view=me;render();renderAdmin();}
+};
+$('edit').onclick=()=>ui.mode==='irl'?openDlg('tn',ui.tn):openDlg('av',ui.av);
+
+/* Dialog */
+let dk=null,did=null,pickEds=new Set();
+function openDlg(kind,id){
+  dk=kind;did=id;const o=id&&mine().get(id);
+  const w={tn:['Nyt stævne','Ret stævne','Stævnets navn','F.eks. "Vinterstævne Odense 2026".'],av:['Ny avatar','Ret avatar','Spillerens navn','Den FIFA-spiller du spiller med, f.eks. Messi eller din egen Pro.'],nick:['Dit navn','Dit navn','Navn i stillingen','Sådan står du i stillingen hos dine venner.']}[kind];
+  $('dtitle').textContent=o?w[1]:w[0];$('nlab').textContent=w[2];$('nhint').textContent=w[3];
+  $('nm').value=kind==='nick'?players.get(me).nick||(names[me]||''):(o?o.name:'');
+  $('f-pos').hidden=$('f-eds').hidden=kind!=='av';
+  if(kind==='av'){
+    $('pos').innerHTML=POS.map(p=>`<option value="${p}">${p||'Ingen valgt'}</option>`).join('');$('pos').value=o?.pos||'';
+    pickEds=new Set(o?.eds||[]);drawEds();
+  }
+  $('del').hidden=!o;$('del').textContent='Slet';$('del').dataset.sure='';
+  $('dlg').showModal();if(!o)$('nm').focus();
+}
+function drawEds(){$('edgrid').innerHTML=EDS.map(n=>`<button type="button" data-e="${n}" aria-pressed="${pickEds.has(n)}">${n}</button>`).join('')}
+$('edgrid').onclick=e=>{const b=e.target.closest('button[data-e]');if(!b)return;const n=b.dataset.e;pickEds.has(n)?pickEds.delete(n):pickEds.add(n);b.setAttribute('aria-pressed',pickEds.has(n))};
+$('cancel').onclick=()=>$('dlg').close();
+$('del').onclick=()=>{
+  const b=$('del');
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tryk igen for at slette';return}
+  const gone=[did];if(dk==='av')list(mine(),'c').filter(c=>c.av===did).forEach(c=>gone.push(c.id));
+  gone.forEach(id=>{mine().delete(id);remove(id)});$('dlg').close();render();
+};
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('nm').value.trim();if(!name){$('nm').focus();return}
+  if(dk==='nick'){const who=did||me;players.get(who).nick=name;if(who===me)saveProfile();else if(dbRef)dbRef.doc('players/'+who).set({nick:name,o:Date.now()}).catch(()=>{});$('dlg').close();render();return}
+  let id=did,o=id&&mine().get(id);
+  if(!o){id=nid(dk);o=dk==='tn'?{t:'tn',name,fod:0,hoved:0,straf:0,a:0,o:Date.now()}:{t:'av',name,pos:'',eds:[],o:Date.now()};mine().set(id,o)}
+  o.name=name;
+  if(dk==='av'){o.pos=$('pos').value;o.eds=[...pickEds];if(!o.eds.includes(ui.ed))ui.ed=null}
+  ui[dk]=id;push(id);$('dlg').close();render();
+};
+
+/* Synkronisering: players/<id> (profil) og players/<id>/items (tal). Alle læser alle, hver skriver kun sit eget. */
+function saveProfile(){if(!profRef)return;profSaved=true;profRef.set({nick:players.get(me).nick||'',o:Date.now()}).catch(()=>{profSaved=false})}
+function push(id){
+  if(!col)return;if(!profSaved)saveProfile();
+  const o=mine().get(id);if(!o)return;pending.set(id,{...o});flush(id);
+}
+async function flush(id){
+  if(writing.has(id)||!pending.has(id))return;
+  const data=pending.get(id);pending.delete(id);writing.add(id);
+  try{await col.doc(id).set(data);$('sync').textContent='Gemt'}
+  catch(e){$('sync').textContent=e&&e.code==='invalid_argument'?'Du har kun læseadgang':'Kunne ikke gemme online'}
+  writing.delete(id);if(pending.has(id))flush(id);
+}
+async function remove(id){pending.delete(id);if(!col)return;try{await col.doc(id).delete()}catch(e){}}
+
+let nameBusy=false;
+async function resolveNames(){
+  const ids=[...players.keys()].filter(k=>k!=='lokal'&&!(k in names));if(!ids.length||nameBusy)return;
+  nameBusy=true;try{const ps=await user.profiles(ids);ids.forEach(i=>names[i]=(ps&&ps[i]&&ps[i].name)||'')}catch(e){ids.forEach(i=>names[i]='')}
+  nameBusy=false;render();
+}
+
+document.querySelectorAll('.vno').forEach(e=>e.textContent=VERSION);$('ver').textContent='· Version '+VERSION;
+const hadLocal=loadLocal();render();
+
+(async()=>{
+  try{
+    const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!u)return;
+    const uid=await u.id();if(!uid)return;user=u;dbRef=db;
+    try{owner=!!(await u.isOwner())}catch(e){}
+    $('adminBtn').hidden=!owner;if(owner&&location.hash==='#admin')showAdmin(true);
+    // Flyt lokale tal over på kontoen
+    const local=players.get('lokal');players.delete('lokal');me=uid;players.set(me,local);ui.view=me;
+    $('sync').textContent='Henter…';
+    const timer=setTimeout(()=>$('sync').textContent='Kan ikke hente lige nu',10000);
+    const myCol=db.collection('players/'+me+'/items');profRef=db.doc('players/'+me);
+    let first=true;
+    myCol.onSnapshot(async snap=>{
+      if(snap.metadata.fromCache&&first)return;
+      clearTimeout(timer);$('sync').textContent='Gemt';
+      if(first){
+        first=false;col=myCol;
+        if(snap.docs.length){
+          const keep=[...mine()].filter(([id])=>!snap.docs.some(d=>d.id===id)&&false);
+          mine().clear();snap.docs.forEach(d=>mine().set(d.id,{...d.data()}));keep.forEach(([k,v])=>mine().set(k,v));
+        }else{
+          let src=[...mine()];
+          if(!src.length||!hadLocal){try{const old=await db.collection('data/users/'+me).get();if(old.docs.length){mine().clear();convert(old.docs.map(d=>[d.id,d.data()])).forEach((v,k)=>mine().set(k,v))}}catch(e){}}
+          if(!hadLocal){try{const v2=JSON.parse(localStorage.getItem('maal-assist-v2')||'null');if(v2&&!mine().size)convert(v2.docs).forEach((v,k)=>mine().set(k,v))}catch(e){}}
+          [...mine().keys()].forEach(push);
+        }
+      }else{
+        const remote=new Map(snap.docs.map(d=>[d.id,d.data()]));
+        for(const id of [...mine().keys()])if(!remote.has(id)&&!pending.has(id)&&!writing.has(id))mine().delete(id);
+        remote.forEach((r,id)=>{if(!pending.has(id)&&!writing.has(id))mine().set(id,{...r})});
+      }
+      render();
+    },()=>{clearTimeout(timer);$('sync').textContent='Gemmes på denne enhed'});
+    // Alle spillere
+    const subs=new Set([me]);
+    db.collection('players').onSnapshot(snap=>{
+      const ids=new Set(snap.docs.map(d=>d.id));for(const k of [...players.keys()])if(k!==me&&!ids.has(k))players.delete(k);
+      snap.docs.forEach(d=>{
+        const id=d.id,nick=(d.data()||{}).nick||'';
+        if(id===me){players.get(me).nick=players.get(me).nick||nick;profSaved=true;return}
+        if(!players.has(id))players.set(id,{nick,docs:new Map()});else players.get(id).nick=nick;
+        if(subs.has(id))return;subs.add(id);
+        db.collection('players/'+id+'/items').onSnapshot(s=>{const p=players.get(id);if(!p)return;p.docs=new Map(s.docs.map(x=>[x.id,x.data()]));render()},()=>{});
+      });
+      render();
+    },()=>{});
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>

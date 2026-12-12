@@ -19,6 +19,36 @@
    ───────────────────────────────────────────────────────────── */
 window.POSTS = [
   {
+    date: "2026-12-12", ai: true,
+    title: "Få succes med agentisk AI. Det afgøres i midten.",
+    body: "Tre af de største huse siger det samme i disse uger. McKinsey finder agenter, der formerer sig uden fælles standarder. IBM finder agenter, der underpræsterer i uklare processer. Anthropic ser flaskehalsen flytte ind i huset: en beslutning, ingen klart må tage. Alle tre peger på rummet mellem domænerne - den uejede kobling. Governance bemander den. Det, der fylder den, er et bygget lag: en motor grundet i jeres egen virkelighed, med et semantisk lag, hændelseshåndtering og forvaltning.",
+    tags: "#Looplo #AgenticAI",
+    en_title: "Succeed with agentic AI. It is decided in the middle.",
+    en_body: "Three of the biggest firms are saying the same thing these weeks. McKinsey finds agents multiplying without shared standards. IBM finds agents underperforming in unclear processes. Anthropic sees the bottleneck move inside the company: a decision nobody is clearly allowed to make. All three point at the space between the domains - the unowned coupling. Governance staffs it. What fills it is a built layer: an engine grounded in your own reality, with a semantic layer, event handling and stewardship.",
+    img: "billeder/den-tomme-midte.png",
+    url: "7537471863258628096"
+  },
+  {
+    date: "2026-12-10", ai: true,
+    title: "Fra custody til drift",
+    body: "Koblingen beholder I selv. Den grundede arkitektur: AI, der kan forklare, hvorfor den sagde ja. De fleste AI-løsninger gætter - en sprogmodel skriver overbevisende, men kan ikke vise, hvilken regel der lå bag svaret. For en bestyrelse er det ikke et teknisk problem, men et ansvarsproblem: beslutningen er truffet, men ingen kan efterprøve den. En ejet model af forretningen efterprøver hver beslutning i stedet for at gætte.",
+    tags: "#Looplo #AgenticAI",
+    en_title: "From custody to operation",
+    en_body: "You keep the coupling. The grounded architecture: AI that can explain why it said yes. Most AI solutions guess - a language model writes convincingly but cannot show which rule lay behind the answer. For a board that is not a technical problem but a problem of accountability: the decision is made, yet nobody can verify it. An owned model of the business verifies every decision instead of guessing.",
+    img: "billeder/grundede-arkitektur.png",
+    url: "https://www.linkedin.com/posts/jacobfalkentorp_den-grundede-arkitektur-ugcPost-7536697224890613760-peN2/"
+  },
+  {
+    date: "2026-12-10", ai: true,
+    title: "Hvad skal til, før agenterne får opgaverne?",
+    body: "Før agenterne får opgaverne, skal koblingerne have en ejer. Det kræver ikke et nyt program, men fire greb: kortlæg overgangene, før I skærer. Giv hver kobling én ejer. Byg agenterne på jeres egen model. Og mål overgangene, ikke kun domænerne. Når midten er fyldt, kan agenterne få resten. Koblingen beholder I selv.",
+    tags: "#Looplo #AgenticAI",
+    en_title: "What does it take before the agents get the tasks?",
+    en_body: "Before the agents get the tasks, the couplings need an owner. That does not take a new programme, but four moves: map the handovers before you cut. Give every coupling one owner. Build the agents on your own model. And measure the handovers, not just the domains. Once the middle is filled, the agents can have the rest. The coupling you keep.",
+    img: "billeder/fyld-midten.png",
+    url: "7536672917875625985"
+  },
+  {
     date: "2026-12-08", ai: true,
     title: "Agentisk AI giver ledelse et klarere job",
     body: "Agenterne kan tage udførelsen, opgaverne og farten. Det frigør tid og opmærksomhed til det, kun ledelsen kan bære: ansvaret, overgangene og risikoen. Når agenter overtager arbejdet, bliver midten af organisationen synlig - de grænseflader, mennesker før holdt sammen, uden at nogen så det. De organisationer, der tager ejerskab over koblingerne nu, står klar, når agenterne skalerer.",

@@ -6,6 +6,19 @@
 <title>Context first - Looplo SI</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=2">
+<style>
+.kfig .hot{cursor:pointer}.kfig .hot:focus{outline:none}
+.kfig .hot:hover rect:first-child,.kfig .hot:focus-visible rect:first-child{stroke:var(--gold);stroke-width:2.5}
+.kfig .hot:focus-visible text{text-decoration:underline}
+#kov{position:fixed;inset:0;background:rgba(36,31,24,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+#kov.open{display:flex}
+#kdlg{background:var(--bg);color:var(--fg);border:2px solid var(--mint);border-radius:16px;max-width:460px;width:100%;padding:24px 22px 20px;position:relative;font-family:var(--font-body);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#kdlg h3{margin:0 48px 14px 0;font-family:var(--font-display);text-transform:uppercase;font-size:2rem;line-height:1}
+#kdlg .k{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+#kdlg p{margin:0 0 14px;font-size:1.05rem;line-height:1.45}
+#kdlg .u{border-left:4px solid #DB3B2B;padding-left:12px}
+#kx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;color:var(--fg);font-size:22px;cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -56,43 +69,24 @@
     <p class="lede muted" style="max-width:48ch">Context only works when it is tied to your real data. Keys that hold. Numbers that mean one thing. One place that owns how it fits together.</p>
     <p class="lede muted" style="max-width:48ch;margin-top:14px">It is not a big ontology project. It is getting the floor in place first.</p>
 
-    <figure class="fig">
-      <svg viewBox="0 0 360 378" role="img" aria-label="Ontology, glossary, semantics and governance all pass through one narrow point - grain, keys, cardinality and lineage - before they reach your data.">
-        <!-- the layers everyone invests in now -->
-        <rect x="20.0" y="8" width="320" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
-        <text x="180" y="28" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">ONTOLOGY</text>
-        <rect x="48.0" y="46" width="264" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
-        <text x="180" y="66" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">GLOSSARY</text>
-        <rect x="76.0" y="84" width="208" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
-        <text x="180" y="104" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">SEMANTICS</text>
-        <rect x="100.0" y="122" width="160" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
-        <text x="180" y="142" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">GOVERNANCE</text>
-        <line x1="180" y1="152" x2="180" y2="166" stroke="var(--muted)" stroke-width="2"/>
-        <!-- the narrow waist: where meaning binds to rows -->
-        <rect x="112" y="166" width="136" height="116" rx="14" fill="var(--mint)"/>
-        <text x="180" y="186" text-anchor="middle" style="font-family:var(--font-mono);font-size:10.5px" fill="#0E1B2E">what binds it</text>
-        <text x="180" y="212" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">GRAIN</text>
-        <text x="180" y="232" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">KEYS</text>
-        <text x="180" y="252" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">CARDINALITY</text>
-        <text x="180" y="272" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">LINEAGE</text>
-        <path d="M262 214 l8 9 l17 -21" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- fan out to the data -->
-        <g stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round">
-          <line x1="165.0" y1="282" x2="36" y2="318"/>
-          <line x1="172.5" y1="282" x2="108" y2="318"/>
-          <line x1="180.0" y1="282" x2="180" y2="318"/>
-          <line x1="187.5" y1="282" x2="252" y2="318"/>
-          <line x1="195.0" y1="282" x2="324" y2="318"/>
-        </g>
-        <g fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.4">
-          <rect x="10" y="318" width="52" height="28" rx="5"/>
-          <rect x="82" y="318" width="52" height="28" rx="5"/>
-          <rect x="154" y="318" width="52" height="28" rx="5"/>
-          <rect x="226" y="318" width="52" height="28" rx="5"/>
-          <rect x="298" y="318" width="52" height="28" rx="5"/>
-        </g>
-        <text x="180" y="370" text-anchor="middle" style="font-family:var(--font-mono);font-size:14px;letter-spacing:.04em;font-weight:700" fill="var(--muted)">YOUR DATA</text>
-      </svg>
+    <figure class="fig kfig">
+      <svg viewBox="0 0 360 398" role="img" aria-label="The context layers pass through one narrow point down to your data. Tap a box to read more.">
+<g class="hot" data-i="0" tabindex="0" role="button" aria-label="Ontology"><rect x="20.0" y="8" width="320" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/><text x="180" y="28" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">ONTOLOGY</text></g>
+<g class="hot" data-i="1" tabindex="0" role="button" aria-label="Glossary"><rect x="48.0" y="46" width="264" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/><text x="180" y="66" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">GLOSSARY</text></g>
+<g class="hot" data-i="2" tabindex="0" role="button" aria-label="Semantics"><rect x="76.0" y="84" width="208" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/><text x="180" y="104" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">SEMANTICS</text></g>
+<g class="hot" data-i="3" tabindex="0" role="button" aria-label="Governance"><rect x="100.0" y="122" width="160" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/><text x="180" y="142" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">GOVERNANCE</text></g>
+<line x1="180" y1="152" x2="180" y2="166" stroke="var(--muted)" stroke-width="2"/>
+<rect x="112" y="166" width="136" height="116" rx="14" fill="var(--mint)"/>
+<text x="180" y="186" text-anchor="middle" style="font-family:var(--font-mono);font-size:10.5px" fill="#0E1B2E">what binds it</text>
+<g class="hot" data-i="4" tabindex="0" role="button" aria-label="Grain"><rect x="114" y="197" width="132" height="20" fill="transparent"/><text x="180" y="212" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">GRAIN</text></g>
+<g class="hot" data-i="5" tabindex="0" role="button" aria-label="Keys"><rect x="114" y="217" width="132" height="20" fill="transparent"/><text x="180" y="232" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">KEYS</text></g>
+<g class="hot" data-i="6" tabindex="0" role="button" aria-label="Cardinality"><rect x="114" y="237" width="132" height="20" fill="transparent"/><text x="180" y="252" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">CARDINALITY</text></g>
+<g class="hot" data-i="7" tabindex="0" role="button" aria-label="Lineage"><rect x="114" y="257" width="132" height="20" fill="transparent"/><text x="180" y="272" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">LINEAGE</text></g>
+<path d="M262 214 l8 9 l17 -21" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round"><line x1="165.0" y1="282" x2="36" y2="318"/><line x1="172.5" y1="282" x2="108" y2="318"/><line x1="180.0" y1="282" x2="180" y2="318"/><line x1="187.5" y1="282" x2="252" y2="318"/><line x1="195.0" y1="282" x2="324" y2="318"/></g>
+<g class="hot" data-i="8" tabindex="0" role="button" aria-label="Your data"><g fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.4"><rect x="10" y="318" width="52" height="28" rx="5"/><rect x="82" y="318" width="52" height="28" rx="5"/><rect x="154" y="318" width="52" height="28" rx="5"/><rect x="226" y="318" width="52" height="28" rx="5"/><rect x="298" y="318" width="52" height="28" rx="5"/></g><rect x="0" y="352" width="360" height="24" fill="transparent"/><text x="180" y="370" text-anchor="middle" style="font-family:var(--font-mono);font-size:14px;letter-spacing:.04em;font-weight:700" fill="var(--muted)">YOUR DATA</text></g>
+<text x="180" y="394" text-anchor="middle" style="font-family:var(--font-mono);font-size:11px" fill="var(--gold)">Tap a box &#8594;</text>
+</svg>
     </figure>
   </section>
 
@@ -150,7 +144,7 @@
     <span>Looplo SI</span>
     <span>Copenhagen</span>
     <span>looplo.si</span>
-    <span>v1-0-0</span>
+    <span>v1-1-0</span>
   </footer>
 
 </div>
@@ -169,6 +163,15 @@
       }catch(e){select();}
     });
   });
+</script>
+<div id="kov" aria-hidden="true"><div id="kdlg" role="dialog" aria-modal="true" aria-labelledby="kt"><button id="kx" type="button" aria-label="Close">&times;</button><h3 id="kt"></h3><div class="k">What it is</div><p id="kw"></p><div class="k">With no floor</div><p id="ku" class="u"></p></div></div>
+<script>
+(function(){var D=[{"t": "Ontology", "w": "Which things exist and how they relate. Customer, order, invoice.", "u": "A concept with no key is just a name. There is nothing behind it."}, {"t": "Glossary", "w": "What a word means in your company. Like what an 'active customer' is.", "u": "The word is defined. But no one knows which rows it covers."}, {"t": "Semantics", "w": "How a number should be worked out. Like revenue or churn.", "u": "The formula is right. But it runs on the wrong rows."}, {"t": "Governance", "w": "Who owns what, and who may change it.", "u": "Ownership is written down. But not for the place where the error starts."}, {"t": "Grain", "w": "What one row means. One order? Or one line on the order?", "u": "Then the same thing is counted twice. With full confidence."}, {"t": "Keys", "w": "What makes each thing unique. Customer number, order number.", "u": "Unstable keys give links that look right and are wrong."}, {"t": "Cardinality", "w": "How many of one thing belong to another. One customer, many orders.", "u": "The numbers grow every time two tables are joined. No one notices."}, {"t": "Lineage", "w": "Where the number comes from. All the way down to the column.", "u": "No one can explain the answer. Not even the agent."}, {"t": "Your data", "w": "What already exists. Systems, tables, stores.", "u": "This is where we start. Not with a big new project."}];var ov=document.getElementById('kov'),last=null;
+function open(i){var d=D[i];document.getElementById('kt').textContent=d.t;document.getElementById('kw').textContent=d.w;document.getElementById('ku').textContent=d.u;ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.getElementById('kx').focus();}
+function close(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');if(last)last.focus();}
+document.querySelectorAll('.kfig .hot').forEach(function(g){g.addEventListener('click',function(){last=g;open(+g.dataset.i);});g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();last=g;open(+g.dataset.i);}});});
+document.getElementById('kx').addEventListener('click',close);ov.addEventListener('click',function(ev){if(ev.target===ov)close();});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&ov.classList.contains('open'))close();});})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b690829e25014226b2dbdb22f5ad68e6"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

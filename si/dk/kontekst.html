@@ -6,6 +6,19 @@
 <title>Context first - Looplo SI</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=2">
+<style>
+.kfig .hot{cursor:pointer}.kfig .hot:focus{outline:none}
+.kfig .hot:hover rect:first-child,.kfig .hot:focus-visible rect:first-child{stroke:var(--gold);stroke-width:2.5}
+.kfig .hot:focus-visible text{text-decoration:underline}
+#kov{position:fixed;inset:0;background:rgba(36,31,24,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+#kov.open{display:flex}
+#kdlg{background:var(--bg);color:var(--fg);border:2px solid var(--mint);border-radius:16px;max-width:460px;width:100%;padding:24px 22px 20px;position:relative;font-family:var(--font-body);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#kdlg h3{margin:0 48px 14px 0;font-family:var(--font-display);text-transform:uppercase;font-size:2rem;line-height:1}
+#kdlg .k{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+#kdlg p{margin:0 0 14px;font-size:1.05rem;line-height:1.45}
+#kdlg .u{border-left:4px solid #DB3B2B;padding-left:12px}
+#kx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;color:var(--fg);font-size:22px;cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -56,43 +69,24 @@
     <p class="lede muted" style="max-width:48ch">Kontekst virker kun, når den sidder fast i jeres rigtige data. Nøgler der holder. Tal der betyder ét. Et sted der ejer sammenhængen.</p>
     <p class="lede muted" style="max-width:48ch;margin-top:14px">Det er ikke et stort ontologi-projekt. Det er at få bunden på plads først.</p>
 
-    <figure class="fig">
-      <svg viewBox="0 0 360 378" role="img" aria-label="Ontologi, ordliste, semantik og governance skal alle igennem ét smalt punkt - grain, nøgler, kardinalitet og sporbarhed - før de rammer jeres data.">
-        <!-- the layers everyone invests in now -->
-        <rect x="20.0" y="8" width="320" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
-        <text x="180" y="28" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">ONTOLOGI</text>
-        <rect x="48.0" y="46" width="264" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
-        <text x="180" y="66" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">ORDLISTE</text>
-        <rect x="76.0" y="84" width="208" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
-        <text x="180" y="104" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">SEMANTIK</text>
-        <rect x="100.0" y="122" width="160" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
-        <text x="180" y="142" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">GOVERNANCE</text>
-        <line x1="180" y1="152" x2="180" y2="166" stroke="var(--muted)" stroke-width="2"/>
-        <!-- the narrow waist: where meaning binds to rows -->
-        <rect x="112" y="166" width="136" height="116" rx="14" fill="var(--mint)"/>
-        <text x="180" y="186" text-anchor="middle" style="font-family:var(--font-mono);font-size:10.5px" fill="#0E1B2E">det der binder</text>
-        <text x="180" y="212" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">GRAIN</text>
-        <text x="180" y="232" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">NØGLER</text>
-        <text x="180" y="252" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">KARDINALITET</text>
-        <text x="180" y="272" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">SPORBARHED</text>
-        <path d="M262 214 l8 9 l17 -21" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- fan out to the data -->
-        <g stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round">
-          <line x1="165.0" y1="282" x2="36" y2="318"/>
-          <line x1="172.5" y1="282" x2="108" y2="318"/>
-          <line x1="180.0" y1="282" x2="180" y2="318"/>
-          <line x1="187.5" y1="282" x2="252" y2="318"/>
-          <line x1="195.0" y1="282" x2="324" y2="318"/>
-        </g>
-        <g fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.4">
-          <rect x="10" y="318" width="52" height="28" rx="5"/>
-          <rect x="82" y="318" width="52" height="28" rx="5"/>
-          <rect x="154" y="318" width="52" height="28" rx="5"/>
-          <rect x="226" y="318" width="52" height="28" rx="5"/>
-          <rect x="298" y="318" width="52" height="28" rx="5"/>
-        </g>
-        <text x="180" y="370" text-anchor="middle" style="font-family:var(--font-mono);font-size:14px;letter-spacing:.04em;font-weight:700" fill="var(--muted)">JERES DATA</text>
-      </svg>
+    <figure class="fig kfig">
+      <svg viewBox="0 0 360 398" role="img" aria-label="Kontekst-laget skal igennem ét smalt punkt ned til jeres data. Tryk på et felt for at læse mere.">
+<g class="hot" data-i="0" tabindex="0" role="button" aria-label="Ontologi"><rect x="20.0" y="8" width="320" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/><text x="180" y="28" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">ONTOLOGI</text></g>
+<g class="hot" data-i="1" tabindex="0" role="button" aria-label="Ordliste"><rect x="48.0" y="46" width="264" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/><text x="180" y="66" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">ORDLISTE</text></g>
+<g class="hot" data-i="2" tabindex="0" role="button" aria-label="Semantik"><rect x="76.0" y="84" width="208" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/><text x="180" y="104" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">SEMANTIK</text></g>
+<g class="hot" data-i="3" tabindex="0" role="button" aria-label="Governance"><rect x="100.0" y="122" width="160" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/><text x="180" y="142" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em" fill="var(--fg)">GOVERNANCE</text></g>
+<line x1="180" y1="152" x2="180" y2="166" stroke="var(--muted)" stroke-width="2"/>
+<rect x="112" y="166" width="136" height="116" rx="14" fill="var(--mint)"/>
+<text x="180" y="186" text-anchor="middle" style="font-family:var(--font-mono);font-size:10.5px" fill="#0E1B2E">det der binder</text>
+<g class="hot" data-i="4" tabindex="0" role="button" aria-label="Grain"><rect x="114" y="197" width="132" height="20" fill="transparent"/><text x="180" y="212" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">GRAIN</text></g>
+<g class="hot" data-i="5" tabindex="0" role="button" aria-label="Nøgler"><rect x="114" y="217" width="132" height="20" fill="transparent"/><text x="180" y="232" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">NØGLER</text></g>
+<g class="hot" data-i="6" tabindex="0" role="button" aria-label="Kardinalitet"><rect x="114" y="237" width="132" height="20" fill="transparent"/><text x="180" y="252" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">KARDINALITET</text></g>
+<g class="hot" data-i="7" tabindex="0" role="button" aria-label="Sporbarhed"><rect x="114" y="257" width="132" height="20" fill="transparent"/><text x="180" y="272" text-anchor="middle" style="font-family:var(--font-mono);font-size:13px;font-weight:800" fill="#0E1B2E">SPORBARHED</text></g>
+<path d="M262 214 l8 9 l17 -21" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round"><line x1="165.0" y1="282" x2="36" y2="318"/><line x1="172.5" y1="282" x2="108" y2="318"/><line x1="180.0" y1="282" x2="180" y2="318"/><line x1="187.5" y1="282" x2="252" y2="318"/><line x1="195.0" y1="282" x2="324" y2="318"/></g>
+<g class="hot" data-i="8" tabindex="0" role="button" aria-label="Jeres data"><g fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.4"><rect x="10" y="318" width="52" height="28" rx="5"/><rect x="82" y="318" width="52" height="28" rx="5"/><rect x="154" y="318" width="52" height="28" rx="5"/><rect x="226" y="318" width="52" height="28" rx="5"/><rect x="298" y="318" width="52" height="28" rx="5"/></g><rect x="0" y="352" width="360" height="24" fill="transparent"/><text x="180" y="370" text-anchor="middle" style="font-family:var(--font-mono);font-size:14px;letter-spacing:.04em;font-weight:700" fill="var(--muted)">JERES DATA</text></g>
+<text x="180" y="394" text-anchor="middle" style="font-family:var(--font-mono);font-size:11px" fill="var(--gold)">Tryk på et felt &#8594;</text>
+</svg>
     </figure>
   </section>
 
@@ -150,7 +144,7 @@
     <span>Looplo SI</span>
     <span>København</span>
     <span>looplo.si</span>
-    <span>v1-0-0</span>
+    <span>v1-1-0</span>
   </footer>
 
 </div>
@@ -169,6 +163,15 @@
       }catch(e){select();}
     });
   });
+</script>
+<div id="kov" aria-hidden="true"><div id="kdlg" role="dialog" aria-modal="true" aria-labelledby="kt"><button id="kx" type="button" aria-label="Luk">&times;</button><h3 id="kt"></h3><div class="k">Hvad det er</div><p id="kw"></p><div class="k">Uden bund</div><p id="ku" class="u"></p></div></div>
+<script>
+(function(){var D=[{"t": "Ontologi", "w": "Hvilke ting der findes, og hvordan de hænger sammen. Kunde, ordre, faktura.", "u": "Et begreb uden nøgle er bare et navn. Der er intet bag det."}, {"t": "Ordliste", "w": "Hvad et ord betyder hos jer. Fx hvad en 'aktiv kunde' er.", "u": "Ordet er defineret. Men ingen ved, hvilke rækker det dækker."}, {"t": "Semantik", "w": "Hvordan et tal skal regnes ud. Fx omsætning eller churn.", "u": "Formlen er rigtig. Men den regner på de forkerte rækker."}, {"t": "Governance", "w": "Hvem der ejer hvad, og hvem der må ændre det.", "u": "Ansvaret er skrevet ned. Men ikke for det sted, hvor fejlen opstår."}, {"t": "Grain", "w": "Hvad én række betyder. Én ordre? Eller én linje på ordren?", "u": "Så tælles det samme to gange. Med fuld selvtillid."}, {"t": "Nøgler", "w": "Det der gør hver ting unik. Kundenummer, ordrenummer.", "u": "Ustabile nøgler giver forbindelser, der ser rigtige ud og er forkerte."}, {"t": "Kardinalitet", "w": "Hvor mange af det ene der hører til det andet. Én kunde, mange ordrer.", "u": "Tallene vokser, hver gang to tabeller kobles. Ingen opdager det."}, {"t": "Sporbarhed", "w": "Hvor tallet kommer fra. Helt ned til kolonnen.", "u": "Ingen kan forklare svaret. Heller ikke agenten."}, {"t": "Jeres data", "w": "Det der allerede findes. Systemer, tabeller, lagre.", "u": "Her starter vi. Ikke med et nyt stort projekt."}];var ov=document.getElementById('kov'),last=null;
+function open(i){var d=D[i];document.getElementById('kt').textContent=d.t;document.getElementById('kw').textContent=d.w;document.getElementById('ku').textContent=d.u;ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.getElementById('kx').focus();}
+function close(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');if(last)last.focus();}
+document.querySelectorAll('.kfig .hot').forEach(function(g){g.addEventListener('click',function(){last=g;open(+g.dataset.i);});g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();last=g;open(+g.dataset.i);}});});
+document.getElementById('kx').addEventListener('click',close);ov.addEventListener('click',function(ev){if(ev.target===ov)close();});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&ov.classList.contains('open'))close();});})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b690829e25014226b2dbdb22f5ad68e6"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

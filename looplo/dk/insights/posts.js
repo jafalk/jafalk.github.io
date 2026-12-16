@@ -19,6 +19,16 @@
    ───────────────────────────────────────────────────────────── */
 window.POSTS = [
   {
+    date: "2026-12-16", ai: true,
+    title: "Kontekst uden bund",
+    body: "Rådet lyder ens overalt: giv agenten mere kontekst. Ontologier, semantiske lag, ordlister og videngrafer. Men 69 % af virksomhederne med AI-agenter har sporet sikre, men forkerte svar tilbage til dårlige forretningsdata - og i november var tallet 83 %. Agenten tog ikke fejl, fordi den manglede kontekst, men fordi konteksten pegede på noget, der ikke holdt. Kontekst er kun brugbar, hvor den binder sig til de rigtige rækker: stabile nøgler, erklæret grain, tal der ikke tælles to gange. Få bunden på plads, før der bygges ovenpå.",
+    tags: "#Looplo #AgentiskAI #SemantiskLag",
+    en_title: "Context with no floor",
+    en_body: "The advice sounds the same everywhere: give the agent more context. Ontologies, semantic layers, glossaries and knowledge graphs. Yet 69 % of companies running AI agents have traced confident but wrong answers back to bad business data - and by November the figure was 83 %. The agent was not wrong because it lacked context, but because the context pointed at something that did not hold. Context is only useful where it binds to the right rows: stable keys, a declared grain, numbers that are not counted twice. Get the floor in place before building on top.",
+    img: "billeder/kontekst-uden-bund.png",
+    url: "7538837197735759872"
+  },
+  {
     date: "2026-12-12", ai: true,
     title: "Få succes med agentisk AI. Det afgøres i midten.",
     body: "Tre af de største huse siger det samme i disse uger. McKinsey finder agenter, der formerer sig uden fælles standarder. IBM finder agenter, der underpræsterer i uklare processer. Anthropic ser flaskehalsen flytte ind i huset: en beslutning, ingen klart må tage. Alle tre peger på rummet mellem domænerne - den uejede kobling. Governance bemander den. Det, der fylder den, er et bygget lag: en motor grundet i jeres egen virkelighed, med et semantisk lag, hændelseshåndtering og forvaltning.",

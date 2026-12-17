@@ -26,7 +26,7 @@ window.POSTS = [
     en_title: "Context with no floor",
     en_body: "The advice sounds the same everywhere: give the agent more context. Ontologies, semantic layers, glossaries and knowledge graphs. Yet 69 % of companies running AI agents have traced confident but wrong answers back to bad business data - and by November the figure was 83 %. The agent was not wrong because it lacked context, but because the context pointed at something that did not hold. Context is only useful where it binds to the right rows: stable keys, a declared grain, numbers that are not counted twice. Get the floor in place before building on top.",
     img: "billeder/kontekst-uden-bund.png",
-    url: "7538837197735759872"
+    url: "https://www.linkedin.com/posts/jacobfalkentorp_looplo-agentiskai-semantisklag-share-7538837197735759872-v8Bj/"
   },
   {
     date: "2026-12-12", ai: true,

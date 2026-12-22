@@ -55,7 +55,7 @@ var css='.lsi-ov{position:fixed;inset:0;background:rgba(21,17,13,.55);display:no
 +'.lsi-c{display:flex;gap:9px;align-items:flex-start;margin:0 0 4px;font-size:13.5px;color:#6c6150;cursor:pointer;line-height:1.4}'
 +'.lsi-c input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:#b5761a}'
 +'.lsi-a{display:flex;gap:10px;margin-top:18px}'
-+'.lsi-send{flex:1;background:#b5761a;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;text-align:center}'
++'.lsi-send,.lsi-go{flex:1;background:#b5761a;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;text-align:center}'
 +'.lsi-x{background:none;border:1px solid rgba(36,31,24,.18);color:#241f18;border-radius:10px;padding:12px 18px;font-weight:600;font-size:15px;cursor:pointer}'
 +'.lsi-e{color:#b23b2e;font-size:13px;margin:8px 0 0;display:none}'
 +'.lsi-ok{display:none}.lsi-dl b{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:#241f18}'

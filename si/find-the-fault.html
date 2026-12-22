@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find the fault in two clicks - Looplo SI</title>
+<meta name="description" content="Your AI is giving you trouble. Two clicks show the likely cause and the first step.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=2">
+<style>
+.valg{display:flex;flex-direction:column;gap:10px}
+.valg button{min-height:52px;padding:12px 18px;text-align:left;font:600 1.05rem/1.35 var(--font-body);color:var(--fg);
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;cursor:pointer}
+.valg button:hover{border-color:var(--gold)}
+.valg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.valg button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#trin2,#svar{scroll-margin-top:110px}
+#svar .cta{margin-bottom:clamp(38px,8vw,68px)}
+#svar .cta p{color:var(--fg);max-width:52ch;margin-bottom:26px}
+#svar .aarsag{font-size:clamp(1.25rem,4vw,1.6rem);line-height:1.3;font-weight:600}
+#svar .lab{margin-bottom:8px;color:var(--gold)}
+#svar a.btn-si{text-decoration:none}
+#svar p.laes{margin:-14px 0 26px}
+#svar .laes a{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="index.html">Looplo <span class="si">SI</span></a>
+    <div class="navlinks">
+      <a href="fast.html" class="active">Stuck</a>
+      <a href="i-gang.html">Starting</a>
+      <a href="si-native.html">SI-native</a>
+    </div>
+  </div>
+</nav>
+
+<div class="langbar"><a href="dk/find-fejlen.html">DA</a></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Looplo SI &middot; Stuck</span>
+    <h1>Find the fault<br><span class="l2">in two clicks.</span></h1>
+    <p class="lede">You got going with AI. Now it gives you trouble. Think of one solution, and see where to look.</p>
+  </header>
+
+  <section>
+    <h2 id="t1">Where does<br>it hurt?</h2>
+    <div class="valg" id="trin1" role="group" aria-labelledby="t1"></div>
+    <noscript><p>This test needs JavaScript. Write to contact@looplo.si instead.</p></noscript>
+  </section>
+  <div id="trin2"></div>
+  <div id="svar" aria-live="polite"></div>
+
+  <div class="backrow" style="margin-bottom:38px"><a href="fast.html">&larr; Back to Stuck</a></div>
+
+  <footer>
+    <span>Looplo SI</span>
+    <span>Copenhagen</span>
+    <span>looplo.si</span>
+    <span>v1-0-0</span>
+  </footer>
+
+</div>
+
+<script>
+// cells and layers follow the matrix "Coupling debt: domain x domain"
+const GRUPPER=[
+ {navn:"The answers don't hold up",symptomer:[
+  {tekst:"It gets things wrong when numbers come from several systems",celle:"AI→EA Unmapped flow",lag:"3, 6, 9",
+   aarsag:"It pulls numbers from systems that use the same words for different things.",
+   skridt:"Pick the five words it uses most. Write down what they mean, and who decides.",
+   laes:["context.html","Read more: Context first"]},
+  {tekst:"We only hear about mistakes when it is too late",celle:"EQ→HC Silent ops",lag:"7, 8",
+   aarsag:"People see the mistakes but don't pass them on. Operations find out last.",
+   skridt:"Give people one place to report a mistake in under a minute. Tell them every week what got fixed."}]},
+ {navn:"People don't really use it",symptomer:[
+  {tekst:"They say it is faster to do it themselves",celle:"EQ→AI Quiet pushback",lag:"3",
+   aarsag:"They don't feel safe with it, so they quietly work around it.",
+   skridt:"Sit next to two of them for an hour. See where they stop using it, and ask why."},
+  {tekst:"They use their own AI in secret",celle:"ZT→AI Locked agent",lag:"4, 5",
+   aarsag:"The rules are so tight that your own AI can't help. So people find another one.",
+   skridt:"Ask what they use, and for what. No blame. Then open up for the one thing they miss most."},
+  {tekst:"They go around the rules",celle:"EQ→ZT Workarounds",lag:"1, 8",
+   aarsag:"They don't know why the rules are there. So the rules are just in the way.",
+   skridt:"Take the rule most people skip. Explain it in two sentences. If you can't, change it."},
+  {tekst:"They ask who is to blame if it goes wrong",celle:"AI→EQ The handover",lag:"3, 8",
+   aarsag:"The AI got the task, but no one got the job of stepping in.",
+   skridt:"Write down who may stop it. One name, not a committee."}]},
+ {navn:"It never went live",symptomer:[
+  {tekst:"Security stopped it at the end",celle:"AI→ZT Mandate",lag:"2, 4, 5, 8",
+   aarsag:"It was built first. No one asked what it was allowed to do until later.",
+   skridt:"Ask security what it takes to get a yes for the smallest version. Build that."},
+  {tekst:"Operations won't run it",celle:"HC→EQ Ops carry it",lag:"7, 9",
+   aarsag:"Operations have to live with choices others made without them.",
+   skridt:"Find out what it takes to run it for a week. Agree who does it, and who pays."},
+  {tekst:"It got stuck between two departments",celle:"EA→EQ Ownership fades",lag:"3, 9",
+   aarsag:"Both want the gain. No one is responsible for the whole.",
+   skridt:"Make one person responsible all the way, with the right to decide in both departments."}]},
+ {navn:"It costs too much or ties us down",symptomer:[
+  {tekst:"It costs more to run than expected",celle:"AI→HC Compute hunger",lag:"2, 7",
+   aarsag:"The AI drives the use, but the bill lands somewhere else.",
+   skridt:"Work out the price per case solved. Send the number to the person who can turn it down."},
+  {tekst:"We can't switch supplier",celle:"HC→AI Lock-in",lag:"2, 4",
+   aarsag:"You chose a platform, and the platform chose your AI.",
+   skridt:"Try one task on another model. What gives you trouble shows where you are tied."}]}
+];
+const el=id=>document.getElementById(id);
+const rul=n=>n.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+function knapper(boks,tekster,valgt){
+  tekster.forEach((t,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.textContent=t;b.setAttribute("aria-pressed","false");
+    b.onclick=()=>{[...boks.children].forEach(x=>x.setAttribute("aria-pressed",x===b));valgt(i)};
+    boks.append(b);
+  });
+}
+knapper(el("trin1"),GRUPPER.map(g=>g.navn),i=>{
+  el("svar").replaceChildren();
+  el("trin2").innerHTML='<section><h2 id="t2">What do you see?</h2><div class="valg" role="group" aria-labelledby="t2"></div></section>';
+  knapper(el("trin2").querySelector(".valg"),GRUPPER[i].symptomer.map(s=>s.tekst),j=>vis(GRUPPER[i].symptomer[j]));
+  rul(el("trin2"));
+});
+function vis(s){
+  const mail="mailto:contact@looplo.si?subject="+encodeURIComponent("Find the fault: "+s.tekst)+
+    "&body="+encodeURIComponent("This is what we see:\n"+s.tekst+"\n\nIt is meant to help with:\n\n\nCall me on:\n\n\nReference: "+s.celle+" (layers "+s.lag+")");
+  el("svar").innerHTML=`<div class="cta"><div class="lab">The likely cause</div><p class="aarsag">${s.aarsag}</p>
+    <div class="lab">Do this first</div><p>${s.skridt}</p>${s.laes?`<p class="laes"><a href="${s.laes[0]}">${s.laes[1]} &rarr;</a></p>`:""}
+    <div class="lab">Does it go deeper?</div><p>We follow one case through your solution and show where it breaks.</p>
+    <a class="btn-si">Write to us</a>
+    <div class="contact"><a href="mailto:contact@looplo.si">contact@looplo.si</a><span class="k">Call</span><a href="tel:+4531421210">+45 3142 1210</a></div></div>`;
+  el("svar").querySelector(".btn-si").href=mail;
+  rul(el("svar"));
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b690829e25014226b2dbdb22f5ad68e6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

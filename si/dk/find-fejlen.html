@@ -23,6 +23,7 @@
 #svar p.laes{margin:-14px 0 26px}
 #svar .laes a{color:var(--gold)}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fa829c17-cdd7-44e9-bea6-ad810ba60979" data-domains="looplo.si,www.looplo.si" data-auto-track="false"></script>
 </head>
 <body>
 
@@ -61,7 +62,7 @@
     <span>Looplo SI</span>
     <span>København</span>
     <span>looplo.si</span>
-    <span>v1-0-1</span>
+    <span>v1-1-0</span>
   </footer>
 
 </div>
@@ -108,6 +109,8 @@ const GRUPPER=[
    aarsag:"I valgte en platform, og platformen valgte jeres AI.",
    skridt:"Prøv én opgave på en anden model. Det, der driller, viser, hvor I sidder fast."}]}
 ];
+// taeller kun valget (Umami, ingen persondata). Fejler stille, hvis Umami er blokeret.
+const tael=n=>{try{window.umami&&umami.track(n)}catch(e){}};
 const el=id=>document.getElementById(id);
 const rul=n=>n.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 function knapper(boks,tekster,valgt){
@@ -133,6 +136,9 @@ function vis(s){
     <a class="btn-si">Skriv til os</a>
     <div class="contact"><a href="mailto:contact@looplo.si">contact@looplo.si</a><span class="k">Ring</span><a href="tel:+4531421210">+45 3142 1210</a></div></div>`;
   el("svar").querySelector(".btn-si").href=mail;
+  tael("Symptom: "+s.celle);
+  el("svar").querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener("click",()=>tael("Test: skriv")));
+  el("svar").querySelector('a[href^="tel:"]').addEventListener("click",()=>tael("Test: ring"));
   rul(el("svar"));
 }
 </script>

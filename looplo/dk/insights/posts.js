@@ -20,7 +20,6 @@
    ───────────────────────────────────────────────────────────── */
 window.POSTS = [
   {
-    // url mangler: indsæt "Kopier link til opslag" fra LinkedIn
     date: "2026-12-22", ai: true,
     title: "Sat i gang i foråret. Bygget over sommeren. Hvorfor virker den ikke?",
     body: "Demoen var god. Nu svarer AI-løsningen forkert, når tallene kommer fra to systemer, og folk siger, at det er hurtigere at gøre det selv. Så begynder jagten på en bedre model. Men fejlen dukker sjældent op inde i modellen. Den dukker op, hvor sagen skifter hånd: to systemer bruger samme ord om hver sin ting, to afdelinger tror begge, at den anden har ansvaret. Kun 6 % af toplederne i en ny EY-undersøgelse kan både overvåge, opdage og rette fejl i de fleste eller alle deres agenter. Følg én sag, der gik galt. Begynd der, hvor ingen kan svare med et navn.",
@@ -28,6 +27,7 @@ window.POSTS = [
     en_title: "Started in spring. Built over the summer. Why isn't it working?",
     en_body: "The demo was good. Now the AI solution gets it wrong when the numbers come from two systems, and people say it is faster to do it themselves. So the hunt for a better model begins. But the fault rarely shows up inside the model. It shows up where the case changes hands: two systems use the same word for different things, two departments each think the other is responsible. Only 6 % of senior leaders in a new EY survey can monitor, detect and recover from mistakes across most or all of their agents. Follow one case that went wrong. Start where no one can answer with a name.",
     img: "billeder/find-fejlen.png",
+    url: "https://lnkd.in/p/eixMUFcq",
     mere: { da: "Find fejlen på to klik", en: "Find the fault in two clicks",
             url: "https://looplo.si/dk/find-fejlen.html", en_url: "https://looplo.si/find-the-fault.html" }
   },

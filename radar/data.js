@@ -422,4 +422,9 @@ Jordan,Mockwell,Demo Staffing Partners,Account Manager,15 Jan 2024
 Mei,Testing,Example Harbour Pte Ltd,Office Manager,2 Mar 2023
 `+'Asta Prøve,Birk Demo,Clara Eksempel,David Test,Ella Mønster,Finn Opdigtet,Gry Skabelon,Hugo Attrap,Ida Fiktion,Johan Model,Karla Udkast,Liv Kladde,Malik Øvelse,Nora Forsøg,Otto Sample,Petra Beispiel'.split(',').map((n,i)=>`${n.replace(' ',',')},Andet Firma ${i+1},Konsulent,${i+1} Jan 2022`).join('\n')+'\n';
 DEMO.profil.antal=0;DEMO.profil.omraader.push({navn:'Data og AI',til:true,fra:['Eksempel-CV']},{navn:'Sikkerhed',til:true,fra:['Eksempel-CV']});
+/* Arbejdsform og by for hvert signal. Tallene er i samme rækkefølge som sprogfilernes linjer. */
+const FORMER={s:'havn:kbh s0:kbh s2:kbh s4:kbh spar:aar s7:lon s9:ber us2:nyc s12:nyc s18:nyc s22:nyc s17:sfo s16:chi sg1:sin s25:sin s28:sin s31:sin s33:tyo s34:osa',h:'lys s1 s3 gb2 de1 s10 us6 s15 s20 s21 sg2 sg5 s26 s27 jp2'};
+const KT={rapport:/rapport|børs/,presse:/presse/,udbud:/udbud/,drift:/drift/,job:/jobops/,broker:/broker/,strategi:/strategi/,stoette:/støtte/};
+const fo={};for(const k in FORMER)for(const q of FORMER[k].split(' ')){const[a,b]=q.split(':');fo[a]=[k,b]}
+DEMO.fund.forEach((f,i)=>{const[a,b]=fo[f.id]||['r'];f.nr=i;f.arb=a;f.by=b||'';f.form={s:'På stedet',h:'Hybrid',r:'Remote'}[a];f.ktype=Object.keys(KT).find(k=>KT[k].test(f.kilde))||'nyhed';if(f.id=='gb1')f.start=1});
 }

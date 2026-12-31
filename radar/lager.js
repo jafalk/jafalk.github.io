@@ -1,11 +1,11 @@
-/* Lager i hukommelsen. Erstatter databasen, så demoen kører som en almindelig hjemmeside. Intet gemmes eller sendes. */
+/* Lager i hukommelsen. Erstatter databasen, så demoen kører som en almindelig hjemmeside. Kun dine valg af region, sprog og områder huskes, i din egen browser. Intet sendes. */
 {
 const S={},L=[];
 const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const laeg=a=>{for(const f of a)S['fund/'+f.id]={...f,frist:f.dage?iso(f.dage):'',dato:iso(-2)}};
 laeg(DEMO.fund.filter(f=>f.start));
 /* Når CV'erne er lagt ind, finder radaren resten af signalerne. */
-DEMO.find=()=>{const a=DEMO.fund.filter(f=>!S['fund/'+f.id]);laeg(a);ny();return a.length};
+DEMO.find=()=>{const a=DEMO.fund.filter(f=>!S['fund/'+f.id]);laeg(a);ny()};
 S['profil/mig']=DEMO.profil;
 S['koersel/1']={dato:iso(0),laest:480,nye:DEMO.fund.length,kilder:['Årsrapporter og børsmeddelelser','Pressemeddelelser og fagblade','Udbud','Jobopslag og brokeropslag','Driftsmeddelelser']};
 const snap=p=>({id:p.split('/')[1],exists:!!S[p],data:()=>S[p],metadata:{}});

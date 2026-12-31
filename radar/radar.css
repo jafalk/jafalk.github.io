@@ -39,3 +39,4 @@ header p#s{margin-top:10px;font-size:15px}
 .ark{background:#fff;color:#12202b;border:1px solid var(--line);padding:20px 18px;margin-top:14px}.ark h2{margin:0!important}.ark h3{border-top:1px solid #c9d9d4;padding-top:12px}.ark h4{margin:12px 0 0;font:600 16px/1.35 Inter,sans-serif}.ark p{overflow-wrap:anywhere}
 button:disabled{opacity:.6;cursor:default}
 .demo{margin:0;padding:8px 16px;background:#4fd0a5;color:#0c161e;font-weight:600;font-size:14px;text-align:center}button.ind{width:100%;border:0;text-align:left}
+.re{grid-template-columns:repeat(4,1fr);margin-top:14px}button.ind:disabled{opacity:1}#p li{margin:4px 0}#p li b{color:var(--ink)}

@@ -2,9 +2,12 @@
 {
 const S={},L=[];
 const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-for(const f of DEMO.fund)S['fund/'+f.id]={...f,frist:f.dage?iso(f.dage):'',dato:iso(-2)};
+const laeg=a=>{for(const f of a)S['fund/'+f.id]={...f,frist:f.dage?iso(f.dage):'',dato:iso(-2)}};
+laeg(DEMO.fund.filter(f=>f.start));
+/* Når CV'erne er lagt ind, finder radaren resten af signalerne. */
+DEMO.find=()=>{const a=DEMO.fund.filter(f=>!S['fund/'+f.id]);laeg(a);ny();return a.length};
 S['profil/mig']=DEMO.profil;
-S['koersel/1']={dato:iso(0),laest:120,nye:3,kilder:['Opdigtede jobopslag','Opdigtede brokeropslag']};
+S['koersel/1']={dato:iso(0),laest:480,nye:DEMO.fund.length,kilder:['Årsrapporter og børsmeddelelser','Pressemeddelelser og fagblade','Udbud','Jobopslag og brokeropslag','Driftsmeddelelser']};
 const snap=p=>({id:p.split('/')[1],exists:!!S[p],data:()=>S[p],metadata:{}});
 const kald=([p,f])=>f(p.includes('/')?snap(p):{docs:Object.keys(S).filter(k=>k.startsWith(p+'/')).map(snap),metadata:{}});
 const lyt=p=>f=>{const l=[p,f];L.push(l);kald(l)};

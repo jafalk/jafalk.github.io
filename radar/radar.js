@@ -2,7 +2,8 @@
 {
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V=[['ny','Nye'],['valgt','I funnelen'],['nej','Nej tak']],TR=['Kontaktet','Samtale','Aftale'],FA=[['tale','Ring'],['sms','SMS'],['mail','Mail'],['cv','CV']],FM=['På stedet','Hybrid','Remote'];
-let D=[],kor=null,vis='ny',col=null,klar=false,P=null,pfaaet=false,pc=null,spg=null,db=null,dl=null,R=[],N=[],M={ja:[],nej:[]},nklar=false,fane='tale',ret=false,sletN=false;
+let D=[],kor=null,vis='ny',col=null,klar=false,P=null,pfaaet=false,pc=null,spg=null,db=null,dl=null,R=[],N=[],M={ja:[],nej:[]},nklar=false,fane='tale',ret=false,sletN=false,reg='';
+const LA=x=>DEMO.lande[x.land]||DEMO.lande.DK,faner=x=>LA(x).faner.map(k=>[k,k=='mail'?mn(x):FA.find(f=>f[0]==k)[1]]),mn=x=>LA(x).mailnavn||'Mail';
 const T={},U={};
 const iso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const da=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?+s.slice(8)+'/'+ +s.slice(5,7):s||'';
@@ -23,7 +24,7 @@ function kender(x){const nv=[String(x.firma||'').split(',')[0],...(Array.isArray
  h.sort((a,b)=>(/chef|direkt|head|lead|cio|cto|ceo|vp|manager|ansvarlig/i.test(b[2])-/chef|direkt|head|lead|cio|cto|ceo|vp|manager|ansvarlig/i.test(a[2]))||String(b[3]).localeCompare(String(a[3])));return{h,m:[...m]}}
 const kanal=x=>x.kanal||(/^Gennem /.test(x.vej||'')?'broker':'direkte');
 /* Fast regel: direkte, ellers netværk, ellers broker. Én vej. */
-function vej(x){const br=kanal(x)=='broker',b=x.broker||(br?String(x.firma||'').split(',')[0]:'');if(!br&&!x.lukket)return{k:'direkte',t:'Direkte',u:`Ring til ${x.firma}. Kontakten står i opslaget, hvis de har oplyst en.`};
+function vej(x){const br=kanal(x)=='broker',b=x.broker||(br?String(x.firma||'').split(',')[0]:'');if(!br&&!x.lukket)return{k:'direkte',t:'Direkte',u:LA(x).vej};
  const{h}=kender(x);if(h.length){const[n,f,t]=h[0];return{k:'netvaerk',n,t:'Gennem '+n,u:`${t?t+', ':''}${f}. Bed om en introduktion.`}}
  if(b)return{k:'broker',t:'Gennem '+b,u:'Svar på deres opslag.'};
  return{k:'ingen',t:'Ingen kendt vej endnu',u:N.length?'Ingen i dit netværk arbejder der.':'Læg dit netværk ind på forsiden, så leder vi efter en, du kender.'}}
@@ -32,27 +33,27 @@ const pak=x=>{const p=x.pakke;if(!p)return null;if(!net(x))return p;const i=x.in
 
 const kilde=x=>`Kilde: ${e(x.titel)}, ${e(x.kilde)}. ${e(frist(x))}.`;
 function kort(x){const s=st(x),i=e(x.id);
- return `<article><h2>${e(x.behov||x.firma)}</h2>${x.behov?`<p><b>${e(x.firma)}</b>${x.form&&x.form!='ukendt'?', '+e(x.form.toLowerCase()):''}</p>`:''}<p>${e(x.hvorfor)}</p><p class="t">${kilde(x)}</p><p><b>Vej ind:</b> ${e(vej(x).t)}${s=='valgt'&&x.trin?`. <b>Trin:</b> ${e(x.trin)}`:''}</p>
+ return `<article><h2>${e(x.behov||x.firma)}</h2>${x.behov?`<p><b>${e(x.firma)}</b>, ${e(LA(x).navn)}${x.form&&x.form!='ukendt'?', '+e(x.form.toLowerCase()):''}</p>`:''}<p>${e(x.hvorfor)}</p><p class="t">${kilde(x)}</p><p><b>Vej ind:</b> ${e(vej(x).t)}${s=='valgt'&&x.trin?`. <b>Trin:</b> ${e(x.trin)}`:''}</p>
 <div class="r"><button class="p" data-aabn="${i}">${pak(x)?'Åbn pakken':'Lav pakken'}</button>${s!='nej'?`<button data-i="${i}" data-s="nej">Nej tak</button>`:`<button data-i="${i}" data-s="ny">Fortryd</button>`}</div></article>`}
 
 const inl=s=>e(s);
 function cvHtml(t){let h='',ul=false;for(const l of String(t||'').split('\n')){const li=/^[-•] /.test(l);if(ul&&!li){h+='</ul>';ul=false}if(li){if(!ul){h+='<ul>';ul=true}h+=`<li>${inl(l.slice(2))}</li>`}else if(l.startsWith('### '))h+=`<h4>${inl(l.slice(4))}</h4>`;else if(l.startsWith('## '))h+=`<h3>${inl(l.slice(3))}</h3>`;else if(l.startsWith('# '))h+=`<h2>${inl(l.slice(2))}</h2>`;else if(l.trim())h+=`<p>${inl(l)}</p>`}return h+(ul?'</ul>':'')}
 const lis=a=>(Array.isArray(a)?a:[]).map(q=>`<li>${e(q)}</li>`).join('');
-const CVL='Jeg har vedlagt et CV, som er skrevet til opgaven.',med=p=>p.medCv??!p.via;
+const CVLS={da:'Jeg har vedlagt et CV, som er skrevet til opgaven.',en:'I have attached a CV written for this task.',de:'Ein Lebenslauf, der für diese Aufgabe geschrieben ist, liegt bei.',ja:'この業務に合わせた経歴書を添付いたします。'},med=p=>p.medCv??!p.via;
 /* Sætter eller fjerner linjen om CV'et, lige før det sidste spørgsmål */
-function cvLinje(t,m){const a=String(t||'').split(/\n\s*\n/).filter(q=>q.trim()!=CVL);if(m&&!a.some(q=>/vedlagt|vedhæft/i.test(q))){const i=a.findIndex(q=>/^(venlig|med venlig|bedste|mange|kærlig|vh)\b/i.test(q.trim()));a.splice(i>1?i-1:i<0?a.length:i,0,CVL)}return a.join('\n\n')}
+function cvLinje(t,m,l='da'){const CVL=CVLS[l];const a=String(t||'').split(/\n\s*\n/).filter(q=>q.trim()!=CVL);if(m&&!a.some(q=>/vedlagt|vedhæft/i.test(q))){const i=a.findIndex(q=>/^(venlig|med venlig|bedste|mange|kærlig|vh|kind regards|viele|mit freundlichen)\b|^よろしく/i.test(q.trim()));a.splice(i>1?i-1:i<0?a.length:i,0,CVL)}return a.join('\n\n')}
 function del(x,p){const u=U[x.id]||{},v=vej(x),k=v.k,travl=u.k;
  const co=fane=>!spg?'':`<label for="co">Skal den være anderledes?</label><input id="co" placeholder="${fane=='cv'?'Fx: Mere om drift, mindre om cloud':'Fx: Kortere, og start med deres problem'}"><div class="r"><button data-coach="1" ${travl?'disabled':''}>${travl?'Skriver …':'Skriv den om'}</button></div>`;
- const adv=k=='direkte'?`<p class="adv">Ring helst først. Et uopfordret bud på SMS eller mail kan ramme spamreglerne.</p>`:'';
+ const adv=k=='direkte'&&LA(x).l=='da'?`<p class="adv">Ring helst først. Et uopfordret bud på SMS eller mail kan ramme spamreglerne.</p>`:'';
  if(fane=='tale'){const t=p.tale||{};return `<h3>Sig først</h3><p class="sig">”${e(t.aabning)}”</p><h3>Spørg om</h3><ul>${lis(t.spoergsmaal)}</ul>${t.hvisjob?`<h3>Hvis de siger: Søg stillingen</h3><p>”${e(t.hvisjob)}”</p>`:''}<h3>Mål</h3><p>${e(t.maal)}</p><h3>Udfordring</h3><p>${e(t.udfordring)}</p><h3>Derfor dig</h3><ul>${lis(t.usp)}</ul>${t.forbered?`<h3>Forbered dig på</h3><p>${e(t.forbered)}</p>`:''}<h3>Kilden</h3><p>${e(t.stilling)}</p>${x.obs?`<h3>Bemærk</h3><p>${e(x.obs)}</p>`:''}${co()}`}
- if(fane=='sms')return `${adv}<label for="sms">SMS</label><textarea class="br" id="sms" data-p="sms" rows="8">${e(p.sms)}</textarea><div class="r"><button class="p" data-kopi="sms">Kopiér SMS</button></div>${co()}`;
- if(fane=='mail')return `${adv}<label for="em">Emne</label><input id="em" data-p="emne" value="${e(p.mail?.emne)}"><label for="ml">Mail</label><textarea class="br" id="ml" data-p="tekst" rows="16">${e(p.mail?.tekst)}</textarea><div class="r"><button class="p" data-kopi="mail">Kopiér mail</button><button data-kopi="emne">Kopiér emne</button></div><div class="r"><button data-medcv="1" aria-pressed="${med(p)}">${med(p)?'Med CV':'Uden CV'}</button>${med(p)&&p.cv&&dl?'<button data-word="1">Hent CV som Word</button>':''}</div>${med(p)?'<p class="t">Husk at vedhæfte CV\'et i din mail. Tryk Med CV for at tage det ud.</p>':''}${co()}`;
- return p.cv?`<p style="margin-top:14px">Nyt CV, skrevet til ${e(x.firma)} ud fra dine gamle. Læs det igennem, før du sender det.</p><div class="r">${dl?'<button class="p" data-word="1">Hent som Word</button>':''}<button ${dl?'':'class="p"'} data-kopi="cv">Kopiér CV</button><button data-ret="1">${ret?'Færdig':'Ret selv'}</button></div>${ret?`<label for="cvt">CV</label><textarea class="br" id="cvt" data-p="cv" rows="30">${e(p.cv)}</textarea>`:`<div class="ark">${cvHtml(p.cv)}</div>`}${co('cv')}`:`<p style="margin-top:14px">CV'et mangler.</p><div class="r"><button class="p" data-lav="1" ${travl?'disabled':''}>${travl?'Skriver …':'Lav CV'}</button></div>`}
+ if(fane=='sms')return `${adv}<label for="sms">SMS</label><textarea class="br" id="sms" lang="${LA(x).l}" data-p="sms" rows="8">${e(p.sms)}</textarea><div class="r"><button class="p" data-kopi="sms">Kopiér SMS</button></div>${co()}`;
+ if(fane=='mail')return `${adv}<label for="em">Emne</label><input id="em" lang="${LA(x).l}" data-p="emne" value="${e(p.mail?.emne)}"><label for="ml">${mn(x)}</label><textarea class="br" id="ml" lang="${LA(x).l}" data-p="tekst" rows="16">${e(p.mail?.tekst)}</textarea><div class="r"><button class="p" data-kopi="mail">Kopiér ${mn(x).toLowerCase()}</button><button data-kopi="emne">Kopiér emne</button></div><div class="r"><button data-medcv="1" aria-pressed="${med(p)}">${med(p)?'Med CV':'Uden CV'}</button>${med(p)&&p.cv&&dl?'<button data-word="1">Hent CV som Word</button>':''}</div>${med(p)?`<p class="t">${mn(x)=='Brev'?"Husk at lægge CV'et ved brevet.":"Husk at vedhæfte CV'et i din mail."} Tryk Med CV for at tage det ud.</p>`:''}${co()}`;
+ return p.cv?`<p style="margin-top:14px">Nyt CV, skrevet til ${e(x.firma)} ud fra dine gamle. Læs det igennem, før du sender det.</p><div class="r">${dl?'<button class="p" data-word="1">Hent som Word</button>':''}<button ${dl?'':'class="p"'} data-kopi="cv">Kopiér CV</button><button data-ret="1">${ret?'Færdig':'Ret selv'}</button></div>${ret?`<label for="cvt">CV</label><textarea class="br" id="cvt" lang="${LA(x).l}" data-p="cv" rows="30">${e(p.cv)}</textarea>`:`<div class="ark" lang="${LA(x).l}">${cvHtml(p.cv)}</div>`}${co('cv')}`:`<p style="margin-top:14px">CV'et mangler.</p><div class="r"><button class="p" data-lav="1" ${travl?'disabled':''}>${travl?'Skriver …':'Lav CV'}</button></div>`}
 function detalje(x){const u=U[x.id]||{},v=vej(x),p=pak(x),{m}=kender(x),s=st(x),i=e(x.id);
- $('d').innerHTML=`<button class="b" data-luk="1">Tilbage til alle</button><h2>${e(x.behov||x.firma)}</h2>${x.behov?`<p style="font-weight:600">${e(x.firma)}</p>`:''}<p class="t">${kilde(x)}${url(x.link)?` <a href="${e(url(x.link))}" style="color:var(--mint);margin-left:6px;font-weight:600">Se kilden</a>`:''}</p>
+ $('d').innerHTML=`<button class="b" data-luk="1">Tilbage til alle</button><h2>${e(x.behov||x.firma)}</h2>${x.behov?`<p style="font-weight:600">${e(x.firma)}, ${e(LA(x).navn)}</p>`:''}<p class="t">${kilde(x)}${url(x.link)?` <a href="${e(url(x.link))}" style="color:var(--mint);margin-left:6px;font-weight:600">Se kilden</a>`:''}</p>
 <div class="tr" role="group" aria-label="Trin i funnelen">${['I funnelen',...TR].map((t,n)=>{const nu=s=='valgt'?1+TR.indexOf(x.trin||''):-1;return`<button data-trin="${n}" aria-pressed="${n==nu}" ${n<=nu?'class="p"':''}>${t}</button>`}).join('')}</div>
-<div class="vej"><b>Vej ind: ${e(v.t)}</b><p>${e(v.u)}</p>${kanal(x)=='direkte'?`<button class="b" data-lukket="1">${x.lukket?'Prøv direkte alligevel':'Direkte går ikke'}</button>`:''}${m.slice(0,2).map(([b,k])=>`<p style="margin-top:10px">${e(k[0])} arbejder hos ${e(k[1])}. Er det samme firma?</p><div class="r"><button data-ja="${e(x.id+'|'+b)}">Ja</button><button data-nejm="${e(x.id+'|'+b)}">Nej</button></div>`).join('')}</div>
-${p?`<div class="fa" role="group" aria-label="Pakken">${FA.map(([k,t])=>`<button data-fane="${k}" aria-pressed="${k==fane}">${t}</button>`).join('')}</div>${del(x,p)}`:v.k=='ingen'?'':`<h3>${u.k?'Skriver samtale, SMS, mail og CV …':'Pakken er ikke skrevet endnu'}</h3><p>${u.k?'Det tager lidt. Du kan godt gå tilbage imens.':spg?'':'Den kan kun skrives, når Claude er forbundet til siden.'}</p>${!u.k&&spg?'<div class="r"><button class="p" data-lav="1">Lav pakken</button></div>':''}`}
+<div class="vej"><b>Vej ind: ${e(v.t)}</b><p>${e(v.u)}</p>${v.k=='direkte'?`<p class="t">Regel i ${e(LA(x).navn)}: ${e(LA(x).regel)} Pakken er på ${e(LA(x).sprog.toLowerCase())}.</p>`:`<p class="t">Pakken er på ${e(LA(x).sprog.toLowerCase())}.</p>`}${kanal(x)=='direkte'?`<button class="b" data-lukket="1">${x.lukket?'Prøv direkte alligevel':'Direkte går ikke'}</button>`:''}${m.slice(0,2).map(([b,k])=>`<p style="margin-top:10px">${e(k[0])} arbejder hos ${e(k[1])}. Er det samme firma?</p><div class="r"><button data-ja="${e(x.id+'|'+b)}">Ja</button><button data-nejm="${e(x.id+'|'+b)}">Nej</button></div>`).join('')}</div>
+${p?`<div class="fa" style="grid-template-columns:repeat(${LA(x).faner.length},1fr)" role="group" aria-label="Pakken">${faner(x).map(([k,t])=>`<button data-fane="${k}" aria-pressed="${k==fane}">${t}</button>`).join('')}</div>${del(x,p)}`:v.k=='ingen'?'':`<h3>${u.k?'Skriver samtale, SMS, mail og CV …':'Pakken er ikke skrevet endnu'}</h3><p>${u.k?'Det tager lidt. Du kan godt gå tilbage imens.':spg?'':'Den kan kun skrives, når Claude er forbundet til siden.'}</p>${!u.k&&spg?'<div class="r"><button class="p" data-lav="1">Lav pakken</button></div>':''}`}
 <p class="adv" role="status" id="fj">${e(u.f)}</p><label for="note">Note</label><textarea id="note" data-note="${i}" rows="2">${e(x.note)}</textarea>`}
 
 /* Claude skriver */
@@ -120,11 +121,14 @@ async function word(x){const Z=await zip(),z=new Z(),y=s=>e(s).replace(/[\u0000-
 /* Visning */
 function bund(){const o=P?.omraader||[],aa=$('pd')?.open;$('p').innerHTML=`<section><details id="pd" ${aa?'open':''}><summary>Din profil og kilder</summary><p>Områder fra dine CV'er. Slå dem fra, du ikke vil have opgaver i.</p>${o.map((a,i)=>`<div class="o"><b>${e(a.navn)}</b><button data-o="${i}" aria-pressed="${a.til!==false}" aria-label="${e(a.navn)}">${a.til!==false?'Til':'Fra'}</button></div>`).join('')}
 <h2 style="margin-top:18px">Dit netværk</h2><p>${N.length?`${N.length} kontakter. Vi gemmer kun navn, firma, titel og dato, og kun her på din side.`:'Hent filen Connections.csv hos LinkedIn under Indstillinger, Databeskyttelse, Få en kopi af dine data. En anden CSV-fil eller en kontaktfil fra telefonen virker også.'}</p>${N.length?`<div class="r"><button data-sletn="1">${sletN?'Tryk igen for at slette':'Slet netværket'}</button></div>`:''}
-${kor?`<h2 style="margin-top:18px">Kilder</h2><p>Seneste scanning ${e(da(kor.dato))}: ${e(kor.laest)} opslag og udbud læst.</p><ul>${(kor.kilder||[]).map(k=>`<li>${e(k)}</li>`).join('')}</ul>`:''}</details></section>`}
+${kor?`<h2 style="margin-top:18px">Kilder</h2><p>Seneste scanning ${e(da(kor.dato))}: ${e(kor.laest)} opslag og udbud læst.</p><ul>${(kor.kilder||[]).map(k=>`<li>${e(k)}</li>`).join('')}</ul>`:''}
+<h2 style="margin-top:18px">Regioner og regler</h2><ul>${Object.values(DEMO.lande).map(l=>`<li><b>${l.navn}</b> (${l.region}, ${l.sprog.toLowerCase()}): ${l.regel}</li>`).join('')}</ul><p>Reglerne er et forslag. Ingen jurist har gennemgået dem.</p></details></section>`}
 function tegn(){const x=aaben(),y=!!x;$('d').hidden=!y;$('l').hidden=$('f').hidden=y;$('hd').hidden=y;if(y){if(!(skriver()&&$('d').contains(document.activeElement)))detalje(x);return}
- $('v').innerHTML=V.map(([k,t])=>`<button data-v="${k}" aria-pressed="${k==vis}"><b>${D.filter(x=>st(x)==k).length}</b>${t}</button>`).join('');
+ const fra=(P?.omraader||[]).filter(a=>a.til===false).map(a=>a.navn),ff=P?.fraForm||[],i=(x,k)=>st(x)==k&&(!reg||LA(x).region==reg)&&(k!='ny'||!fra.includes(x.omraade)&&!ff.includes(x.form));
+ $('re').innerHTML=['','Europa','Amerika','Asien'].map(r=>`<button data-reg="${r}" aria-pressed="${r==reg}">${r||'Alle'}</button>`).join('');
+ $('v').innerHTML=V.map(([k,t])=>`<button data-v="${k}" aria-pressed="${k==vis}"><b>${D.filter(x=>i(x,k)).length}</b>${t}</button>`).join('');
  $('fm').innerHTML=FM.map(f=>`<button data-fm="${f}" aria-pressed="${!(P?.fraForm||[]).includes(f)}">${f}</button>`).join('');
- const fra=(P?.omraader||[]).filter(a=>a.til===false).map(a=>a.navn),ff=P?.fraForm||[],L=D.filter(x=>st(x)==vis&&(vis!='ny'||!fra.includes(x.omraade)&&!ff.includes(x.form))).sort((a,b)=>(!!b.pakke-!!a.pakke)||(a.prio||9)-(b.prio||9)||(a.frist||'9').localeCompare(b.frist||'9'));
+ const L=D.filter(x=>i(x,vis)).sort((a,b)=>(!!b.pakke-!!a.pakke)||(a.prio||9)-(b.prio||9)||(a.frist||'9').localeCompare(b.frist||'9'));
  $('l').innerHTML=L.map(kort).join('');$('n').textContent=!klar||L.length?'':vis=='ny'?'Ingen nye lige nu.':vis=='valgt'?'Åbn en pakke, og tryk I funnelen, så ligger den her.':'Ingen her.';
  if(klar)$('s').textContent=besked||`${P?.antal||0} CV'er og ${N.length} kontakter er lagt ind.`;bund()}
 async function gem(i,f){const x=fund(i);if(!x||!col)return;const gl={...x};Object.assign(x,f);
@@ -134,7 +138,8 @@ async function kopi(b,t){let ok=false;try{await navigator.clipboard.writeText(t)
 const nulstil=()=>{for(const k in T)if(T[k]?.nu){clearTimeout(T[k].t);T[k].nu()}};
 document.addEventListener('click',async q=>{const b=q.target.closest('button');if(!b)return;const d=b.dataset,x=aaben();
  if(d.v){vis=d.v;tegn()}
- else if(d.aabn){fane='tale';ret=false;location.hash='s-'+d.aabn;const y=fund(d.aabn);if(y&&!pak(y))lav(y.id)}
+ else if('reg' in d){reg=d.reg;tegn()}
+ else if(d.aabn){fane=LA(fund(d.aabn)).faner[0];ret=false;location.hash='s-'+d.aabn;const y=fund(d.aabn);if(y&&!pak(y))lav(y.id)}
  else if(d.luk){nulstil();location.hash='';tegn();scrollTo(0,0)}
  else if(d.o)gemP({omraader:P.omraader.map((a,i)=>i==d.o?{...a,til:a.til===false}:a)});
  else if(d.fm){const a=P?.fraForm||[];gemP({fraForm:a.includes(d.fm)?a.filter(f=>f!=d.fm):[...a,d.fm]})}
@@ -145,15 +150,15 @@ document.addEventListener('click',async q=>{const b=q.target.closest('button');i
  else if(d.fane){nulstil();fane=d.fane;ret=false;b.blur();tegn()}
  else if(d.lukket){nulstil();await gem(x.id,{lukket:!x.lukket});tegn();if(net(x)&&!pak(x))lav(x.id)}
  else if(d.ja||d.nejm){const id=d.ja||d.nejm,k=d.ja?'ja':'nej';M={...M,[k]:[...M[k],id]};tegn();db.doc('netvaerk/match').set({ja:M.ja,nej:M.nej}).catch(()=>{})}
- else if(d.medcv){nulstil();const p=pak(x),m=!med(p),k=net(x)?'intro':'pakke';gem(x.id,{[k]:{...x[k],medCv:m,mail:{...x[k].mail,tekst:cvLinje(x[k].mail?.tekst,m)}}});tegn()}
+ else if(d.medcv){nulstil();const p=pak(x),m=!med(p),k=net(x)?'intro':'pakke';gem(x.id,{[k]:{...x[k],medCv:m,mail:{...x[k].mail,tekst:cvLinje(x[k].mail?.tekst,m,LA(x).l)}}});tegn()}
  else if(d.lav)lav(x.id);
  else if(d.coach){nulstil();coach(x)}
  else if(d.ret){nulstil();ret=!ret;tegn()}
  else if(d.kopi){const p=pak(x);kopi(b,d.kopi=='mail'?$('ml').value:d.kopi=='emne'?$('em').value:d.kopi=='sms'?$('sms').value:($('cvt')?.value||p.cv).replace(/^#+ /gm,''))}
- else if(d.word){nulstil();b.disabled=true;try{await dl.save({filename:`CV ${(/^# (.+)/m.exec(pak(x).cv)||[])[1]||''}, ${x.firma}.docx`.replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').replace(/Æ/g,'Ae').replace(/Ø/g,'Oe').replace(/Å/g,'Aa').replace(/[^\w ,.()-]/g,''),data:await word(x)})}catch(f){if(f?.code!='declined')$('fj').textContent='Filen blev ikke hentet. Kopiér teksten i stedet.'}b.disabled=false}});
+ else if(d.word){nulstil();b.disabled=true;try{await dl.save({filename:`CV ${(/^# (.+)/m.exec(pak(x).cv)||[])[1]||''}, ${x.firma}.docx`.replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').replace(/Æ/g,'Ae').replace(/Ø/g,'Oe').replace(/Å/g,'Aa').replace(/[^\w ,.()-]/g,'').replace(' ()',''),data:await word(x)})}catch(f){if(f?.code!='declined')$('fj').textContent='Filen blev ikke hentet. Kopiér teksten i stedet.'}b.disabled=false}});
 const vent=(k,f)=>{clearTimeout(T[k]?.t);const nu=()=>{T[k]={};f()};T[k]={nu,t:setTimeout(nu,700)}};
 $('d').addEventListener('input',q=>{const t=q.target,x=aaben();if(!x)return;const v=t.value;if(t.dataset.p){const p=t.dataset.p;Object.assign(x,saet(x,p,v));vent(x.id+p,()=>{const k=net(x)&&p!='cv'?'intro':'pakke',y=fund(x.id);gem(x.id,saet(y,p,v))})}else if(t.dataset.note)vent('n'+x.id,()=>gem(x.id,{note:v}))});
-$('zone').addEventListener('click',()=>{ind([...DEMO.cver.map(c=>new File([c.tekst],c.navn)),new File([DEMO.netvaerk],'Connections.csv')]);$('zt').textContent="CV'er og kontakter er lagt ind. Se, hvordan vejen ind ændrer sig."});
+$('zone').addEventListener('click',async()=>{if($('zone').disabled||!nklar)return;$('zone').disabled=true;await ind([...DEMO.cver.map(c=>new File([c.tekst],c.navn)),new File([DEMO.netvaerk],'Connections.csv')]);besked=`${P?.antal||0} CV'er og ${N.length} kontakter er lagt ind.`;const n=DEMO.find();$('zt').textContent=`Færdig. ${n} nye signaler er fundet ud fra CV'erne.`});
 addEventListener('hashchange',()=>{ret=false;tegn();scrollTo(0,0)});addEventListener('pagehide',nulstil);
 (async()=>{const w=setTimeout(()=>{if(!klar)$('s').textContent='Ingen forbindelse til listen endnu. Genindlæs siden om lidt.'},10000);
  db=await window.claude?.use?.('db').catch(()=>null);

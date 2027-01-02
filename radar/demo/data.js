@@ -408,7 +408,7 @@ for(const x of ny){const l=DEMO.lande[x.land].l,n=L.indexOf(l),br=x.kanal=='brok
  const p={mail:{emne:x.emne,tekst:mt},tale:{maal:br?'At blive sendt videre til kunden.':'Et møde på 20 minutter om opgaven.',aabning:AAB[l](x),stilling:x.kilde+': '+x.titel+'.',udfordring:x.ud,spoergsmaal:x.spg,usp,forbered:x.land=='DK'?'De kan spørge til erfaring fra branchen. Svar ærligt.':`De kan spørge, om opgaven kan løses fra Danmark.${l=='ja'||l=='de'?' Sig, at du arbejder på engelsk.':''}`,hvisjob:HVIS[l]},af:'Demo',dato:'',cv:lav(l,x.omraade),kold:!br};
  if(l=='da')p.sms=`Hej, jeg hedder Kim Eksempel. ${x.n} ${x.t} Må jeg ringe, eller skal jeg sende et CV?`;
  const f={kanal:'direkte',link:'',obs:'',note:'',status:'ny'};for(const k of['id','start','land','firma','titel','kilde','kanal','broker','ydelse','prio','form','omraade','dage','fristtekst','behov','hvorfor'])if(k in x)f[k]=x[k];
- f.sig=x.q;f.pakke=p;
+ f.sig=x.q;f.pakke=p;f.raa={n:x.n,b:x.b,land:x.land,q:x.q};
  if(x.via){const m=IN[l](x);f.intro={via:x.via,mail:m,tale:{maal:`At ${x.via.split(' ')[0]} sætter dig i forbindelse med den ansvarlige.`,aabning:l=='de'?`Hallo ${x.via.split(' ')[0]}, hier ist Kim. ${x.n} Kannst du mich mit der zuständigen Person bekannt machen?`:`Hi ${x.via.split(' ')[0]}, this is Kim. ${x.n} Would you introduce me to the person responsible?`,stilling:p.tale.stilling,udfordring:'Din kontakt skal ikke købe noget. Bed kun om en introduktion.',spoergsmaal:x.spg,usp,forbered:'Gør det nemt at sige nej.',hvisjob:HVIS[l]},af:'Demo',dato:''}}
  DEMO.fund.push(f)}
 /* Tolv CV'er. De tre firmaer er de samme, men hvert CV fremhæver noget andet. */
@@ -422,6 +422,14 @@ Jordan,Mockwell,Demo Staffing Partners,Account Manager,15 Jan 2024
 Mei,Testing,Example Harbour Pte Ltd,Office Manager,2 Mar 2023
 `+'Asta Prøve,Birk Demo,Clara Eksempel,David Test,Ella Mønster,Finn Opdigtet,Gry Skabelon,Hugo Attrap,Ida Fiktion,Johan Model,Karla Udkast,Liv Kladde,Malik Øvelse,Nora Forsøg,Otto Sample,Petra Beispiel'.split(',').map((n,i)=>`${n.replace(' ',',')},Andet Firma ${i+1},Konsulent,${i+1} Jan 2022`).join('\n')+'\n';
 DEMO.profil.antal=0;DEMO.profil.omraader.push({navn:'Data og AI',til:true,fra:['Eksempel-CV']},{navn:'Sikkerhed',til:true,fra:['Eksempel-CV']});
+/* Pakkerne på niveau 1 og 3 */
+for(const f of DEMO.fund){const l=DEMO.lande[f.land].l,bh=NIVEAU.behov[f.id],r=f.raa||{n:bh[0],b:bh[1],land:'DK'};
+ for(const k of[1,3]){const v=NIVEAU.pakke[l][k],x={...r,t:v.t,b:v.b||r.b,q:v.q},p=f.pakke;
+  f['pakke'+k]={...p,mail:{emne:p.mail.emne,tekst:MAIL[l](x)},tale:{...p.tale,aabning:AAB[l](x),spoergsmaal:v.s,hvisjob:v.h},cv:p.cv.replace(/(\n## [^\n]+\n)(- [^\n]+\n?)+/,(_,h)=>h+v.c.map(c=>'- '+c).join('\n')+'\n'),...(p.sms?{sms:`Hej, jeg hedder Kim Eksempel. ${x.n} ${x.t} Må jeg ringe, eller skal jeg sende et CV?`}:{})}}
+ delete f.raa}
+/* Byggeklodser til det, firmaer selv lægger ind */
+const medC=(cv,c)=>c?cv.replace(/(\n## [^\n]+\n)(- [^\n]+\n?)+/,(_,h)=>h+c.map(q=>'- '+q).join('\n')+'\n'):cv;
+DEMO.byg={it:(l,o,k)=>{const[t,b,s]=B[l][o],v=NIVEAU.pakke[l][k]||{},n=L.indexOf(l);return{navn:'Kim Eksempel',t:v.t||t,b:v.b||b,q:v.q||s[0],s:v.s||s,h:v.h||HVIS[l],usp:FO[o].map(k=>F[k][n]),cv:medC(lav(l,o),v.c),adr:ADR}}};
 /* Arbejdsform og by for hvert signal. Tallene er i samme rækkefølge som sprogfilernes linjer. */
 const FORMER={s:'havn:kbh s0:kbh s2:kbh s4:kbh spar:aar s7:lon s9:ber us2:nyc s12:nyc s18:nyc s22:nyc s17:sfo s16:chi sg1:sin s25:sin s28:sin s31:sin s33:tyo s34:osa',h:'lys s1 s3 gb2 de1 s10 us6 s15 s20 s21 sg2 sg5 s26 s27 jp2'};
 const KT={rapport:/rapport|børs/,presse:/presse/,udbud:/udbud/,drift:/drift/,job:/jobops/,broker:/broker/,strategi:/strategi/,stoette:/støtte/};

@@ -28,5 +28,5 @@ id|Aturan|Aturan Anda: {r}.|Untuk email, SMS, dan telepon selalu berlaku aturan 
 ur|قواعد|آپ کے قواعد: {r}۔|ای میل، SMS اور کال پر ہمیشہ وصول کنندہ کے ملک کے قواعد لاگو ہوتے ہیں۔|یورپی یونین|امریکہ، وفاقی|کیلیفورنیا|ایشیا، محتاط`.split('\n').map(r=>{const[l,...t]=r.split('|');return[l,Object.fromEntries(['navn','mit','altid','eu','us','ca','as'].map((k,i)=>[k,t[i]]))]})),
 ind:{},
 laes(l,ui,om,s){const u=ui.trim().split('\n'),o={};this.NOEGLER.forEach((k,i)=>o[k]=u[i]);const d=(t,n)=>t.trim().split('\n').map(r=>r.split('|')).slice(0,n);this.ind[l]={ui:o,om:Object.fromEntries(d(om).map((r,i)=>[this.OMR[i],r])),s:s?d(s):null}},
-hent(l){return this.ind[l]?Promise.resolve():new Promise((g,b)=>{const t=document.createElement('script');t.src='sprog/'+l+'.js?v=3';t.onload=g;t.onerror=b;document.head.append(t)})}
+hent(l){return this.ind[l]?Promise.resolve():new Promise((g,b)=>{const t=document.createElement('script');t.src='sprog/'+l+'.js?v=5';t.onload=g;t.onerror=b;document.head.append(t)})}
 };

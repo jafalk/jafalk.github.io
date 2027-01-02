@@ -12,9 +12,14 @@ const snap=p=>({id:p.split('/')[1],exists:!!S[p],data:()=>S[p],metadata:{}});
 const kald=([p,f])=>f(p.includes('/')?snap(p):{docs:Object.keys(S).filter(k=>k.startsWith(p+'/')).map(snap),metadata:{}});
 const lyt=p=>f=>{const l=[p,f];L.push(l);kald(l)};
 const ny=()=>L.forEach(kald);
+/* Skifter profil: alt andet end valgene begynder forfra. */
+DEMO.skift=p=>{const q=DEMO.profiler[p];Object.assign(DEMO,q);NIVEAU.spor=q.spor;for(const k in S)delete S[k];S['profil/mig']=structuredClone(q.profil);laeg(q.fund.filter(f=>f.start));ny()};
+/* Det, firmaer selv lægger ind, bliver et signal som alle andre */
+DEMO.bidrag=(p,f)=>{const q=DEMO.profiler[p];q.fund.unshift(f);if(DEMO.fund==q.fund)laeg([f]);ny()};
+DEMO.tagned=id=>{for(const q of Object.values(DEMO.profiler)){const i=q.fund.findIndex(f=>f.id==id);if(i>=0)q.fund.splice(i,1)}delete S['fund/'+id];ny()};
 const doc=p=>({onSnapshot:lyt(p),update:async d=>{S[p]={...S[p],...d};ny()},set:async d=>{S[p]=d;ny()},delete:async()=>{delete S[p];ny()}});
 const db={doc,collection:c=>({onSnapshot:lyt(c),doc:i=>doc(c+'/'+i)})};
 const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
 /* Sprogmodellen er et udskifteligt lag: returnér en funktion for "sample" for at slå skrivning til. */
-window.claude={use:async n=>({db,downloads})[n]??null};
+window.radarlag={use:async n=>({db,downloads})[n]??null};
 }

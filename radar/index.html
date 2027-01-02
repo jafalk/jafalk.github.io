@@ -1,13 +1,55 @@
 <!DOCTYPE html>
 <html lang="da"><head><meta charset="utf-8">
-<title>Radar</title>
-<meta name="description" content="Demo: signal ind, færdig pakke ud. Alle personer, firmaer og CV'er er opdigtede.">
+<title>Radar: find problemet, og tal med den, der har det</title>
+<meta name="description" content="Radar opfanger tegn på, at et firma har brug for hjælp, og viser, hvem du skal tale med. En demo med opdigtede personer, firmaer og signaler.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="radar.css?v=3"></head><body>
-<p class="demo" id="demo">Demo. Alle personer, firmaer og CV'er er opdigtede.</p><header id="hd"><div class="w"><h1 id="h1">Find din næste opgave</h1><button class="ind" id="zone"><b id="zh"></b><span id="zt"></span></button><div id="valg"></div><p id="s" role="status">Henter …</p></div></header>
-<main class="w"><div id="f"><div class="v" id="v"></div><p id="n" role="status"></p></div><div id="l"></div><div id="d" hidden></div></main>
-<footer><div class="w" id="p"></div></footer>
-<script src="data.js?v=3"></script>
-<script src="sprog.js?v=3"></script>
-<script src="lager.js?v=3"></script>
-<script src="radar.js?v=3"></script></body></html>
+<meta name="theme-color" content="#2433c4">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="side.css?v=1"></head><body>
+<header class="blaa"><nav class="w"><a class="navn" href="#top">Radar</a><div class="links"><a href="#firmaer">Firmaer</a><a href="#dig">For dig</a><a href="#ai">Din AI</a><a href="#mission">Mission</a><a href="#principper">Principper</a></div><a class="knap" href="demo/">Prøv demoen</a></nav>
+<div class="w top" id="top"><div><h1><span>Find problemet.</span> <span>Tal med den, der har det.</span></h1>
+<p>Radar opfanger tegn på, at et firma har brug for hjælp: et udbud, en ny chef, en sammenlægning, en afdeling, der vokser. Du får at vide, hvad behovet ser ud til at være, hvem du skal tale med, og hvordan du kan begynde samtalen.</p>
+<p>Firmaer kan også selv lægge et job, et problem eller en situation ind. Radar virker også, når de ikke gør det.</p>
+<p class="lille">Radar er en demo. Alle personer, firmaer og signaler i den er opdigtede.</p></div>
+<svg viewBox="0 0 440 400" role="img" aria-label="En radar med fire signaler: et udbud, en ny chef, en sammenlægning og en afdeling, der vokser"><g fill="none" stroke="#8791f0" stroke-width="1.5"><circle cx="220" cy="200" r="190"/><circle cx="220" cy="200" r="130"/><circle cx="220" cy="200" r="70"/></g><g class="sweep"><path d="M220 200 L220 10 A190 190 0 0 1 384.5 105 Z" fill="#fff" opacity=".13"/><path d="M220 200 L384.5 105" stroke="#fff" stroke-width="2.5"/></g><circle cx="220" cy="200" r="7" fill="#fff"/>
+<g fill="#ff9a80"><circle cx="276" cy="92" r="11"/><circle cx="118" cy="140" r="11"/><circle cx="322" cy="226" r="11"/><circle cx="160" cy="300" r="11"/></g>
+<g fill="#fff" font-size="19" font-weight="600"><text x="276" y="68" text-anchor="middle">et udbud</text><text x="118" y="116" text-anchor="middle">en ny chef</text><text x="322" y="262" text-anchor="middle">en sammenlægning</text><text x="196" y="336" text-anchor="middle">en afdeling, der vokser</text></g></svg></div></header>
+<main>
+<section class="w" id="ideen"><h2>Der er tre måder at hjælpe på, og de fører til hver sin person</h2>
+<div class="tre"><article><h3>Maker</h3><p class="u">Opgaveløsning</p><p class="l">Firmaet siger</p><p class="q">Vi ved, hvad der skal laves.</p><p class="l">Tal med</p><p><b>Teamlederen</b></p></article>
+<article><h3>Solver</h3><p class="u">Problemløsning</p><p class="l">Firmaet siger</p><p class="q">Vi ved, hvad der er galt, men ikke hvad løsningen er.</p><p class="l">Tal med</p><p><b>Den, der har problemet</b></p></article>
+<article><h3>Shaper</h3><p class="u">Problemdefinition</p><p class="l">Firmaet siger</p><p class="q">Noget skal ændres, men vi ved ikke hvad.</p><p class="l">Tal med</p><p><b>Chefen over, som ejer resultatet og budgettet</b></p></article></div></section>
+<section class="lys" id="firmaer"><div class="w to"><div><h2>For firmaer: Smid noget ind. Vi udfylder, I retter.</h2>
+<p>I behøver ikke skrive et stillingsopslag. En mail, et gammelt opslag eller et par linjer er nok.</p>
+<p>I kan også vælge, hvad I mangler: nye øjne, faglig dybde eller overblik. Vælg gerne flere, for mange problemer kræver et mix. I vælger et bidrag, aldrig en alder.</p>
+<p><b>Det får I ikke:</b> en rangliste med procenter. Et tal kan ikke fortælle jer, om et menneske kan løse jeres problem. Det finder I ud af ved at tale sammen.</p>
+<p><a class="knap" href="demo/#firma">Læg et behov ind</a></p></div>
+<ol class="trin"><li><b>Sæt teksten ind.</b> Radar udfylder felterne. Det, der ikke står i teksten, bliver stående tomt.</li><li><b>Ret det, der er forkert.</b> Vælg, om det er et job, et problem eller en situation.</li><li><b>Skriv, hvem der skal kontaktes om hvad.</b> Én kan svare på opgaven, en anden på budgettet. Vælg dem, der selv kender behovet, og ikke HR.</li></ol></div></section>
+<section class="w" id="dig"><h2>For dig, der søger opgaver</h2>
+<p class="stor"><b>Du bestemmer, hvor du vil arbejde, og hvad du vil hjælpe med.</b> Radar foreslår et niveau ud fra det, du lægger ind, og du kan altid ændre det. Du skriver og ringer selv. Radar sender aldrig noget for dig.</p>
+<div class="tre typer"><div><h3>Den erfarne</h3><p><b>Du har set problemet før.</b></p><p>Læg dine CV’er ind. Radar finder de steder, hvor din erfaring kan bruges, og viser vej til den, der har problemet eller ejer budgettet. Du får et udkast til en mail, punkter til samtalen og et CV, der er skrevet til netop det behov.</p></div>
+<div><h3>Specialisten</h3><p><b>Dit fag har sin egen kalender og sine egne døre.</b></p><p>En biolog skal kende feltsæsonen og de offentlige høringer, ikke kun ansøgningsfristen. Radar følger de tegn, der betyder noget i dit fag, og viser, hvilken rolle du skal gå til hos netop den type kunde.</p></div>
+<div><h3>Nye øjne</h3><p><b>Vis, hvad du har lavet. Du behøver ikke et CV.</b></p><p>Du er på vej ind i arbejdslivet eller i et nyt fag. Du kommer med gåpåmod, et åbent sind og det nyeste, også inden for AI. Radar viser små, betalte opgaver, hvor firmaet har skrevet timer og betaling på. Du kan gå sammen med en erfaren, så I dækker mere tilsammen.</p></div></div>
+<p><a class="knap" href="demo/">Prøv demoen</a></p></section>
+<section class="blaa" id="ai"><div class="w to"><div><h2>Brug din egen sprogmodel</h2><p class="stor"><b>Du vælger selv din AI. Radar giver den overblikket.</b></p>
+<p>Bruger du allerede Claude, ChatGPT eller Mistral, skal du kunne koble Radar på og spørge derfra: Hvem har brug for det, jeg kan? Hvem skal jeg tale med? Hvad siger jeg først? Firmaer kan på samme måde lade deres egen AI udfylde et behov.</p>
+<p class="lille">Forbindelsen er bygget og testet med opdigtede data, men er ikke på nettet endnu.</p></div>
+<div><p><b>Sprogmodellen er din, og virkelighedsmodellen er vores.</b> Din AI læser og skriver. Vores model ved noget generelt om firmaer, problemer og roller, og hvem der plejer at have hvilket problem.</p>
+<p><b>Åben for alle.</b> Forbindelsen bygger på MCP, en åben standard, så du ikke er bundet til én leverandør. Har du ikke en AI, vil vi tilbyde dig en.</p>
+<p><b>Du bestemmer, hvad den får at vide.</b> Det, du skriver til din egen AI, følger dens vilkår og ikke vores.</p></div></div></section>
+<section class="koral" id="mission"><div class="w"><p class="over">Vores mission</p><h2>Arbejdsmarkedet bliver flydende. Måden, vi finder hinanden på, er det ikke.</h2>
+<div class="to"><div><p>AI ændrer, hvilke opgaver der skal løses, og hvem der kan løse dem. Alligevel kobler vi stadig mennesker og firmaer med et opslag, en bunke ansøgninger og et match på nøgleord.</p>
+<p>Vi vil begynde et andet sted: med problemet, og med en samtale mellem dem, der har det, og dem, der kan løse det.</p></div>
+<div><p>Det skal kunne føre til en opgave, et forløb eller et fast job. Et flydende arbejdsmarked er kun godt, hvis mennesker er trygge i det.</p>
+<p>Når AI overtager opgaver, skal gevinsten også nå de mennesker, der mister dem. Ellers er der ingen til at købe det, firmaerne laver. Derfor går vi ind for en skat på AI og for flexicurity, der også dækker dem, der skifter mellem opgaver.</p></div></div></div></section>
+<section class="w" id="principper"><h2>Vores principper, og hvorfor vi har dem</h2>
+<ol class="pr"><li><b>Problemet kommer før stillingen.</b> En stilling er firmaets gæt på en løsning. Begynder vi med problemet, er der plads til en bedre.</li>
+<li><b>Samtalen kommer før matchet.</b> Det perfekte match er en illusion. Vi viser, hvorfor et behov kan være noget for dig, og giver aldrig mennesker en score.</li>
+<li><b>Gå til den, der har behovet.</b> Den, der kender problemet, kan se værdien i en usædvanlig baggrund. Den, der sorterer ansøgninger, skal kunne forsvare valget på papiret.</li>
+<li><b>Alle slags bidrag tæller.</b> Firmaer har brug for nye øjne, faglig dybde og overblik. Vi spørger, hvad du kan bidrage med, aldrig hvor gammel du er.</li>
+<li><b>Tryghed er fundamentet.</b> Arbejde skal betales, også det første lille forløb. Du vælger selv mellem opgaver og fast job.</li>
+<li><b>Vi opfanger signaler og gemmer ikke opslag.</b> Værdien ligger i at opdage et behov i tide. Vi fortæller det med egne ord og linker til kilden.</li>
+<li><b>Din AI og dine data er dine.</b> Du skal kunne bruge den sprogmodel, du selv har valgt. Personlige og fortrolige data skal være krypteret, også mens de bliver brugt. Før det er på plads, tager vi ikke imod rigtige CV’er.</li>
+<li><b>Vi siger, hvad vi ikke ved.</b> Et signal er et tegn på et behov, ikke et bevis. Derfor viser vi kilden og skriver, hvad der er vores egen tolkning.</li></ol></section></main>
+<footer><div class="w"><p>Radar er en demo. Alle personer, firmaer og signaler i den er opdigtede.</p><a class="knap" href="demo/">Prøv demoen</a></div></footer>
+</body></html>
